@@ -12,24 +12,37 @@ A multilingual preschool entertainment project for children ages 2–5.
 - Target cadence: one episode package every two days
 
 ## Current automation
-GitHub Actions generates an original story, storyboard and translation-ready JSON templates for the initial language set on alternate UTC calendar days. Download the workflow artifact named `mr-unibob-kid-episode-package`. Language templates are saved under `output/localization/`.
+GitHub Actions generates an original story, storyboard and translation-ready JSON templates on alternate UTC calendar days. The optional localization job can translate the episode and synthesize separate MP3 narration tracks for the 12 non-English launch languages. Download artifacts from the workflow run:
+- `mr-unibob-kid-episode-package`
+- `mr-unibob-kid-localized-audio-drafts` (only when localization is manually enabled)
 
-## Multilingual production model
-Create one master animation, then prepare a separate reviewed narration/audio track and localized metadata for each language. The templates intentionally contain blank translation fields; they are not completed translations. See [docs/multilingual-publishing.md](docs/multilingual-publishing.md) and [config/locales.json](config/locales.json).
+## Enable translation and voice generation
+This optional stage uses Google Cloud Translation Basic and Google Cloud Text-to-Speech. These are metered cloud services and may incur charges; check current pricing and quotas before enabling them.
+
+1. Create a Google Cloud project and enable **Cloud Translation API** and **Cloud Text-to-Speech API**. Set billing and quotas/alerts deliberately.
+2. Create a restricted API key for Cloud Translation and a service account with permission to use Cloud Text-to-Speech. Restrict credentials to the required APIs and protect them.
+3. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+4. Add `GOOGLE_TRANSLATE_API_KEY` with the Translation API key.
+5. Add `GOOGLE_TTS_SERVICE_ACCOUNT_JSON` with the full service-account JSON key contents.
+6. Open **Actions → Mr Unibob Kid - episode planner → Run workflow** and set **localize** to true.
+
+Never put credentials in source files, commit history, logs or artifacts. Do not enable the localization checkbox until both secrets are configured and cloud billing/limits are understood.
+
+## Review before use
+The generated translations and voices are drafts. A fluent speaker must review every language for meaning, pronunciation, age suitability and cultural fit. The audio is generated one scene at a time; final timing, mixing, subtitles and synchronization with the animation still need review. The workflow does not publish anything to YouTube.
 
 ## What is not automated yet
-This starter workflow does **not** translate the scripts, generate voices/music, render finished 3D videos, create thumbnails, or publish to YouTube. Those steps require selected providers, licensed assets, credentials and quality checks. YouTube publishing requires OAuth authorization and appropriate repository secrets. Multi-language audio availability and upload options depend on current YouTube account/API support. Never put API keys or tokens in source files.
+This project does **not** render finished 3D videos, create thumbnails, generate music/sound effects, synchronize the narration to final animation, or publish to YouTube. YouTube publishing requires OAuth authorization and a separate upload workflow. Multi-language audio-track availability and upload options depend on current YouTube account/API support.
 
 ## Run manually
-Open **Actions**, select **Mr Unibob Kid - episode planner**, then choose **Run workflow**. Download the generated artifact.
+Open **Actions**, select **Mr Unibob Kid - episode planner**, then choose **Run workflow**. Leave **localize** off for story templates only; turn it on only after configuring the paid-service secrets above.
 
 ## Next stages
 1. Approve a consistent Unibob character design and visual style.
 2. Connect a working video-rendering pipeline.
-3. Complete and review translations with fluent speakers.
-4. Add licensed/original narration, music and sound effects for each language.
-5. Add thumbnail generation, subtitles and child-safety quality checks.
-6. Configure YouTube OAuth and upload privately for review before enabling public scheduling.
-7. Add analytics-based topic selection without copying other creators.
+3. Review localized scripts and narration with fluent speakers.
+4. Add licensed/original music, sound effects, captions and thumbnails.
+5. Configure YouTube OAuth and upload privately for review before enabling public scheduling.
+6. Add analytics-based topic selection without copying other creators.
 
 Use only original stories and assets you own or are licensed to use.
