@@ -8,7 +8,7 @@ A free-first preschool animation project for children ages 2–5.
 - Story source language: English
 - Planned language expansion: Hindi, Kannada, Telugu, Tamil, Malayalam, Japanese, Spanish, French, German, Brazilian Portuguese, Arabic and Simplified Chinese
 - Content: original, gentle 3D stories and early-learning adventures
-- First full episode target: **31 December 2026**
+- First full episode target: **14 December 2026**
 - After launch: **Tuesday and Friday**, target publication time **6:00 PM Asia/Kolkata**
 
 The connected YouTube channel currently displays **Mr. Unibob Kid**. Changing the public channel name is a separate YouTube Studio action and has not been done by this repository.
