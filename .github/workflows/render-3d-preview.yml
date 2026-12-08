@@ -34,9 +34,12 @@ jobs:
         run: |
           mkdir -p output/animation
           if [ "$RENDER_SIZE" = "480p" ]; then
-            sed -i 's/resolution_percentage = 75/resolution_percentage = 50/' animation/create_unibob_scene.py
+            sed -i 's/resolution_percentage = 100/resolution_percentage = 66/' animation/create_unibob_scene.py
           fi
           blender -b -t 2 --python animation/create_unibob_scene.py -- --output output/animation/unibob-garden-intro.mp4
+          test -s output/animation/unibob-garden-intro.mp4 || { echo 'ERROR: Blender did not create the MP4 preview.'; exit 1; }
+          test -s output/animation/unibob-garden-intro.blend || { echo 'ERROR: Blender did not save the editable scene.'; exit 1; }
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 output/animation/unibob-garden-intro.mp4
 
       - name: Upload video and editable Blender scene
         uses: actions/upload-artifact@v4
