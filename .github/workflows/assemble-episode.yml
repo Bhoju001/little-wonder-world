@@ -1,0 +1,39 @@
+name: Uniboby Kid - assemble and validate long-form episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_minutes:
+        description: Target episode length in minutes
+        required: true
+        default: "30"
+        type: choice
+        options: ["30"]
+
+permissions:
+  contents: read
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Assemble supplied scene and audio assets
+        env:
+          TARGET_DURATION_SECONDS: "1800"
+          DURATION_TOLERANCE_SECONDS: "60"
+        run: python scripts/assemble_episode.py
+      - name: Upload episode candidate and quality report
+        uses: actions/upload-artifact@v4
+        with:
+          name: uniboby-kid-30-minute-episode-candidate
+          path: |
+            output/final/uniboby-kid-episode.mp4
+            output/final/quality-report.json
+          if-no-files-found: error
+          retention-days: 14
