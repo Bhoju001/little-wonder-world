@@ -163,10 +163,13 @@ scene.frame_end = 96
 scene.world.color = (0.35,0.35,0.35)
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "Medium High Contrast"
-scene.render.image_settings.file_format = "FFMPEG"
-scene.render.ffmpeg.format = "MPEG4"
-scene.render.ffmpeg.codec = "H264"
-scene.render.filepath = out_path
+# Blender 5 no longer exposes video containers through ImageFormatSettings.
+# Render numbered PNG frames; the workflow encodes them with FFmpeg.
+frames_dir = os.path.splitext(out_path)[0] + "_frames"
+os.makedirs(frames_dir, exist_ok=True)
+scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGBA"
+scene.render.filepath = os.path.join(frames_dir, "frame_")
 scene.camera.data.lens = 50
 
 # Friendly bob and waving motion.
