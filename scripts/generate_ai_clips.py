@@ -100,7 +100,7 @@ def generate_one(index: int, title: str, scene: dict):
         query = urlencode({"video_id": video_id, "model_name": MODEL})
         status_data = request(f"https://apihub.agnes-ai.com/agnesapi?{query}")
         status, result_url = extract_status(status_data)
-        if result_url and status in ("completed", "complete", "succeeded", "success", "finished"):
+        if result_url and (status in ("completed", "complete", "succeeded", "success", "finished") or not status):
             break
         if status in ("failed", "error", "cancelled", "canceled"):
             raise RuntimeError(f"Provider marked {scene_name} as {status}.")
