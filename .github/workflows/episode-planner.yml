@@ -1,13 +1,7 @@
-name: Mr Unibob Kid - episode planner
+name: Uniboby Kid - episode planner
 
 on:
   workflow_dispatch:
-    inputs:
-      localize:
-        description: "Also translate the episode and generate narration audio (uses paid Google Cloud APIs)"
-        required: false
-        default: false
-        type: boolean
   schedule:
     # Tuesday and Friday at 10:45 AM India time (05:15 UTC).
     - cron: "15 5 * * 2,5"
@@ -25,56 +19,12 @@ jobs:
           python-version: "3.12"
       - name: Generate original story and storyboard
         env:
-          # Scheduled runs must always create a package on both release-prep days.
-          FORCE_GENERATE: 'true'
+          FORCE_GENERATE: "true"
         run: python scripts/generate_episode.py
       - name: Save episode package
         uses: actions/upload-artifact@v4
         with:
           name: mr-unibob-kid-episode-package
           path: output/
-          if-no-files-found: ignore
-          retention-days: 30
-
-  localize-and-generate-voice:
-    needs: create-episode-package
-    if: github.event_name == 'workflow_dispatch' && inputs.localize == true
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: mr-unibob-kid-episode-package
-          path: output/
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install localization dependency
-        run: pip install -r requirements-localization.txt
-      - name: Configure Google Cloud credentials
-        env:
-          GOOGLE_TTS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_TTS_SERVICE_ACCOUNT_JSON }}
-        run: |
-          if [ -z "$GOOGLE_TTS_SERVICE_ACCOUNT_JSON" ]; then
-            echo "Missing GOOGLE_TTS_SERVICE_ACCOUNT_JSON repository secret."
-            exit 1
-          fi
-          printf '%s' "$GOOGLE_TTS_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/google-tts-service-account.json"
-          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/google-tts-service-account.json" >> "$GITHUB_ENV"
-      - name: Translate and synthesize narration
-        env:
-          GOOGLE_TRANSLATE_API_KEY: ${{ secrets.GOOGLE_TRANSLATE_API_KEY }}
-        run: |
-          if [ -z "$GOOGLE_TRANSLATE_API_KEY" ]; then
-            echo "Missing GOOGLE_TRANSLATE_API_KEY repository secret."
-            exit 1
-          fi
-          python scripts/localize_episode.py
-      - name: Save localized scripts and narration audio
-        uses: actions/upload-artifact@v4
-        with:
-          name: mr-unibob-kid-localized-audio-drafts
-          path: output/localized/
           if-no-files-found: error
           retention-days: 30
