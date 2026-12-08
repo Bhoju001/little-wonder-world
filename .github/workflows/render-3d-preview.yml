@@ -1,0 +1,49 @@
+name: Mr Unibob Kid - 3D animation preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      resolution:
+        description: Render size
+        required: true
+        type: choice
+        options:
+          - 720p
+          - 480p
+        default: 720p
+
+permissions:
+  contents: read
+
+jobs:
+  render-unibob:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+
+      - name: Render Unibob 3D animation
+        env:
+          RENDER_SIZE: ${{ inputs.resolution }}
+        run: |
+          mkdir -p output/animation
+          if [ "$RENDER_SIZE" = "480p" ]; then
+            sed -i 's/resolution_percentage = 75/resolution_percentage = 50/' animation/create_unibob_scene.py
+          fi
+          blender -b -t 2 --python animation/create_unibob_scene.py -- --output output/animation/unibob-garden-intro.mp4
+
+      - name: Upload video and editable Blender scene
+        uses: actions/upload-artifact@v4
+        with:
+          name: mr-unibob-kid-3d-preview
+          path: |
+            output/animation/unibob-garden-intro.mp4
+            output/animation/unibob-garden-intro.blend
+          if-no-files-found: error
+          retention-days: 14
