@@ -28,6 +28,22 @@ This optional stage uses Google Cloud Translation Basic and Google Cloud Text-to
 
 Never put credentials in source files, commit history, logs or artifacts. Do not enable the localization checkbox until both secrets are configured and cloud billing/limits are understood.
 
+
+## Optional AI-generated scene inserts (experimental)
+
+The manual workflow **Unibob - optional free AI video inserts** can create short 720p scene clips with the Agnes Video 2.5 Flash API and save them as a GitHub Actions artifact. This is an optional visual-assist stage alongside the procedural Blender character animation; it does not create a complete 30-minute episode by itself.
+
+One-time setup:
+1. Register at https://platform.agnes-ai.com/ and check that the **Agnes Video 2.5 Flash** model is available on your account.
+2. Create an API key.
+3. In this repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+4. Name the secret `AGNES_API_KEY` and paste the key value. Never put the key in source code, issues, chat, or logs.
+5. Open **Actions → Unibob - optional free AI video inserts → Run workflow**.
+
+The Flash model is advertised as a limited/free 720p option, but availability, free access, rate limits and shared queue capacity can change. The workflow uses conservative retries and may still be delayed or fail when the provider queue is full. It currently creates short scene inserts from the storyboard; the final long-form episode editor, audio mix and 30-minute timing are separate unfinished stages. Do not switch to a paid model or add billing for this project without checking with the channel owner first.
+
+Google Flow also offers a limited daily free credit allowance in its browser app, but it is not wired into unattended GitHub automation. Hugging Face ZeroGPU is useful for occasional experiments, but its free daily GPU quota is too small to render a full long episode. Use those only for selected manual test shots, not as the main 30-minute renderer.
+
 ## Review before use
 The generated translations and voices are drafts. A fluent speaker must review every language for meaning, pronunciation, age suitability and cultural fit. The audio is generated one scene at a time; final timing, mixing, subtitles and synchronization with the animation still need review. The workflow does not publish anything to YouTube.
 
