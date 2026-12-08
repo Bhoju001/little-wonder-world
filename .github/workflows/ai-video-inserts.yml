@@ -1,0 +1,33 @@
+name: Unibob - optional free AI video inserts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-ai-inserts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate a fresh episode storyboard
+        env:
+          FORCE_GENERATE: "true"
+        run: python scripts/generate_episode.py
+      - name: Generate short AI scene inserts
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL: https://apihub.agnes-ai.com/v1
+        run: python scripts/generate_ai_clips.py
+      - name: Save generated AI clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: unibob-ai-video-inserts
+          path: output/ai_clips/
+          if-no-files-found: error
+          retention-days: 14
