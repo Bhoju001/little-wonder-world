@@ -1,6 +1,10 @@
 name: Mr Unibob Kid - 3D animation preview
 
 on:
+  push:
+    paths:
+      - '.github/workflows/render-3d-preview.yml'
+      - 'animation/create_unibob_scene.py'
   workflow_dispatch:
     inputs:
       resolution:
@@ -30,7 +34,7 @@ jobs:
 
       - name: Render Unibob 3D animation
         env:
-          RENDER_SIZE: ${{ inputs.resolution }}
+          RENDER_SIZE: ${{ inputs.resolution || '720p' }}
         run: |
           mkdir -p output/animation
           if [ "$RENDER_SIZE" = "480p" ]; then
