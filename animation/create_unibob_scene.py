@@ -155,7 +155,7 @@ scene = bpy.context.scene
 scene.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
-scene.render.resolution_percentage = 75
+scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
 scene.frame_end = 96
