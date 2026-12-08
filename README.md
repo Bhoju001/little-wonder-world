@@ -9,25 +9,23 @@ A multilingual preschool entertainment project for children ages 2–5.
 - Source language: English
 - Initial localization set: Hindi, Kannada, Telugu, Tamil, Malayalam, Japanese, Spanish, French, German, Brazilian Portuguese, Arabic and Simplified Chinese
 - Content: original gentle 3D animated stories, early learning and adventures
-- Target cadence: one episode package every two days
+- Target cadence: twice-weekly episode preparation (Tuesday and Friday)
 
 ## Current automation
-GitHub Actions generates an original story, storyboard and translation-ready JSON templates on alternate UTC calendar days. The optional localization job can translate the episode and synthesize separate MP3 narration tracks for the 12 non-English launch languages. Download artifacts from the workflow run:
-- `mr-unibob-kid-episode-package`
-- `mr-unibob-kid-localized-audio-drafts` (only when localization is manually enabled)
 
-## Enable translation and voice generation
-This optional stage uses Google Cloud Translation Basic and Google Cloud Text-to-Speech. These are metered cloud services and may incur charges; check current pricing and quotas before enabling them.
+GitHub Actions creates an original story package and localization templates twice weekly, on Tuesdays and Fridays at 10:45 AM India time. The workflow is free-only and does not call paid translation or voice APIs.
 
-1. Create a Google Cloud project and enable **Cloud Translation API** and **Cloud Text-to-Speech API**. Set billing and quotas/alerts deliberately.
-2. Create a restricted API key for Cloud Translation and a service account with permission to use Cloud Text-to-Speech. Restrict credentials to the required APIs and protect them.
-3. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-4. Add `GOOGLE_TRANSLATE_API_KEY` with the Translation API key.
-5. Add `GOOGLE_TTS_SERVICE_ACCOUNT_JSON` with the full service-account JSON key contents.
-6. Open **Actions → Mr Unibob Kid - episode planner → Run workflow** and set **localize** to true.
+Download the `mr-unibob-kid-episode-package` artifact from the planner workflow. These are story and production-planning assets, not a finished episode.
 
-Never put credentials in source files, commit history, logs or artifacts. Do not enable the localization checkbox until both secrets are configured and cloud billing/limits are understood.
+## First launch schedule
 
+See [the production roadmap](docs/production-roadmap.md) and [release plan](config/release-plan.json). The first 30-minute episode is targeted for 31 December 2026. After launch, target Tuesday and Friday uploads at 6:00 PM IST. These are targets, not automatic public uploads.
+
+## Long-form assembly
+
+The manual workflow **Uniboby Kid - assemble and validate long-form episode** assembles prepared scene MP4s and narration from the expected `output/scenes/` and `output/audio/` folders. It refuses to pad or loop short clips to fake a 30-minute duration. It creates a technical quality report; passing that report does not replace human visual, audio or child-safety review.
+
+The core production path must remain free: Blender, FFmpeg and open-source/offline tools. Optional hosted AI generators may be used only when a genuinely free quota is available. Never add paid APIs, credits or billing without the channel owner's approval.
 
 ## Optional AI-generated scene inserts (experimental)
 
