@@ -1,62 +1,59 @@
-# Mr. Unibob Kid
+# Uniboby Kid
 
-A multilingual preschool entertainment project for children ages 2–5.
+A free-first preschool animation project for children ages 2–5.
 
-## Channel identity
-- Channel: **Mr. Unibob Kid**
-- Character brand: **Unibob**
-- Channel model: one YouTube channel with localized language audio tracks
-- Source language: English
-- Initial localization set: Hindi, Kannada, Telugu, Tamil, Malayalam, Japanese, Spanish, French, German, Brazilian Portuguese, Arabic and Simplified Chinese
-- Content: original gentle 3D animated stories, early learning and adventures
-- Target cadence: twice-weekly episode preparation (Tuesday and Friday)
+## Channel and content
+- Brand: **Uniboby Kid**
+- Main character: **Unibob**
+- Story source language: English
+- Planned language expansion: Hindi, Kannada, Telugu, Tamil, Malayalam, Japanese, Spanish, French, German, Brazilian Portuguese, Arabic and Simplified Chinese
+- Content: original, gentle 3D stories and early-learning adventures
+- First full episode target: **31 December 2026**
+- After launch: **Tuesday and Friday**, target publication time **6:00 PM Asia/Kolkata**
 
-## Current automation
+The connected YouTube channel currently displays **Mr. Unibob Kid**. Changing the public channel name is a separate YouTube Studio action and has not been done by this repository.
 
-GitHub Actions creates an original story package and localization templates twice weekly, on Tuesdays and Fridays at 10:45 AM India time. The workflow is free-only and does not call paid translation or voice APIs.
+## Scheduled story preparation
 
-Download the `mr-unibob-kid-episode-package` artifact from the planner workflow. These are story and production-planning assets, not a finished episode.
+The GitHub Actions workflow **Uniboby Kid - episode planner** runs Tuesdays and Fridays at 10:45 AM India time. It creates an original story package and localization templates and stores them as the `mr-unibob-kid-episode-package` artifact.
 
-## First launch schedule
+This stage is a story-planning workflow only. It does not produce a finished episode, translations, voice tracks, or YouTube uploads.
 
-See [the production roadmap](docs/production-roadmap.md) and [release plan](config/release-plan.json). The first 30-minute episode is targeted for 31 December 2026. After launch, target Tuesday and Friday uploads at 6:00 PM IST. These are targets, not automatic public uploads.
+## Long-form assembly gate
 
-## Long-form assembly
+The manual workflow **Uniboby Kid - assemble and validate long-form episode** expects:
+- Rendered scene clips in `output/scenes/scene-01.mp4`, etc.
+- A complete narration track at `output/audio/narration.wav`
+- Optional music at `output/audio/music.wav`
+- Optional subtitles at `output/subtitles.srt`
 
-The manual workflow **Uniboby Kid - assemble and validate long-form episode** assembles prepared scene MP4s and narration from the expected `output/scenes/` and `output/audio/` folders. It refuses to pad or loop short clips to fake a 30-minute duration. It creates a technical quality report; passing that report does not replace human visual, audio or child-safety review.
+It uses FFmpeg to assemble the scenes and checks that the footage and final export are approximately 30 minutes. It refuses to pad or loop short clips to fake the target duration. The quality report is a technical check, not a child-safety or creative approval.
 
-The core production path must remain free: Blender, FFmpeg and open-source/offline tools. Optional hosted AI generators may be used only when a genuinely free quota is available. Never add paid APIs, credits or billing without the channel owner's approval.
+## Free-only policy
 
-## Optional AI-generated scene inserts (experimental)
+- Core production must use free tools: Blender, FFmpeg and open-source/offline software.
+- Hosted AI video services are optional experiments only when their free quota is confirmed. Free quotas, access and queues can change.
+- The optional Agnes workflow needs an API key and has not been validated end-to-end; it is not a required dependency.
+- Google Cloud Translation and Text-to-Speech are metered services and are deliberately excluded from the free-only scheduled workflow.
+- Never add paid credits, subscriptions or billing without the channel owner's explicit approval.
+- Never put credentials in source code, commits, logs or artifacts.
 
-The manual workflow **Unibob - optional free AI video inserts** can create short 720p scene clips with the Agnes Video 2.5 Flash API and save them as a GitHub Actions artifact. This is an optional visual-assist stage alongside the procedural Blender character animation; it does not create a complete 30-minute episode by itself.
+## Release schedule and milestones
 
-One-time setup:
-1. Register at https://platform.agnes-ai.com/ and check that the **Agnes Video 2.5 Flash** model is available on your account.
-2. Create an API key.
-3. In this repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-4. Name the secret `AGNES_API_KEY` and paste the key value. Never put the key in source code, issues, chat, or logs.
-5. Open **Actions → Unibob - optional free AI video inserts → Run workflow**.
+See [the production roadmap](docs/production-roadmap.md) and [machine-readable release plan](config/release-plan.json). Dates are targets. A video is not scheduled or published automatically just because a date appears in the plan.
 
-The Flash model is advertised as a limited/free 720p option, but availability, free access, rate limits and shared queue capacity can change. The workflow uses conservative retries and may still be delayed or fail when the provider queue is full. It currently creates short scene inserts from the storyboard; the final long-form episode editor, audio mix and 30-minute timing are separate unfinished stages. Do not switch to a paid model or add billing for this project without checking with the channel owner first.
+## Current limitations — read before expecting an upload
 
-Google Flow also offers a limited daily free credit allowance in its browser app, but it is not wired into unattended GitHub automation. Hugging Face ZeroGPU is useful for occasional experiments, but its free daily GPU quota is too small to render a full long episode. Use those only for selected manual test shots, not as the main 30-minute renderer.
+The repository currently has a procedural Unibob Blender preview (4 seconds), story-package generation, localization templates, an experimental short-clip API integration, and a long-form FFmpeg assembly gate.
 
-## Review before use
-The generated translations and voices are drafts. A fluent speaker must review every language for meaning, pronunciation, age suitability and cultural fit. The audio is generated one scene at a time; final timing, mixing, subtitles and synchronization with the animation still need review. The workflow does not publish anything to YouTube.
+The following still need to be built and tested: a detailed 30-minute screenplay, 30-minute scene animation/rendering, reliable narration and dialogue, lip-sync, original music and sound effects, subtitle timing, thumbnail generation, full end-to-end quality checks, and the YouTube upload/scheduling integration.
 
-## What is not automated yet
-This project does **not** render finished 3D videos, create thumbnails, generate music/sound effects, synchronize the narration to final animation, or publish to YouTube. YouTube publishing requires OAuth authorization and a separate upload workflow. Multi-language audio-track availability and upload options depend on current YouTube account/API support.
+The first 30-minute episode is therefore a **target**, not a guaranteed delivery. Do not publish until the complete file has passed technical, creative, audio, language and child-safety review and the channel owner approves the exact upload.
 
-## Run manually
-Open **Actions**, select **Mr Unibob Kid - episode planner**, then choose **Run workflow**. Leave **localize** off for story templates only; turn it on only after configuring the paid-service secrets above.
+## Manual actions
 
-## Next stages
-1. Approve a consistent Unibob character design and visual style.
-2. Connect a working video-rendering pipeline.
-3. Review localized scripts and narration with fluent speakers.
-4. Add licensed/original music, sound effects, captions and thumbnails.
-5. Configure YouTube OAuth and upload privately for review before enabling public scheduling.
-6. Add analytics-based topic selection without copying other creators.
+- Open **Actions → Uniboby Kid - episode planner → Run workflow** to create a story package immediately.
+- Open **Actions → Uniboby Kid - assemble and validate long-form episode → Run workflow** only after the expected scene and audio files exist.
+- Open **Actions → Unibob - optional free AI video inserts → Run workflow** only after confirming the provider's current free access and adding the secret safely.
 
-Use only original stories and assets you own or are licensed to use.
+Use original stories and assets that you own or are licensed to use.
