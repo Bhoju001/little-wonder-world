@@ -152,7 +152,8 @@ fill.data.size = 5
 fill.rotation_euler = (Vector((0,0,1.8))-fill.location).to_track_quat("-Z","Y").to_euler()
 
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"
+# Ubuntu Blender 5.0.1 exposes the Eevee engine as BLENDER_EEVEE.
+scene.render.engine = "BLENDER_EEVEE"
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
 scene.render.resolution_percentage = 100
