@@ -14,7 +14,7 @@ on:
         options:
           - 720p
           - 480p
-        default: 720p
+        default: 480p
 
 permissions:
   contents: read
@@ -34,7 +34,8 @@ jobs:
 
       - name: Render Unibob 3D animation
         env:
-          RENDER_SIZE: ${{ inputs.resolution || '720p' }}
+          RENDER_SIZE: ${{ inputs.resolution || '480p' }}
+          UNIBOB_FAST_PREVIEW: 'true'
         run: |
           mkdir -p output/animation
           if [ "$RENDER_SIZE" = "480p" ]; then
