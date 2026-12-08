@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
 """Translate an episode and synthesize per-scene narration using Google Cloud APIs.
 
-Required environment:
-  GOOGLE_TRANSLATE_API_KEY
-  GOOGLE_APPLICATION_CREDENTIALS (service-account JSON file path)
-Optional:
-  LOCALIZATION_INPUT (episode JSON path; defaults to newest output/*.json)
-  TTS_SPEAKING_RATE (default 0.92)
+Required environment: GOOGLE_TRANSLATE_API_KEY and GOOGLE_APPLICATION_CREDENTIALS.
 This creates drafts/audio only. It never publishes to YouTube.
 """
 import base64
+import html
 import json
 import os
-import re
 import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 VOICE_LANG = {
-    "hi": "hi-IN", "kn": "kn-IN", "te": "te-IN", "ta": "ta-IN",
+    "en": "en-IN", "hi": "hi-IN", "kn": "kn-IN", "te": "te-IN", "ta": "ta-IN",
     "ml": "ml-IN", "ja": "ja-JP", "es": "es-ES", "fr": "fr-FR",
     "de": "de-DE", "pt-BR": "pt-BR", "ar": "ar-XA", "zh-Hans": "cmn-CN"
 }
@@ -43,7 +38,7 @@ def translate_many(texts, target, api_key):
     payload = {"q": texts, "source": "en", "target": target, "format": "text"}
     result = request_json("https://translation.googleapis.com/language/translate/v2?" + params,
                           payload, {"Content-Type": "application/json; charset=utf-8"})
-    return [item["translatedText"] for item in result["data"]["translations"]]
+    return [html.unescape(item["translatedText"]) for item in result["data"]["translations"]]
 
 
 def google_credentials():
@@ -81,10 +76,6 @@ def synthesize(text, language_code, voice_name, token, destination):
     destination.write_bytes(base64.b64decode(data["audioContent"]))
 
 
-def slug(value):
-    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")[:60] or "episode"
-
-
 def main():
     api_key = os.getenv("GOOGLE_TRANSLATE_API_KEY")
     if not api_key:
@@ -105,36 +96,51 @@ def main():
     source_title = episode["title"]
     source_description = episode.get("description", "")
     source_lines = [scene["visual_direction"] for scene in scenes]
+    report = {"episode_id": episode_path.stem, "completed": [], "failed": {}}
 
     for locale, voice_language in VOICE_LANG.items():
-        target = TRANSLATE_LANG[locale]
-        translated = translate_many([source_title, source_description] + source_lines, target, api_key)
-        title, description, *narration = translated
-        voice_name = choose_voice(voice_language, token)
-        folder = Path("output") / "localized" / locale
-        folder.mkdir(parents=True, exist_ok=True)
-        audio_files = []
-        for index, text in enumerate(narration, start=1):
-            audio_path = folder / f"scene-{index:02d}.mp3"
-            synthesize(text, voice_language, voice_name, token, audio_path)
-            audio_files.append(str(audio_path))
-        package = {
-            "episode_id": episode_path.stem, "locale": locale,
-            "language": next((x["name"] for x in episode.get("localization", {}).get("locales", [])
-                              if x["code"] == locale), locale),
-            "title": title, "description": description,
-            "narration": [{"scene": i + 1, "text": text, "audio_file": audio_files[i]}
-                          for i, text in enumerate(narration)],
-            "tts_provider": "Google Cloud Text-to-Speech", "voice": voice_name,
-            "translation_provider": "Google Cloud Translation",
-            "review": {"native_speaker_checked": False, "child_safe": False, "timing_checked": False},
-            "publish_ready": False
-        }
-        (folder / "localized-package.json").write_text(
-            json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Prepared {locale}: {len(audio_files)} MP3 scene tracks using {voice_name}")
+        try:
+            if locale == "en":
+                title, description, narration = source_title, source_description, source_lines
+            else:
+                translated = translate_many([source_title, source_description] + source_lines,
+                                            TRANSLATE_LANG[locale], api_key)
+                title, description, *narration = translated
+            voice_name = choose_voice(voice_language, token)
+            folder = Path("output") / "localized" / locale
+            folder.mkdir(parents=True, exist_ok=True)
+            audio_files = []
+            for index, text in enumerate(narration, start=1):
+                audio_path = folder / f"scene-{index:02d}.mp3"
+                synthesize(text, voice_language, voice_name, token, audio_path)
+                audio_files.append(str(audio_path))
+            language_name = next((x["name"] for x in episode.get("localization", {}).get("locales", [])
+                                  if x["code"] == locale), locale)
+            package = {
+                "episode_id": episode_path.stem, "locale": locale, "language": language_name,
+                "title": title, "description": description,
+                "narration": [{"scene": i + 1, "text": text, "audio_file": audio_files[i]}
+                              for i, text in enumerate(narration)],
+                "tts_provider": "Google Cloud Text-to-Speech", "voice": voice_name,
+                "translation_provider": "Google Cloud Translation" if locale != "en" else "source English",
+                "review": {"native_speaker_checked": False, "child_safe": False, "timing_checked": False},
+                "publish_ready": False
+            }
+            (folder / "localized-package.json").write_text(
+                json.dumps(package, ensure_ascii=False, indent=2), encoding="utf-8")
+            report["completed"].append(locale)
+            print(f"Prepared {locale}: {len(audio_files)} MP3 scene tracks using {voice_name}")
+        except Exception as error:
+            report["failed"][locale] = str(error)
+            print(f"Skipped {locale}: {error}", file=sys.stderr)
 
-    print("Localization drafts created. Native-speaker review is required; nothing was published.")
+    report_path = Path("output") / "localized" / "localization-report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Localization finished: {len(report['completed'])} completed, {len(report['failed'])} failed.")
+    print("Native-speaker review is required; nothing was published.")
+    if not report["completed"]:
+        raise RuntimeError("No language audio tracks could be generated.")
 
 
 if __name__ == "__main__":
