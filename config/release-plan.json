@@ -1,0 +1,86 @@
+{
+  "channel": "Uniboby Kid",
+  "first_episode_deadline": "2026-12-31",
+  "first_episode_target_duration_seconds": 1800,
+  "first_episode_target_duration_minutes": 30,
+  "timezone": "Asia/Kolkata",
+  "cadence_after_first_episode": "twice_weekly",
+  "recurring_upload_days": [
+    "Tuesday",
+    "Friday"
+  ],
+  "recurring_upload_local_time": "18:00",
+  "next_target_uploads": [
+    "2027-01-05",
+    "2027-01-08",
+    "2027-01-12",
+    "2027-01-15"
+  ],
+  "schedule_note": "Dates are targets only. Uploads require a completed, quality-checked video and explicit owner approval.",
+  "milestones": [
+    {
+      "date": "2026-12-10",
+      "deliverable": "Lock first episode story, learning objective and 30-minute scene outline"
+    },
+    {
+      "date": "2026-12-14",
+      "deliverable": "Reusable Unibob character and scene templates; test multi-scene rendering"
+    },
+    {
+      "date": "2026-12-18",
+      "deliverable": "English narration, dialogue timing and subtitle pipeline"
+    },
+    {
+      "date": "2026-12-22",
+      "deliverable": "Music, sound effects and FFmpeg assembly pipeline"
+    },
+    {
+      "date": "2026-12-25",
+      "deliverable": "Optional free AI visual inserts tested; fallback path retained"
+    },
+    {
+      "date": "2026-12-28",
+      "deliverable": "Full-duration render test and automated technical quality checks"
+    },
+    {
+      "date": "2026-12-30",
+      "deliverable": "Final review, thumbnail, metadata and upload package"
+    },
+    {
+      "date": "2026-12-31",
+      "deliverable": "Target first 30-minute episode upload after approval"
+    }
+  ],
+  "language_strategy": {
+    "master_language": "English",
+    "planned_locales": [
+      "hi",
+      "kn",
+      "te",
+      "ta",
+      "ml",
+      "ja",
+      "es",
+      "fr",
+      "de",
+      "pt-BR",
+      "ar",
+      "zh-Hans"
+    ],
+    "release_rule": "Do not publish machine translations or synthetic narration until reviewed for meaning, pronunciation and child safety."
+  },
+  "free_only_policy": {
+    "paid_apis_allowed": false,
+    "provider_keys_must_not_be_required_for_core_pipeline": true,
+    "optional_free_services_may_be_used_when_quota_is_confirmed": true,
+    "fallback": "Blender + FFmpeg + offline/open-source voice and subtitle tools"
+  },
+  "publish_gate": {
+    "require_full_duration": true,
+    "require_audio_video_sync_review": true,
+    "require_child_safety_review": true,
+    "require_thumbnail_and_metadata": true,
+    "require_owner_approval": true,
+    "auto_public_upload": false
+  }
+}
