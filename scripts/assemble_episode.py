@@ -14,13 +14,14 @@ from pathlib import Path
 import json
 import shutil
 import subprocess
+import os
 import sys
 
 ROOT = Path("output")
 SCENES = ROOT / "scenes"
 AUDIO = ROOT / "audio"
-TARGET_SECONDS = int(__import__("os")..getenv("TARGET_DURATION_SECONDS", "1800"))
-TOLERANCE_SECONDS = int(__import__("os").getenv("DURATION_TOLERANCE_SECONDS", "60"))
+TARGET_SECONDS = int(os.getenv("TARGET_DURATION_SECONDS", "1800"))
+TOLERANCE_SECONDS = int(os.getenv("DURATION_TOLERANCE_SECONDS", "60"))
 OUT = ROOT / "final" / "uniboby-kid-episode.mp4"
 
 
