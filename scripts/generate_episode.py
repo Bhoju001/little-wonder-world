@@ -7,6 +7,7 @@ translated audio, or YouTube uploads.
 from datetime import datetime, timezone
 from pathlib import Path
 import json
+import os
 
 IDEAS = [
  ("Unibob and the Missing Rainbow","Colours and helping friends",[
@@ -41,7 +42,7 @@ LOCALES = [
 ]
 
 now=datetime.now(timezone.utc)
-if now.timetuple().tm_yday % 2:
+if now.timetuple().tm_yday % 2 and os.getenv("FORCE_GENERATE") != "true":
  print("Off-day: package generation is scheduled for alternate UTC calendar days.")
  raise SystemExit(0)
 title,lesson,scenes=IDEAS[((now.timetuple().tm_yday//2)-1)%len(IDEAS)]
