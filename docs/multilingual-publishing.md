@@ -1,24 +1,28 @@
 # Multilingual publishing plan
 
 ## Channel model
-Keep one channel: **Mr. Unibob Kid**. Produce one master animation with no dialogue baked into the picture, then attach separate language audio tracks where the channel's YouTube Studio account supports multi-language audio. Do not create one channel per language for the launch.
+Keep one channel: **Mr. Unibob Kid**. Produce one master animation with no dialogue baked into the picture, then prepare separate localized audio tracks and metadata. Do not create one channel per language for the launch.
 
 ## Launch language set
-English (source), Hindi, Kannada, Telugu, Tamil, Malayalam, Japanese, Spanish, French, German, Brazilian Portuguese, Arabic and Simplified Chinese. This is a practical first localization set, not a claim to support every language on day one. Add languages after translation and voice quality can be checked.
+English (source), Hindi, Kannada, Telugu, Tamil, Malayalam, Japanese, Spanish, French, German, Brazilian Portuguese, Arabic and Simplified Chinese. The optional localization script currently generates drafts for the 12 non-English locales. Add languages only after translation and voice quality can be checked.
 
-## Per-episode localization
-The generator creates one JSON template per locale under `output/localization/`. Each template contains title, description and narration fields. Empty translation fields are intentional: a fluent speaker must translate and review them. Machine translation alone is not approved for child-directed narration.
+## Automated localization stage
+`scripts/localize_episode.py` uses:
+- Google Cloud Translation Basic (API key) to translate the title, description and scene narration from English.
+- Google Cloud Text-to-Speech (service-account credentials) to create one MP3 per scene and language.
+- Separate locale folders under `output/localized/<locale>/`, each containing audio files and a `localized-package.json` manifest.
 
-For each language:
-1. Translate naturally for preschool children; preserve the lesson and character names.
-2. Have a fluent reviewer check grammar, age suitability and cultural references.
-3. Record or synthesize a distinct narration track using a voice licensed for commercial use.
-4. Time the track to the master animation and check pronunciation, volume and pacing.
-5. Prepare localized subtitles/captions, title, description and tags.
-6. Upload the language audio track and metadata in YouTube Studio/API only after checking current account and API support.
+The localization job is manual opt-in in GitHub Actions. It runs only when the workflow is manually dispatched with the `localize` input enabled. Scheduled story generation does not call the paid APIs. Google Cloud services are metered; check current pricing, quotas and billing before enabling.
+
+## Configure GitHub secrets
+Add these repository Actions secrets:
+- `GOOGLE_TRANSLATE_API_KEY`: a restricted Cloud Translation API key.
+- `GOOGLE_TTS_SERVICE_ACCOUNT_JSON`: the complete JSON key for a service account permitted to call Cloud Text-to-Speech.
+
+Enable Cloud Translation API and Cloud Text-to-Speech API in the Google Cloud project. Apply least-privilege access, API restrictions, quotas and billing alerts. Never commit secrets or print them in logs.
+
+## Review gate
+The machine translations and generated voices are drafts, not approved children's content. A fluent speaker must review meaning, pronunciation, age suitability and cultural fit for every locale. Check timing and audio quality against the final animation, create captions, and confirm metadata before publishing. The workflow deliberately does not upload to YouTube.
 
 ## Automation boundary
-The current GitHub Action creates storyboards and translation-ready JSON templates. It does **not** translate text, create voices, render animation, make subtitles, or publish to YouTube. Those stages need selected providers, credentials, licensing checks and a review gate. Never commit API keys or OAuth tokens to the repository.
-
-## Quality gate
-Do not publish a locale until its translation, narration, captions and timing have passed human review. Keep the same character design, story events and learning objective in every language.
+The current GitHub Action creates storyboards and translation-ready templates by default. The optional paid stage translates and generates scene-level MP3 narration. It does **not** render animation, compose/mix audio, create subtitles, generate thumbnails, synchronize tracks to a finished video, or publish to YouTube. Those stages need further tools, licensing checks, credentials and a human review gate.
