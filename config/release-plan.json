@@ -1,6 +1,6 @@
 {
   "channel": "Uniboby Kid",
-  "first_episode_deadline": "2026-12-31",
+  "first_episode_deadline": "2026-12-14",
   "first_episode_target_duration_seconds": 1800,
   "first_episode_target_duration_minutes": 30,
   "timezone": "Asia/Kolkata",
@@ -16,39 +16,31 @@
     "2027-01-12",
     "2027-01-15"
   ],
-  "schedule_note": "Dates are targets only. Uploads require a completed, quality-checked video and explicit owner approval.",
+  "schedule_note": "Urgent target: first complete 30-minute episode upload by 2026-12-14, before 2026-12-15. This is not guaranteed; repository currently only has a short Blender preview and no finished episode. Public upload requires explicit owner approval.",
   "milestones": [
     {
+      "date": "2026-12-09",
+      "deliverable": "Lock 30-minute script, scene list and visual style"
+    },
+    {
       "date": "2026-12-10",
-      "deliverable": "Lock first episode story, learning objective and 30-minute scene outline"
+      "deliverable": "Build reusable scenes and render first sequence"
+    },
+    {
+      "date": "2026-12-11",
+      "deliverable": "Produce scenes, narration, music and subtitles"
+    },
+    {
+      "date": "2026-12-12",
+      "deliverable": "Assemble full episode and run technical checks"
+    },
+    {
+      "date": "2026-12-13",
+      "deliverable": "Review full video, fix defects, create thumbnail and metadata"
     },
     {
       "date": "2026-12-14",
-      "deliverable": "Reusable Unibob character and scene templates; test multi-scene rendering"
-    },
-    {
-      "date": "2026-12-18",
-      "deliverable": "English narration, dialogue timing and subtitle pipeline"
-    },
-    {
-      "date": "2026-12-22",
-      "deliverable": "Music, sound effects and FFmpeg assembly pipeline"
-    },
-    {
-      "date": "2026-12-25",
-      "deliverable": "Optional free AI visual inserts tested; fallback path retained"
-    },
-    {
-      "date": "2026-12-28",
-      "deliverable": "Full-duration render test and automated technical quality checks"
-    },
-    {
-      "date": "2026-12-30",
-      "deliverable": "Final review, thumbnail, metadata and upload package"
-    },
-    {
-      "date": "2026-12-31",
-      "deliverable": "Target first 30-minute episode upload after approval"
+      "deliverable": "Target upload of the complete 30-minute episode after owner approval"
     }
   ],
   "language_strategy": {
@@ -82,5 +74,6 @@
     "require_thumbnail_and_metadata": true,
     "require_owner_approval": true,
     "auto_public_upload": false
-  }
+  },
+  "pipeline_prototype_deadline": "2026-12-12"
 }
