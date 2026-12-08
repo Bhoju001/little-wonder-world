@@ -101,6 +101,16 @@ uv("Right hand", (1.18,-0.02,1.55), (0.22,0.20,0.22), yellow)
 uv("Left shoe", (-0.48,-0.03,0.68), (0.34,0.42,0.18), orange)
 uv("Right shoe", (0.48,-0.03,0.68), (0.34,0.42,0.18), orange)
 
+# Parent every mascot part to one invisible root so the whole character moves together.
+character_parts = list(bpy.context.scene.objects)
+bpy.ops.object.empty_add(type="PLAIN_AXES", location=(0,0,0))
+character_root = bpy.context.object
+character_root.name = "UNIBOB - animation root"
+for part in character_parts:
+    world_matrix = part.matrix_world.copy()
+    part.parent = character_root
+    part.matrix_world = world_matrix
+
 # Garden stage.
 cube("Garden floor", (0,0,-0.05), (200,200,0.1), green, 0)
 cube("Blue sky background", (0,5,5), (200,0.1,200), sky, 0)
@@ -143,7 +153,6 @@ fill.rotation_euler = (Vector((0,0,1.8))-fill.location).to_track_quat("-Z","Y").
 
 scene = bpy.context.scene
 scene.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4,2,0) else "BLENDER_EEVEE"
-scene.eevee.taa_render_samples = 32 if hasattr(scene, "eevee") else 32
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
 scene.render.resolution_percentage = 75
@@ -160,11 +169,9 @@ scene.render.filepath = out_path
 scene.camera.data.lens = 50
 
 # Friendly bob and waving motion.
-for frame, z in [(1,2.05),(24,2.18),(48,2.05),(72,2.18),(96,2.05)]:
-    body.location.z = z
-    body.keyframe_insert(data_path="location", frame=frame)
-    tuft.location.z = z+1.18
-    tuft.keyframe_insert(data_path="location", frame=frame)
+for frame, z in [(1,0.0),(24,0.13),(48,0.0),(72,0.13),(96,0.0)]:
+    character_root.location.z = z
+    character_root.keyframe_insert(data_path="location", frame=frame)
 for frame, angle in [(1,-0.65),(12,0.35),(24,-0.65),(36,0.35),(48,-0.65),(60,0.35),(72,-0.65),(84,0.35),(96,-0.65)]:
     left_arm.rotation_euler[1] = angle
     left_arm.keyframe_insert(data_path="rotation_euler", frame=frame)
