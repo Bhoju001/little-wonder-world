@@ -24,6 +24,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Generate original story and storyboard
+        env:
+          FORCE_GENERATE: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
         run: python scripts/generate_episode.py
       - name: Save episode package
         uses: actions/upload-artifact@v4
