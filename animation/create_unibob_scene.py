@@ -44,7 +44,7 @@ def smooth(obj):
     return obj
 
 def uv(name, loc, scale, mat):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, location=loc)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, location=loc)
     obj = bpy.context.object
     obj.name = name
     obj.scale = scale
@@ -153,7 +153,18 @@ fill.rotation_euler = (Vector((0,0,1.8))-fill.location).to_track_quat("-Z","Y").
 
 scene = bpy.context.scene
 # Ubuntu Blender 5.0.1 exposes the Eevee engine as BLENDER_EEVEE.
-scene.render.engine = "BLENDER_EEVEE"
+# Fast headless preview mode uses Blender Workbench to avoid the very slow
+# software-Eevee rendering observed on GitHub-hosted CPU runners. Set
+# UNIBOB_FAST_PREVIEW=false only when a suitable GPU renderer is available.
+if os.getenv("UNIBOB_FAST_PREVIEW", "true").lower() == "true":
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.shading.light = "STUDIO"
+    scene.display.shading.color_type = "MATERIAL"
+    scene.display.shading.show_shadows = True
+    scene.display.shading.show_cavity = True
+    scene.display.shading.cavity_type = "WORLD"
+else:
+    scene.render.engine = "BLENDER_EEVEE"
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
 scene.render.resolution_percentage = 100
