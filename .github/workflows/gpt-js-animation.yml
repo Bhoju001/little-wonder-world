@@ -2,6 +2,9 @@ name: GPT JS animation engine smoke render
 
 on:
   workflow_dispatch:
+  schedule:
+    # 08:00 India Standard Time on 11 December 2026
+    - cron: "30 2 11 12 *"
   push:
     paths:
       - "animation/gpt-js-demo/**"
