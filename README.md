@@ -1,59 +1,44 @@
 # Uniboby Kid
 
-A free-first preschool animation project for children ages 2–5.
+An original, free-first animated-story project.
 
-## Channel and content
+## Current creative direction
 - Brand: **Uniboby Kid**
 - Main character: **Unibob**
-- Story source language: English
-- Planned language expansion: Hindi, Kannada, Telugu, Tamil, Malayalam, Japanese, Spanish, French, German, Brazilian Portuguese, Arabic and Simplified Chinese
-- Content: original, gentle 3D stories and early-learning adventures
-- First full episode target: **14 December 2026**
-- After launch: **Tuesday and Friday**, target publication time **6:00 PM Asia/Kolkata**
+- Audience: children and young teens, ages **2–15** (each episode must be age-appropriate and labelled)
+- Visual direction: original **2D watercolor-anime** atmosphere, expressive characters, soft painted landscapes and gentle cinematic movement
+- Story language: English first; localization is a later stage
+- Release target: **two episodes per month**
+- Budget: free/open-source tools only; no paid credits or subscriptions without explicit owner approval
 
-The connected YouTube channel currently displays **Mr. Unibob Kid**. Changing the public channel name is a separate YouTube Studio action and has not been done by this repository.
+This direction supersedes the earlier 3D preschool-only / twice-weekly plan.
 
-## Scheduled story preparation
+## 2D animation prototype
+The new prototype is documented in [2D watercolor animation](docs/2d-watercolor-animation.md).
 
-The GitHub Actions workflow **Uniboby Kid - episode planner** runs Tuesdays and Fridays at 10:45 AM India time. It creates an original story package and localization templates and stores them as the `mr-unibob-kid-episode-package` artifact.
+- animation/render_2d_watercolor.py creates a short original animated garden scene with character bobbing, walking steps, waving, blinking, drifting clouds and stable paper texture.
+- .github/workflows/render-2d-watercolor.yml renders PNG frames, encodes an MP4 with FFmpeg, checks the export and uploads a GitHub Actions artifact.
+- To render it: Actions → **Uniboby Kid - 2D watercolor animation prototype** → Run workflow.
 
-This stage is a story-planning workflow only. It does not produce a finished episode, translations, voice tracks, or YouTube uploads.
+This is a first motion prototype, not a complete episode or a production-grade character rig.
 
-## Long-form assembly gate
+## Existing project components
+- animation/create_unibob_scene.py: earlier procedural 3D mascot preview.
+- scripts/generate_episode.py: story-package generation.
+- scripts/localize_episode.py: localization templates/workflow.
+- scripts/assemble_episode.py: FFmpeg long-form assembly gate. It requires actual scene clips and narration; it does not create animation or voices.
+- .github/workflows/episode-planner.yml: story planning only.
+- .github/workflows/assemble-episode.yml: manual assembly/validation only.
 
-The manual workflow **Uniboby Kid - assemble and validate long-form episode** expects:
-- Rendered scene clips in `output/scenes/scene-01.mp4`, etc.
-- A complete narration track at `output/audio/narration.wav`
-- Optional music at `output/audio/music.wav`
-- Optional subtitles at `output/subtitles.srt`
+## Next production milestones
+1. Review the 2D prototype visually and refine Unibob's model sheet.
+2. Build reusable character poses, expression sheets, backgrounds and scene templates.
+3. Add dialogue, lip-sync, narration and sound design.
+4. Create a complete storyboard and short pilot story.
+5. Add subtitles, thumbnail, technical checks and child-safety/creative review.
+6. Publish only after the owner approves the exact final video.
 
-It uses FFmpeg to assemble the scenes and checks that the footage and final export are approximately 30 minutes. It refuses to pad or loop short clips to fake the target duration. The quality report is a technical check, not a child-safety or creative approval.
+## Publishing and safety
+No workflow in this repository should be treated as proof that a finished episode has been uploaded or scheduled. YouTube publishing is not implemented here. Every release needs full technical, creative, audio, language and age-appropriateness review and explicit owner approval.
 
-## Free-only policy
-
-- Core production must use free tools: Blender, FFmpeg and open-source/offline software.
-- Hosted AI video services are optional experiments only when their free quota is confirmed. Free quotas, access and queues can change.
-- The optional Agnes workflow needs an API key and has not been validated end-to-end; it is not a required dependency.
-- Google Cloud Translation and Text-to-Speech are metered services and are deliberately excluded from the free-only scheduled workflow.
-- Never add paid credits, subscriptions or billing without the channel owner's explicit approval.
-- Never put credentials in source code, commits, logs or artifacts.
-
-## Release schedule and milestones
-
-See [the production roadmap](docs/production-roadmap.md) and [machine-readable release plan](config/release-plan.json). Dates are targets. A video is not scheduled or published automatically just because a date appears in the plan.
-
-## Current limitations — read before expecting an upload
-
-The repository currently has a procedural Unibob Blender preview (4 seconds), story-package generation, localization templates, an experimental short-clip API integration, and a long-form FFmpeg assembly gate.
-
-The following still need to be built and tested: a detailed 30-minute screenplay, 30-minute scene animation/rendering, reliable narration and dialogue, lip-sync, original music and sound effects, subtitle timing, thumbnail generation, full end-to-end quality checks, and the YouTube upload/scheduling integration.
-
-The first 30-minute episode is therefore a **target**, not a guaranteed delivery. Do not publish until the complete file has passed technical, creative, audio, language and child-safety review and the channel owner approves the exact upload.
-
-## Manual actions
-
-- Open **Actions → Uniboby Kid - episode planner → Run workflow** to create a story package immediately.
-- Open **Actions → Uniboby Kid - assemble and validate long-form episode → Run workflow** only after the expected scene and audio files exist.
-- Open **Actions → Unibob - optional free AI video inserts → Run workflow** only after confirming the provider's current free access and adding the secret safely.
-
-Use original stories and assets that you own or are licensed to use.
+Use original stories and assets you own or are licensed to use. Do not imitate a specific copyrighted character, film, studio or soundtrack.
