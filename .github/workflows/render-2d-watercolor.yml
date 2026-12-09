@@ -1,0 +1,58 @@
+name: Uniboby Kid - 2D watercolor animation prototype
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: Preview length (keep short for fast testing)
+        required: true
+        default: "12"
+      fps:
+        description: Frames per second
+        required: true
+        default: "12"
+  push:
+    paths:
+      - "animation/render_2d_watercolor.py"
+      - ".github/workflows/render-2d-watercolor.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-2d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install Python and FFmpeg
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip pillow
+
+      - name: Render original 2D watercolor animation
+        run: |
+          python animation/render_2d_watercolor.py --out output/2d-preview --seconds "${{ inputs.seconds || '12' }}" --fps "${{ inputs.fps || '12' }}"
+
+      - name: Encode MP4 and verify
+        run: |
+          mkdir -p output/animation
+          ffmpeg -y -framerate "${{ inputs.fps || '12' }}" -i output/2d-preview/frame_%04d.png -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p -movflags +faststart output/animation/uniboby-2d-watercolor-preview.mp4
+          test -s output/animation/uniboby-2d-watercolor-preview.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 output/animation/uniboby-2d-watercolor-preview.mp4
+
+      - name: Upload preview video and frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: uniboby-kid-2d-watercolor-preview
+          path: |
+            output/animation/uniboby-2d-watercolor-preview.mp4
+            output/2d-preview/
+          if-no-files-found: error
+          retention-days: 14
