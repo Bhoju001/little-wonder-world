@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "project": "UNIBOBY KID",
+  "production_direction": "original 2D watercolor-anime adventure animation",
+  "policy": {
+    "free_tools_only": true,
+    "no_paid_api_or_gpu_without_owner_approval": true,
+    "no_unlicensed_characters_music_fonts_or_models": true,
+    "never_publish_without_owner_approval": true
+  },
+  "architecture": {
+    "art_and_storyboards": [
+      {"name": "Krita", "repository": "https://github.com/KDE/krita", "role": "painted character sheets, watercolor backgrounds, storyboards", "license": "GPL-3.0-or-later", "integration": "asset files; not a runtime dependency"},
+      {"name": "OpenToonz", "repository": "https://github.com/opentoonz/opentoonz", "role": "traditional frame-by-frame animation and compositing", "license": "BSD-3-Clause", "integration": "optional shot-production application"}
+    ],
+    "character_animation": [
+      {"name": "OpenBone", "repository": "https://github.com/UXCentury/open-bone", "role": "primary skeletal rig, mesh deformation, IK, facial controls, lip-sync and video export", "license": "MIT", "integration": "preferred machine-readable rig/runtime layer"},
+      {"name": "Rigby2D", "repository": "https://github.com/jaisurya-dev-art/rigby2d", "role": "alternative rig editor/runtime and MCP-driven rig authoring", "license": "MIT-or-Apache-2.0", "integration": "evaluate as an alternative or interchange bridge; do not run a second competing rig runtime for the same character"},
+      {"name": "LibreToon", "repository": "https://github.com/alvillafm/LibreToon", "role": "drawing-first animation, exposure sheets, tweens, reusable rigs and compositing", "license": "MIT", "integration": "optional shot authoring and interchange via supported image sequences"},
+      {"name": "Fanimate", "repository": "https://github.com/toonittmedia/fanimate", "role": "experimental vector puppet and frame-by-frame animation", "license": "verify upstream license before bundling", "integration": "experimental only; public alpha"}
+    ],
+    "render_and_post": [
+      {"name": "FFmpeg", "repository": "https://github.com/FFmpeg/FFmpeg", "role": "shot assembly, audio mix, subtitles, encode and QC", "license": "LGPL-2.1-or-later or GPL depending on build configuration", "integration": "final media pipeline"},
+      {"name": "Blender", "repository": "https://github.com/blender/blender", "role": "optional 2.5D camera, parallax, particles and compositing", "license": "GPL-3.0-or-later", "integration": "optional effects stage"}
+    ],
+    "ai_assisted_generation": [
+      {"name": "ComfyUI", "repository": "https://github.com/comfyanonymous/ComfyUI", "role": "optional local image and video model workflows", "license": "GPL-3.0", "integration": "only when compatible local model weights and sufficient hardware are available"}
+    ],
+    "existing_project_engines": [
+      {"name": "Motion Studio", "repository": "https://github.com/taka-pro/motion-studio", "role": "existing prototype motion/editor integration", "license": "verify pinned upstream license and compatibility", "integration": "keep isolated until import/export tests pass"},
+      {"name": "gpt-js-animations", "repository": "https://github.com/justifyman/gpt-js-animations", "role": "code-authored deterministic Canvas animation", "license": "MIT", "integration": "use for motion graphics and simple procedural elements, not as the main anime character renderer"}
+    ]
+  },
+  "pipeline_order": [
+    "story_and_shot_list",
+    "character_model_sheets_and_background_art",
+    "rigged_character_assets",
+    "shot_animation",
+    "dialogue_voice_and_lip_sync",
+    "compositing_and_camera",
+    "ffmpeg_edit_audio_subtitles_and_encode",
+    "technical_and_visual_quality_review",
+    "owner_approval",
+    "youtube_upload"
+  ],
+  "quality_gates": {
+    "require_consistent_character_reference": true,
+    "require_shot_level_preview_before_long_episode": true,
+    "require_audio_and_lip_sync_review": true,
+    "reject_placeholder_or_looped_footage_as_finished_episode": true,
+    "require_human_visual_review": true
+  }
+}
