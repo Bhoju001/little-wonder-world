@@ -11,6 +11,7 @@ import argparse, math, os, random
 W, H = 960, 540
 SCALE = 2
 random.seed(27)
+PAPER = None
 
 
 def paper_texture():
@@ -25,7 +26,9 @@ def paper_texture():
 
 
 def draw_scene(frame, total):
+    global PAPER
     t = frame / 12.0
+    pigment_rng = random.Random(808)
     im = Image.new("RGB", (W*SCALE, H*SCALE), (220, 235, 224))
     d = ImageDraw.Draw(im, "RGBA")
     def xy(v): return int(v*SCALE)
@@ -107,15 +110,15 @@ def draw_scene(frame, total):
     overlay = Image.new("RGBA", im.size, (0,0,0,0))
     od = ImageDraw.Draw(overlay, "RGBA")
     for i in range(28):
-        x = random.randrange(W*SCALE); y = random.randrange(H*SCALE)
-        r = random.randrange(5,20)*SCALE
-        od.ellipse((x-r,y-r,x+r,y+r), fill=(255,255,255,random.randrange(3,10)))
+        x = pigment_rng.randrange(W*SCALE); y = pigment_rng.randrange(H*SCALE)
+        r = pigment_rng.randrange(5,20)*SCALE
+        od.ellipse((x-r,y-r,x+r,y+r), fill=(255,255,255,pigment_rng.randrange(3,10)))
     im = Image.alpha_composite(im.convert("RGBA"), overlay).convert("RGB")
     im = im.resize((W,H), Image.Resampling.LANCZOS)
-    # Gentle paper grain, consistent across frames.
-    if frame == 0:
-        texture = paper_texture().resize((W,H), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(0.4))
-        im = Image.blend(im, texture, 0.10)
+    # Stable paper grain and pigment marks avoid distracting frame-to-frame flicker.
+    if PAPER is None:
+        PAPER = paper_texture().resize((W,H), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(0.4))
+    im = Image.blend(im, PAPER, 0.10)
     return im
 
 
