@@ -1,0 +1,44 @@
+name: GPT JS animation engine smoke render
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "animation/gpt-js-demo/**"
+      - ".github/workflows/gpt-js-animation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Node, Chromium and FFmpeg
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y chromium-browser ffmpeg
+      - name: Fetch pinned GPT animation engine
+        run: |
+          git clone https://github.com/justifyman/gpt-js-animations.git /tmp/gpt-js-animations
+          cd /tmp/gpt-js-animations
+          git checkout a94847b4eb2919f43898261d53292a89029d0e6b
+          grep -q "MIT License" LICENSE
+      - name: Verify and render UNIBOBY KID 12-second demo
+        env:
+          CHROME: /usr/bin/chromium-browser
+        run: |
+          ENGINE=/tmp/gpt-js-animations
+          node "$ENGINE/scripts/verify.mjs" animation/gpt-js-demo/index.html
+          node "$ENGINE/scripts/render.mjs" animation/gpt-js-demo/index.html --fps 24 --workers 2 --out /tmp/uniboby-gpt-js-demo.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 /tmp/uniboby-gpt-js-demo.mp4
+          ffmpeg -v error -i /tmp/uniboby-gpt-js-demo.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uniboby-kid-gpt-js-demo
+          path: /tmp/uniboby-gpt-js-demo.mp4
+          retention-days: 7
