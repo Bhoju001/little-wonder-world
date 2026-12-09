@@ -15,13 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Node, Chromium and FFmpeg
+      - name: Install Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: |
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+      - name: Install FFmpeg
+        run: |
           sudo apt-get update
-          sudo apt-get install -y chromium-browser ffmpeg
+          sudo apt-get install -y ffmpeg
       - name: Fetch pinned GPT animation engine
         run: |
           git clone https://github.com/justifyman/gpt-js-animations.git /tmp/gpt-js-animations
@@ -30,7 +34,7 @@ jobs:
           grep -q "MIT License" LICENSE
       - name: Verify and render UNIBOBY KID 12-second demo
         env:
-          CHROME: /usr/bin/chromium-browser
+          CHROME: ${{ steps.chrome.outputs.chrome-path }}
         run: |
           ENGINE=/tmp/gpt-js-animations
           node "$ENGINE/scripts/verify.mjs" animation/gpt-js-demo/index.html
