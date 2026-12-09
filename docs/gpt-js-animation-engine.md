@@ -27,3 +27,18 @@ GitHub Actions runs the same checks and uploads a short-lived MP4 artifact. The 
 Upstream: https://github.com/justifyman/gpt-js-animations  
 Pinned revision: `a94847b4eb2919f43898261d53292a89029d0e6b`  
 License: MIT, copyright notice retained in upstream checkout.
+
+
+## Fast production tool choices for the 11 December pilot
+
+The first deliverable is a short original pilot/teaser, not a falsely labelled full episode.
+
+- **gpt-js-animations**: selected for the immediate pilot because it can render authored Canvas animation deterministically in headless Chromium with FFmpeg. This is the fastest route from the existing demo to an MP4.
+- **OpenBone** (MIT): candidate for reusable character rigs, facial poses and lip-sync in later episodes. It is a full rigging/runtime ecosystem, so it needs a separate character-asset and render test before becoming the main pipeline.
+- **Fanimate** (Apache-2.0): candidate for desktop vector/bone animation and dialogue lip-sync; it is public alpha, so it is not a safe dependency for tomorrow's export.
+- **LibreToon** (MIT): candidate for hand-drawn frame animation, reusable rigs, compositing and FFmpeg export; desktop workflow and project authoring make it a later production tool, not an overnight CI dependency.
+- **Motion Studio**: useful for quick layered-character motion tests; keep as a secondary prototyping path.
+
+Only original UNIBOBY KID character art, backgrounds, dialogue and music with clear reuse rights should go into the public upload. Third-party software licences do not grant rights to arbitrary bundled sample art.
+
+The scheduled GitHub Actions job renders the existing 12-second demo at 08:00 IST on 11 December 2026 only if this branch's workflow is merged into the repository default branch before the run. It does not publish to YouTube. A YouTube upload still requires a finished MP4, the selected privacy setting, and approval of the exact draft.
