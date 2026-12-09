@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNIBOBY KID — Watercolour meadow test</title>
+<style>html,body{margin:0;background:#f6ead5;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas><script>
+(() => {
+const c=document.querySelector('#c'),x=c.getContext('2d'),W=1280,H=720,D=12;
+const rand=(n)=>{let v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const blob=(cx,cy,rx,ry,color,seed,alpha=1)=>{x.save();x.globalAlpha=alpha;x.fillStyle=color;x.beginPath();for(let i=0;i<=48;i++){let a=i*Math.PI*2/48,r=0.88+rand(seed+i)*.2,px=cx+Math.cos(a)*rx*r,py=cy+Math.sin(a)*ry*r;i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.fill();x.restore()};
+function draw(t){
+x.clearRect(0,0,W,H);x.fillStyle='#f5e8d1';x.fillRect(0,0,W,H);
+// painted sky wash
+for(let i=0;i<12;i++)blob(110+i*105,100+Math.sin(i)*18,150,95,['#f6d9b6','#f3e3c7','#e8e8ce'][i%3],i,0.23);
+blob(1030,130,62,62,'#f4c878',30,.72);
+for(let i=0;i<6;i++){let xx=120+i*220;blob(xx,390+Math.sin(i*2)*24,180,105,['#a9c8a2','#9dbb9b','#b6c99e'][i%3],40+i,.58)}
+// distant hills
+x.fillStyle='#789d83';x.beginPath();x.moveTo(0,510);for(let i=0;i<=12;i++)x.quadraticCurveTo(i*110+40,410+Math.sin(i*1.4)*45,(i+1)*100,510);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+// meadow
+blob(640,680,820,210,'#83a879',70,.9);blob(300,690,400,100,'#9ab77e',71,.7);
+// watercolor flowers
+for(let i=0;i<45;i++){let xx=rand(i+80)*W, yy=510+rand(i+140)*205; x.strokeStyle='#567f5e';x.lineWidth=2;x.beginPath();x.moveTo(xx,yy+22);x.lineTo(xx-3,yy-8);x.stroke();for(let p=0;p<5;p++){let a=p*Math.PI*2/5;blob(xx+Math.cos(a)*6,yy-12+Math.sin(a)*6,5,7,['#f8e8db','#e9b5a8','#f3d47f'][i%3],i*8+p,.85)}blob(xx,yy-12,3,3,'#d69b56',i,.9)}
+// little character bobbing
+let bob=Math.sin(t*2.5)*7, walk=Math.sin(t*3.4)*.08, cx=640+Math.sin(t*.55)*115, cy=490+bob;
+x.save();x.translate(cx,cy);x.rotate(walk);
+// shadow
+blob(0,135,100,23,'#496d55',90,.24);
+// body
+blob(0,65,67,90,'#f3c76e',91,.98);blob(-7,58,53,75,'#f8d993',92,.55);
+// scarf
+x.strokeStyle='#d97966';x.lineWidth=18;x.lineCap='round';x.beginPath();x.moveTo(-48,8);x.quadraticCurveTo(0,35,48,5);x.stroke();x.beginPath();x.moveTo(35,17);x.quadraticCurveTo(75,40,58,78);x.stroke();
+// head
+blob(0,-40,72,70,'#e9a77e',93,.98);blob(-12,-55,48,36,'#f3c19a',94,.45);
+// hair cap
+blob(0,-92,73,38,'#594b48',95,.98);blob(-52,-76,28,34,'#594b48',96,.95);blob(48,-77,28,35,'#594b48',97,.95);
+// ears
+blob(-67,-38,15,21,'#d88f70',98);blob(67,-38,15,21,'#d88f70',99);
+// eyes
+blob(-25,-39,6,9,'#3c3c3a',100);blob(25,-39,6,9,'#3c3c3a',101);blob(-27,-42,2,2,'#fff',102);blob(23,-42,2,2,'#fff',103);
+// smile
+x.strokeStyle='#925b50';x.lineWidth=3;x.beginPath();x.arc(0,-20,14,.15,Math.PI-.15);x.stroke();
+// waving arm
+x.strokeStyle='#e9a77e';x.lineWidth=22;x.lineCap='round';x.beginPath();x.moveTo(48,45);x.quadraticCurveTo(100,8+Math.sin(t*5)*12,105,-45);x.stroke();
+x.restore();
+// soft grain specks
+for(let i=0;i<160;i++){let xx=rand(i+400)*W,yy=rand(i+700)*H;x.fillStyle='rgba(100,80,55,.10)';x.fillRect(xx,yy,1.5,1.5)}
+}
+window.__film={duration:D,ready:true,shots:[{start:0,end:D,name:'A flower for a friend'}],marks:[{time:0,label:'Meadow'},{time:6,label:'Unibob waves'}],seek(t){draw(Math.max(0,Math.min(D,t)))}};
+draw(0);
+})();
+</script></body></html>
