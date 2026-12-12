@@ -1,0 +1,37 @@
+name: Build UNIBOBY episode
+on:
+  workflow_dispatch:
+    inputs:
+      use_tts:
+        description: "Try free online English narration (may be unavailable)"
+        required: true
+        default: "1"
+  schedule:
+    - cron: "0 3 * * 0"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install system tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r uniboby_pipeline/requirements.txt
+      - name: Build episode
+        env:
+          USE_TTS: ${{ github.event.inputs.use_tts || '1' }}
+        run: python uniboby_pipeline/build_episode.py
+      - name: Upload finished episode package
+        uses: actions/upload-artifact@v4
+        with:
+          name: uniboby-episode
+          path: output/
+          retention-days: 14
