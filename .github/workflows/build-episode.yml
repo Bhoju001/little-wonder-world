@@ -2,7 +2,6 @@ name: Build and publish UNIBOBY episode
 on:
   push:
     paths:
-      - ".github/workflows/build-episode.yml"
       - "uniboby_pipeline/**"
       - "episodes/episode.json"
   workflow_dispatch:
@@ -12,16 +11,17 @@ on:
         required: true
         default: "30"
       publish:
-        description: "Upload to YouTube after review (requires YOUTUBE_TOKEN_JSON secret)"
+        description: "Upload to YouTube after build (requires YOUTUBE_TOKEN_JSON secret)"
         required: true
         type: boolean
-        default: false
+        default: true
       use_tts:
         description: "Generate English narration using Edge TTS"
         required: true
         default: "1"
 permissions:
   contents: read
+  actions: write
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
@@ -55,3 +55,12 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_PRIVACY: unlisted
         run: python uniboby_pipeline/upload_youtube.py
+      - name: Delete previous UNIBOBY episode artifacts
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && github.event.inputs.publish == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts" --jq '.artifacts[] | select(.name == "uniboby-episode" and (.workflow_run.id | tostring) != env.GITHUB_RUN_ID) | .id' |
+          while read -r artifact_id; do
+            [ -n "$artifact_id" ] && gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact_id"
+          done
