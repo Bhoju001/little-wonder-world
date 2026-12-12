@@ -8,6 +8,11 @@ ART=OUT/"art"
 W,H=1280,720
 ART.mkdir(parents=True,exist_ok=True)
 data=json.loads((ROOT/"episodes/episode.json").read_text(encoding="utf-8"))
+target_seconds=max(60,int(os.getenv("TARGET_MINUTES","8"))*60)
+base_seconds=sum(int(s.get("duration",15)) for s in data["scenes"])
+scaled=[int(int(s.get("duration",15))*target_seconds/base_seconds) for s in data["scenes"]]
+for j,s in enumerate(data["scenes"]): s["duration"]=scaled[j]
+scaled[-1]+=target_seconds-sum(scaled)
 def font(size,bold=False):
     candidates=["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
     for p in candidates:
