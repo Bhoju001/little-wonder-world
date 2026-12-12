@@ -107,7 +107,8 @@ def main():
     scenes=data["scenes"]
     # Six independently rendered chapter files keep each render recoverable.
     chapter_count=6
-    chunk_size=math.ceil(len(scenes)/chapter_count)\n    groups=[scenes[i:i+chunk_size] for i in range(0,len(scenes),chunk_size)]
+    chunk_size=math.ceil(len(scenes)/chapter_count)
+    groups=[scenes[i:i+chunk_size] for i in range(0,len(scenes),chunk_size)]
     groups=[g for g in groups if g]
     scene_clips={}
     for i,s in enumerate(scenes):
@@ -134,12 +135,12 @@ def main():
     for ci,group in enumerate(groups,1):
         chapter=OUT/f"chapter_{ci:02d}.mp4"
         concat=OUT/f"chapter_{ci:02d}_video.txt"
-        concat.write_text("".join(f"file '{scene_clips[id(s)].resolve()}'\\n" for s in group),encoding="utf-8")
+        concat.write_text("".join(f"file '{scene_clips[id(s)].resolve()}'\n" for s in group),encoding="utf-8")
         silent=OUT/f"chapter_{ci:02d}_silent.mp4"
         run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy",str(silent)])
         if all(id(s) in voice_files for s in group):
             audio_list=OUT/f"chapter_{ci:02d}_audio.txt"
-            audio_list.write_text("".join(f"file '{voice_files[id(s)].resolve()}'\\n" for s in group),encoding="utf-8")
+            audio_list.write_text("".join(f"file '{voice_files[id(s)].resolve()}'\n" for s in group),encoding="utf-8")
             chapter_audio=OUT/f"chapter_{ci:02d}.mp3"
             run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(audio_list),"-c","copy",str(chapter_audio)])
             run(["ffmpeg","-y","-i",str(silent),"-i",str(chapter_audio),"-map","0:v:0","-map","1:a:0","-c:v","copy","-af","apad","-t",str(sum(int(s.get("duration",15)) for s in group)),"-c:a","aac",str(chapter)])
@@ -147,16 +148,16 @@ def main():
             run(["ffmpeg","-y","-i",str(silent),"-c","copy",str(chapter)])
         chapter_files.append(chapter)
     chapter_list=OUT/"chapters.txt"
-    chapter_list.write_text("".join(f"file '{p.resolve()}'\\n" for p in chapter_files),encoding="utf-8")
+    chapter_list.write_text("".join(f"file '{p.resolve()}'\n" for p in chapter_files),encoding="utf-8")
     final=OUT/"UNIBOBY_KID_episode.mp4"
     run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(chapter_list),"-c","copy",str(final)])
-    (OUT/"narration.txt").write_text("\\n\\n".join(s["narration"] for s in scenes),encoding="utf-8")
+    (OUT/"narration.txt").write_text("\n\n".join(s["narration"] for s in scenes),encoding="utf-8")
     sec=0; entries=[]
     for n,s in enumerate(scenes,1):
         dur=int(s.get("duration",15)); start=sec; end=start+dur; sec=end
         def ts(v): return f"{v//3600:02d}:{(v%3600)//60:02d}:{v%60:02d},000"
-        entries.append(f"{n}\\n{ts(start)} --> {ts(end)}\\n{s['narration']}\\n")
-    (OUT/"subtitles.srt").write_text("\\n".join(entries),encoding="utf-8")
+        entries.append(f"{n}\n{ts(start)} --> {ts(end)}\n{s['narration']}\n")
+    (OUT/"subtitles.srt").write_text("\n".join(entries),encoding="utf-8")
     Image.open(ART/"scene_01.png").save(OUT/"thumbnail.jpg",quality=92)
     print("Built six-chapter episode:",final)
 if __name__=="__main__":
