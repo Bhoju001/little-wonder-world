@@ -1,0 +1,78 @@
+name: Episode 001 - Fast preview generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Preview length (5-30 seconds)"
+        required: true
+        default: "10"
+        type: string
+      fps:
+        description: "Preview frame rate (6, 8, or 12)"
+        required: true
+        default: "8"
+        type: choice
+        options:
+          - "6"
+          - "8"
+          - "12"
+
+permissions:
+  contents: read
+
+jobs:
+  fast-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out production renderer
+        uses: actions/checkout@v4
+        with:
+          ref: production/episode-001-proof-scene
+
+      - name: Validate render settings
+        shell: bash
+        run: |
+          case "${{ inputs.seconds }}" in
+            5|10|15|20|30) ;;
+            *) echo "seconds must be 5, 10, 15, 20, or 30"; exit 1 ;;
+          esac
+          case "${{ inputs.fps }}" in
+            6|8|12) ;;
+            *) echo "fps must be 6, 8, or 12"; exit 1 ;;
+          esac
+
+      - name: Install free renderer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check pillow==11.1.0
+
+      - name: Render low-resolution preview frames
+        run: |
+          python animation/episode001_proof_scene.py \
+            --out output/fast-preview/frames \
+            --seconds "${{ inputs.seconds }}" \
+            --fps "${{ inputs.fps }}"
+          test "$(find output/fast-preview/frames -name 'frame_*.png' | wc -l)" -eq "$((${{ inputs.seconds }} * ${{ inputs.fps }}))"
+
+      - name: Encode fast review MP4
+        run: |
+          ffmpeg -y -hide_banner -loglevel error \
+            -framerate "${{ inputs.fps }}" \
+            -i output/fast-preview/frames/frame_%04d.png \
+            -vf "scale=640:360:flags=fast_bilinear,format=yuv420p" \
+            -c:v libx264 -preset ultrafast -crf 30 \
+            -movflags +faststart output/fast-preview/episode001-fast-preview.mp4
+          test -s output/fast-preview/episode001-fast-preview.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate \
+            -of default=noprint_wrappers=1 output/fast-preview/episode001-fast-preview.mp4
+
+      - name: Upload review preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-001-fast-preview
+          path: output/fast-preview/episode001-fast-preview.mp4
+          if-no-files-found: error
+          retention-days: 7
