@@ -1,0 +1,63 @@
+{
+  "title": "The River That Lost Its Colours",
+  "channel": "UNIBOBY KID",
+  "duration_seconds": 90,
+  "characters": [
+    {
+      "name": "Kiro",
+      "description": "A small orange fox with a teal scarf; curious and kind."
+    },
+    {
+      "name": "Mimi",
+      "description": "A gentle white rabbit with a mustard-yellow backpack."
+    },
+    {
+      "name": "Mist Friend",
+      "description": "A shy lavender cloud-like creature with soft glowing eyes."
+    }
+  ],
+  "scenes": [
+    {
+      "heading": "A river without colour",
+      "narration": "Beyond the green hills, Kiro and Mimi found a river that had turned grey. Even the flowers beside it looked sleepy.",
+      "visual": "A quiet grey river winds through green hills. Kiro and Mimi stand on the bank, looking surprised.",
+      "mood": "curious",
+      "duration": 15
+    },
+    {
+      "heading": "A tiny sound",
+      "narration": "Then they heard a tiny sniffle. Behind a willow tree sat a little lavender mist creature, hiding its face.",
+      "visual": "A small lavender mist friend peeks from behind a willow tree. Kiro kneels gently while Mimi waves.",
+      "mood": "gentle",
+      "duration": 15
+    },
+    {
+      "heading": "The missing colours",
+      "narration": "The creature whispered, I kept all the colours because I was afraid nobody would share them with me. Kiro smiled. Colours grow brighter when we share.",
+      "visual": "The mist friend holds little glowing colour orbs. Kiro listens kindly and Mimi offers a flower.",
+      "mood": "warm",
+      "duration": 15
+    },
+    {
+      "heading": "One little gift",
+      "narration": "Mimi gave the creature a yellow flower. A golden glow floated across the water, and the first ribbon of colour returned.",
+      "visual": "Mimi offers a yellow flower. A golden ribbon of light spreads across the grey river.",
+      "mood": "hopeful",
+      "duration": 15
+    },
+    {
+      "heading": "A river of colours",
+      "narration": "Kiro shared a blue pebble. The mist friend shared a pink sparkle. Soon the river shimmered with every colour of the rainbow.",
+      "visual": "Kiro places a blue pebble by the water as pink, blue, green and gold reflections brighten the river.",
+      "mood": "joyful",
+      "duration": 15
+    },
+    {
+      "heading": "Friends make the world brighter",
+      "narration": "The little mist friend was not lonely anymore. Together, the three friends watched the river dance. And from that day on, they shared their colours every morning.",
+      "visual": "Kiro, Mimi and their new mist friend smile beside a colourful river under a soft watercolor sunset.",
+      "mood": "peaceful",
+      "duration": 15
+    }
+  ]
+}
