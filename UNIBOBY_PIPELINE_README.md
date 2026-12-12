@@ -1,21 +1,29 @@
 # UNIBOBY KID — episode build + YouTube upload
 
-This GitHub Actions workflow builds an illustrated episode from `episodes/episode.json`. The default target is 30 minutes, rendered as six independently recoverable chapter MP4s, then joined with FFmpeg stream-copy. It also creates Edge-TTS narration, subtitles and a thumbnail, saves a downloadable artifact, and can upload the final MP4 to the linked YouTube channel.
+This GitHub Actions workflow builds an illustrated episode from `episodes/episode.json`. The default target is 30 minutes, rendered as six independently recoverable chapter MP4s, then joined with FFmpeg stream-copy. It creates Edge-TTS narration, subtitles and a thumbnail, and saves a downloadable artifact. YouTube publishing is an explicit manual option and is off by default.
 
-## YouTube setup (one-time)
+## Run / review
 
-1. In Google Cloud Console, create/select a project and enable **YouTube Data API v3**.
-2. Configure OAuth consent and create an OAuth client for a desktop app.
-3. Authorize the YouTube channel owner account for the scope `https://www.googleapis.com/auth/youtube.upload` and obtain an authorized-user JSON containing `client_id`, `client_secret`, `refresh_token`, and `token_uri`.
-4. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-5. Name the secret exactly `YOUTUBE_TOKEN_JSON` and paste the authorized-user JSON as its value. Never commit this JSON to the repository or share it in chat.
+1. Open **Actions → Build and publish UNIBOBY episode → Run workflow**.
+2. Keep the default **30** minutes for the current episode.
+3. Keep **Publish** turned off for the first build.
+4. Open the completed run and download the `uniboby-episode` artifact.
+5. Review the full video, narration, captions, thumbnail and child-safety before deciding whether to publish.
 
-The workflow uploads with **Public** visibility and marks the video as **Made for Kids**. Change `YOUTUBE_PRIVACY` in the workflow if you prefer unlisted/private. Scheduled Sunday builds automatically attempt upload. Manual runs have a Publish toggle.
+A push that changes the workflow, pipeline or episode JSON also starts a build automatically. Push-triggered builds never publish to YouTube.
 
-## Run manually
+## YouTube setup (only if you later choose to publish)
 
-Open **Actions → Build and publish UNIBOBY episode → Run workflow**, choose 30 minutes (the default), and keep Publish enabled after the secret is configured. Download the `uniboby-episode` artifact if you want to review the MP4.
+1. In Google Cloud Console, enable **YouTube Data API v3** and configure OAuth consent.
+2. Authorize the channel owner for `https://www.googleapis.com/auth/youtube.upload`.
+3. Store the authorized-user JSON as the repository secret `YOUTUBE_TOKEN_JSON` under **Settings → Secrets and variables → Actions**.
+4. Only enable **Publish** on a manual run after reviewing that episode. Publishing is set to **Unlisted** by default in this workflow.
 
-## Important limitations
+Never commit OAuth JSON or share it in chat. No channel password is needed.
 
-This is a zero-cost starter motion-comic pipeline using Pillow, FFmpeg and Edge-TTS. It produces illustrated still scenes with camera movement, captions and narration; it is **not** frame-by-frame anime and does not currently use Synctoon, PyToon or Ollama. Six chapter files are rendered separately and stitched with FFmpeg; `-c copy` is used only after each chapter is encoded with matching settings. A 30-minute build requires roughly 3,800–4,500 narration words; the build stops early if the current script is too short, rather than creating a long video with silent gaps. The current episode script still needs expansion to meet that requirement. GitHub Actions quotas apply, and the first successful build must be checked for quality. Upload is skipped until the YouTube OAuth secret is configured. No channel password is needed.
+## Current limits
+
+- This is a zero-cost starter motion-comic pipeline using Pillow, FFmpeg and Edge-TTS. It creates illustrated still scenes with camera movement, captions and narration. It is **not** frame-by-frame anime and does not currently use Synctoon, PyToon or Ollama.
+- The current script contains about 4,188 narration words, enough for roughly 30 minutes at a natural storytelling pace. A genuine 60-minute narrated episode needs roughly 7,500–9,000 words, plus more scene variety.
+- The workflow timeout is 360 minutes, but GitHub Actions usage quotas, runner availability, TTS service availability and artifact limits still apply. A longer timeout does not guarantee a successful one-hour render.
+- The first successful artifact must be watched and checked. Do not auto-publish unreviewed child-directed content.
