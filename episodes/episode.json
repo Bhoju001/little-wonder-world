@@ -1,7 +1,8 @@
 {
   "title": "The River That Lost Its Colours",
   "channel": "UNIBOBY KID",
-  "duration_seconds": 90,
+  "description": "Kiro, Mimi and a shy mist creature discover that kindness and sharing can bring colour back to the world.",
+  "duration_seconds": 480,
   "characters": [
     {
       "name": "Kiro",
@@ -19,45 +20,171 @@
   "scenes": [
     {
       "heading": "A river without colour",
-      "narration": "Beyond the green hills, Kiro and Mimi found a river that had turned grey. Even the flowers beside it looked sleepy.",
-      "visual": "A quiet grey river winds through green hills. Kiro and Mimi stand on the bank, looking surprised.",
+      "narration": "Beyond the green hills, Kiro and Mimi discovered a river that had turned grey. Even the flowers beside it seemed sleepy, and the birds had stopped singing.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a river without colour.",
       "mood": "curious",
-      "duration": 15
+      "duration": 20
+    },
+    {
+      "heading": "A strange morning",
+      "narration": "Kiro dipped one paw into the water. It felt cool, but no blue ripples appeared. Mimi opened her little backpack and searched for something that might help.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a strange morning.",
+      "mood": "gentle",
+      "duration": 20
     },
     {
       "heading": "A tiny sound",
-      "narration": "Then they heard a tiny sniffle. Behind a willow tree sat a little lavender mist creature, hiding its face.",
-      "visual": "A small lavender mist friend peeks from behind a willow tree. Kiro kneels gently while Mimi waves.",
-      "mood": "gentle",
-      "duration": 15
-    },
-    {
-      "heading": "The missing colours",
-      "narration": "The creature whispered, I kept all the colours because I was afraid nobody would share them with me. Kiro smiled. Colours grow brighter when we share.",
-      "visual": "The mist friend holds little glowing colour orbs. Kiro listens kindly and Mimi offers a flower.",
+      "narration": "Behind an old willow, they heard a soft sniffle. A little lavender mist creature was hiding between the roots, trying very hard not to be noticed.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a tiny sound.",
       "mood": "warm",
-      "duration": 15
+      "duration": 20
     },
     {
-      "heading": "One little gift",
-      "narration": "Mimi gave the creature a yellow flower. A golden glow floated across the water, and the first ribbon of colour returned.",
-      "visual": "Mimi offers a yellow flower. A golden ribbon of light spreads across the grey river.",
+      "heading": "A shy new friend",
+      "narration": "Mimi waved gently. The creature peeked out, then floated backwards. Kiro sat down on the grass so the little stranger would not feel frightened.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a shy new friend.",
       "mood": "hopeful",
-      "duration": 15
+      "duration": 20
     },
     {
-      "heading": "A river of colours",
-      "narration": "Kiro shared a blue pebble. The mist friend shared a pink sparkle. Soon the river shimmered with every colour of the rainbow.",
-      "visual": "Kiro places a blue pebble by the water as pink, blue, green and gold reflections brighten the river.",
+      "heading": "The secret jar",
+      "narration": "The mist friend showed them a glass jar filled with tiny glowing colours. It had collected them from the river and kept them safe for a very long time.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; the secret jar.",
       "mood": "joyful",
-      "duration": 15
+      "duration": 20
+    },
+    {
+      "heading": "Why the colours vanished",
+      "narration": "The creature whispered that it was afraid nobody would share with it. So it gathered every colour it could find, hoping the colours would make it feel less lonely.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; why the colours vanished.",
+      "mood": "peaceful",
+      "duration": 20
+    },
+    {
+      "heading": "Kiro listens",
+      "narration": "Kiro did not laugh or become angry. He listened carefully and said that being afraid can feel heavy, but keeping everything alone can make the world feel empty.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; kiro listens.",
+      "mood": "curious",
+      "duration": 20
+    },
+    {
+      "heading": "Mimi's little flower",
+      "narration": "Mimi picked a small yellow flower and offered it to the mist friend. The creature stared at the flower, surprised that someone would give a gift without asking for anything back.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; mimi's little flower.",
+      "mood": "gentle",
+      "duration": 20
+    },
+    {
+      "heading": "A golden ripple",
+      "narration": "A tiny golden sparkle rose from the flower and floated onto the river. For the first time that morning, a warm colour shimmered across the grey water.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a golden ripple.",
+      "mood": "warm",
+      "duration": 20
+    },
+    {
+      "heading": "A question about sharing",
+      "narration": "The mist friend asked if sharing meant it would lose everything. Mimi explained that a gift can make two hearts happy, and kindness often grows when it is passed along.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a question about sharing.",
+      "mood": "hopeful",
+      "duration": 20
+    },
+    {
+      "heading": "The blue pebble",
+      "narration": "Kiro found a smooth blue pebble beside the bank. He placed it near the water, and a bright blue ribbon curled around the golden ripple.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; the blue pebble.",
+      "mood": "joyful",
+      "duration": 20
+    },
+    {
+      "heading": "A gentle breeze",
+      "narration": "A breeze moved through the willow leaves. The mist friend laughed softly as the leaves danced, and a little green colour returned to the grass.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a gentle breeze.",
+      "mood": "peaceful",
+      "duration": 20
+    },
+    {
+      "heading": "The first rainbow",
+      "narration": "The three friends watched pink, blue, yellow and green reflections travel down the river. The water was not fully bright yet, but it was beginning to wake up.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; the first rainbow.",
+      "mood": "curious",
+      "duration": 20
+    },
+    {
+      "heading": "A small problem",
+      "narration": "Suddenly, the jar slipped from the mist friend's hands and rolled toward a muddy slope. The creature gasped, worried that all the colours would disappear again.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a small problem.",
+      "mood": "gentle",
+      "duration": 20
+    },
+    {
+      "heading": "Friends work together",
+      "narration": "Kiro held a branch steady while Mimi carefully caught the jar with her backpack. The mist friend helped by floating the lid back into place.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; friends work together.",
+      "mood": "warm",
+      "duration": 20
+    },
+    {
+      "heading": "A promise",
+      "narration": "The mist friend looked at its new friends and promised not to hide the colours anymore. It would share them with the river, the flowers and everyone who visited.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a promise.",
+      "mood": "hopeful",
+      "duration": 20
+    },
+    {
+      "heading": "The pink sparkle",
+      "narration": "A pink sparkle floated from the jar and landed on a sleepy flower. Its petals opened slowly, and a butterfly fluttered over to say hello.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; the pink sparkle.",
+      "mood": "joyful",
+      "duration": 20
+    },
+    {
+      "heading": "The river sings",
+      "narration": "Birds returned to the willow branches. Their cheerful songs travelled over the water, while little waves carried the colours toward the distant meadow.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; the river sings.",
+      "mood": "peaceful",
+      "duration": 20
+    },
+    {
+      "heading": "A rainbow bridge",
+      "narration": "A soft rainbow appeared above the river. It was not a bridge to walk on, but a beautiful reminder that many different colours can belong together.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a rainbow bridge.",
+      "mood": "curious",
+      "duration": 20
+    },
+    {
+      "heading": "A place for everyone",
+      "narration": "Kiro, Mimi and the mist friend made a small resting place beside the bank. They left flowers and smooth stones there for anyone who needed a little kindness.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a place for everyone.",
+      "mood": "gentle",
+      "duration": 20
+    },
+    {
+      "heading": "The mist friend smiles",
+      "narration": "The lavender creature no longer hid behind the willow. It floated beside Kiro and Mimi, smiling whenever another colour appeared in the sparkling water.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; the mist friend smiles.",
+      "mood": "warm",
+      "duration": 20
+    },
+    {
+      "heading": "A new morning game",
+      "narration": "The friends began a game: each morning, everyone would share one kind thing. Sometimes it was a flower, sometimes a story, and sometimes simply a friendly hello.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; a new morning game.",
+      "mood": "hopeful",
+      "duration": 20
+    },
+    {
+      "heading": "The brightest colour",
+      "narration": "They discovered that the brightest colour was not inside the jar. It was the warm feeling that appeared when someone cared, listened and made room for a friend.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; the brightest colour.",
+      "mood": "joyful",
+      "duration": 20
     },
     {
       "heading": "Friends make the world brighter",
-      "narration": "The little mist friend was not lonely anymore. Together, the three friends watched the river dance. And from that day on, they shared their colours every morning.",
-      "visual": "Kiro, Mimi and their new mist friend smile beside a colourful river under a soft watercolor sunset.",
+      "narration": "As the sun set, the river glowed with every colour. Kiro, Mimi and their mist friend waved at the stars, ready to share a new kindness tomorrow.",
+      "visual": "Watercolor storybook scene featuring Kiro the orange fox with teal scarf, Mimi the white rabbit with mustard backpack, and their lavender mist friend; friends make the world brighter.",
       "mood": "peaceful",
-      "duration": 15
+      "duration": 20
     }
   ]
 }
