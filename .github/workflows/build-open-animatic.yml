@@ -1,0 +1,72 @@
+name: Uniboby Kid - Build open-source animatic
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode folder under episodes/ (for example forest-dream)
+        required: true
+        default: forest-dream
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Validate episode assets
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          test -d "episodes/$EPISODE"
+          test -f "episodes/$EPISODE/episode.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path('episodes') / os.environ['EPISODE'] / 'episode.json'
+          data = json.loads(p.read_text(encoding='utf-8'))
+          shots = data.get('shots', [])
+          if not shots:
+              raise SystemExit('episode.json must contain a non-empty shots array')
+          print(f'Validated {len(shots)} shot entries.')
+          PY
+      - name: Assemble rendered clips
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          mkdir -p output
+          mapfile -t clips < <(find "episodes/$EPISODE/renders" -maxdepth 1 -type f -name 'scene-*.mp4' 2>/dev/null | sort)
+          if [ "${#clips[@]}" -eq 0 ]; then
+            echo 'No rendered scene clips found. Add scene-001.mp4, scene-002.mp4, etc. to the episode renders folder.'
+            exit 1
+          fi
+          : > output/concat.txt
+          for f in "${clips[@]}"; do printf "file '%s/%s'\n" "$PWD" "$f" >> output/concat.txt; done
+          ffmpeg -y -f concat -safe 0 -i output/concat.txt -c:v libx264 -pix_fmt yuv420p -movflags +faststart output/uniboby-animatic.mp4
+      - name: Attach narration and optional music
+        env:
+          EPISODE: ${{ inputs.episode }}
+        shell: bash
+        run: |
+          AUDIO_ARGS=()
+          if [ -f "episodes/$EPISODE/audio/narration.wav" ]; then AUDIO_ARGS+=(-i "episodes/$EPISODE/audio/narration.wav"); fi
+          if [ -f "episodes/$EPISODE/audio/music.wav" ]; then AUDIO_ARGS+=(-i "episodes/$EPISODE/audio/music.wav"); fi
+          if [ "${#AUDIO_ARGS[@]}" -gt 0 ]; then
+            ffmpeg -y -i output/uniboby-animatic.mp4 "${AUDIO_ARGS[@]}" -map 0:v:0 -map 1:a? -c:v copy -c:a aac -shortest output/uniboby-episode.mp4
+          else
+            cp output/uniboby-animatic.mp4 output/uniboby-episode.mp4
+          fi
+      - name: Upload review export
+        uses: actions/upload-artifact@v4
+        with:
+          name: uniboby-kid-review-${{ inputs.episode }}
+          path: output/uniboby-episode.mp4
+          if-no-files-found: error
+          retention-days: 7
