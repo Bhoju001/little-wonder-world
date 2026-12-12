@@ -107,7 +107,7 @@ def main():
     scenes=data["scenes"]
     # Six independently rendered chapter files keep each render recoverable.
     chapter_count=6
-    groups=[scenes[i::chapter_count] for i in range(chapter_count)]
+    chunk_size=math.ceil(len(scenes)/chapter_count)\n    groups=[scenes[i:i+chunk_size] for i in range(0,len(scenes),chunk_size)]
     groups=[g for g in groups if g]
     scene_clips={}
     for i,s in enumerate(scenes):
