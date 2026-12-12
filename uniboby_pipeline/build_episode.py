@@ -135,7 +135,7 @@ def main():
         except Exception as e:
             print("Optional TTS unavailable; creating silent video:",e)
     if made_audio:
-        run(["ffmpeg","-y","-i",str(silent),"-i",str(audio),"-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-shortest",str(final)])
+        run(["ffmpeg","-y","-i",str(silent),"-i",str(audio),"-map","0:v:0","-map","1:a:0","-c:v","copy","-af","apad","-t",str(sum(int(s.get("duration",15)) for s in scenes)),"-c:a","aac",str(final)])
     else:
         run(["ffmpeg","-y","-i",str(silent),"-c","copy",str(final)])
     # thumbnail from first frame
