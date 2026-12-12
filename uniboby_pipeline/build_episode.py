@@ -8,7 +8,11 @@ ART=OUT/"art"
 W,H=1280,720
 ART.mkdir(parents=True,exist_ok=True)
 data=json.loads((ROOT/"episodes/episode.json").read_text(encoding="utf-8"))
-target_minutes=max(1,int(os.getenv("TARGET_MINUTES","30")))\ntarget_seconds=target_minutes*60\nword_count=sum(len(s.get("narration","").split()) for s in data["scenes"])\nif target_minutes >= 30 and word_count < 3800:\n    raise SystemExit(f"30-minute narration needs about 3,800-4,500 words; current script has {word_count}. Expand the episode script before rendering to avoid long silent gaps.")
+target_minutes=max(1,int(os.getenv("TARGET_MINUTES","30")))
+target_seconds=target_minutes*60
+word_count=sum(len(s.get("narration","").split()) for s in data["scenes"])
+if target_minutes >= 30 and word_count < 3800:
+    raise SystemExit(f"30-minute narration needs about 3,800-4,500 words; current script has {word_count}. Expand the episode script before rendering to avoid long silent gaps.")
 base_seconds=sum(int(s.get("duration",15)) for s in data["scenes"])
 scaled=[int(int(s.get("duration",15))*target_seconds/base_seconds) for s in data["scenes"]]
 for j,s in enumerate(data["scenes"]): s["duration"]=scaled[j]
