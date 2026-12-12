@@ -1,15 +1,21 @@
-# UNIBOBY KID — zero-budget episode pipeline
+# UNIBOBY KID — episode build + YouTube upload
 
-A GitHub Actions workflow that builds an original 2D watercolor-inspired motion-comic animatic from an editable JSON episode script. It produces an MP4, scene art, narration text, subtitles and thumbnail, then uploads them as a downloadable workflow artifact.
+This GitHub Actions workflow builds an 8- or 9-minute illustrated motion-comic episode from `episodes/episode.json`, creates narration/subtitles/thumbnail, saves a downloadable artifact, and can upload the MP4 to the linked YouTube channel.
 
-## Run
-1. Open **Actions** in this repository and enable workflows if asked.
-2. Choose **Build UNIBOBY episode** → **Run workflow**.
-3. Download the `uniboby-episode` artifact from the completed run.
+## YouTube setup (one-time)
 
-A weekly scheduled run is configured for Sundays at 03:00 UTC. GitHub-hosted runners are temporary; this is not a continuously running server.
+1. In Google Cloud Console, create/select a project and enable **YouTube Data API v3**.
+2. Configure OAuth consent and create an OAuth client for a desktop app.
+3. Authorize the YouTube channel owner account for the scope `https://www.googleapis.com/auth/youtube.upload` and obtain an authorized-user JSON containing `client_id`, `client_secret`, `refresh_token`, and `token_uri`.
+4. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+5. Name the secret exactly `YOUTUBE_TOKEN_JSON` and paste the authorized-user JSON as its value. Never commit this JSON to the repository or share it in chat.
 
-## Free-tier limitations
-This uses Pillow, FFmpeg and optional Edge TTS. It is an animatic/motion-comic, not full frame-by-frame AI animation. GitHub Actions minutes and free-tier limits apply. It does not auto-publish to YouTube; that needs YouTube API credentials stored as repository secrets and a separate explicit publishing setup.
+The workflow uploads with **Public** visibility and marks the video as **Made for Kids**. Change `YOUTUBE_PRIVACY` in the workflow if you prefer unlisted/private. Scheduled Sunday builds automatically attempt upload. Manual runs have a Publish toggle.
 
-Edit `episodes/episode.json` to create a new original child-safe story. Do not copy copyrighted characters, dialogue, music or footage.
+## Run manually
+
+Open **Actions → Build and publish UNIBOBY episode → Run workflow**, choose 8 or 9 minutes, and keep Publish enabled after the secret is configured. Download the `uniboby-episode` artifact if you want to review the MP4.
+
+## Important limitations
+
+This is a zero-cost starter motion-comic pipeline using Pillow, FFmpeg and optional Edge TTS. It produces illustrated still scenes with camera movement, captions and narration; it is **not** frame-by-frame AI anime or studio-quality animation. Scene pacing is stretched to the selected runtime. GitHub Actions quotas apply, and the first build must be checked for quality. Upload is skipped until the YouTube OAuth secret is configured. No channel password is needed.
