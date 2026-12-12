@@ -11,8 +11,8 @@ if os.getenv("PUBLISH_TO_YOUTUBE", "false").lower() != "true":
     sys.exit(0)
 raw = os.getenv("YOUTUBE_TOKEN_JSON", "").strip()
 if not raw:
-    print("YOUTUBE_TOKEN_JSON is not configured; video artifact was built but not uploaded.")
-    sys.exit(0)
+    print("ERROR: YOUTUBE_TOKEN_JSON is not configured; refusing to continue because YouTube upload did not happen.", file=sys.stderr)
+    sys.exit(1)
 info = json.loads(raw)
 creds = Credentials.from_authorized_user_info(info, scopes=["https://www.googleapis.com/auth/youtube.upload"])
 if creds.expired and creds.refresh_token:
