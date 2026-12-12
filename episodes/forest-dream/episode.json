@@ -3,7 +3,7 @@
   "channel": "UNIBOBY KID",
   "audience": "ages 2–15",
   "format": "16:9",
-  "target_duration_seconds": 540,
+  "target_duration_seconds": 570,
   "visual_direction": "Original 2D watercolor-anime fantasy, cinematic hand-painted backgrounds, expressive animal characters, gentle mystery, emotionally warm and child-safe.",
   "characters": [
     {
@@ -26,192 +26,192 @@
   "production_note": "Story and shot plan are saved in the Creative Claw film project. This manifest is a local/open-source pipeline scaffold. Rendered scene clips and narration must be created and reviewed before assembly.",
   "shots": [
     {
-      "id": "scene-001",
+      "id": "s1",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-002",
+      "id": "s2",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-003",
+      "id": "s3",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-004",
+      "id": "s4",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-005",
+      "id": "s5",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-006",
+      "id": "s6",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-007",
+      "id": "s7",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-008",
+      "id": "s8",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-009",
+      "id": "s9",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-010",
+      "id": "s10",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-011",
+      "id": "s11",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-012",
+      "id": "s12",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-013",
+      "id": "s13",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-014",
+      "id": "s14",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-015",
+      "id": "s15",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-016",
+      "id": "s16",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-017",
+      "id": "s17",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-018",
+      "id": "s18",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-019",
+      "id": "s19",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-020",
+      "id": "s20",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-021",
+      "id": "s21",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-022",
+      "id": "s22",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-023",
+      "id": "s23",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-024",
+      "id": "s24",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-025",
+      "id": "s25",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-026",
+      "id": "s26",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-027",
+      "id": "s27",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-028",
+      "id": "s28",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-029",
+      "id": "s29",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-030",
+      "id": "s30",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-031",
+      "id": "s31",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-032",
+      "id": "s32",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-033",
+      "id": "s33",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-034",
+      "id": "s34",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-035",
+      "id": "s35",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-036",
+      "id": "s36",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-037",
+      "id": "s37",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     },
     {
-      "id": "scene-038",
+      "id": "s38",
       "duration_seconds": 15,
       "status": "awaiting_artwork_and_render"
     }
