@@ -1,0 +1,436 @@
+{
+  "title": "The Forest That Forgot How to Dream",
+  "logline": "When every star disappears, a young fox and his rabbit friend follow a silver feather into a mysterious forest to rescue the dreams of everyone they love.",
+  "brief": "Full-length 9-minute original child-safe adventure for UNIBOBY KID, ages 2–15. 2D hand-painted watercolor anime, cinematic fantasy, emotionally warm, mysterious but never frightening. Preserve Kiro (small orange fox, teal-blue scarf), Mimi (tiny white rabbit, mustard-yellow backpack), Elder Owl (warm-brown owl, round spectacles), and Shadow Keeper (indigo mist with silver eyes) consistently. Landscape 16:9. Narration-only voiceover; no visible character dialogue. 36 consecutive 15-second clips, 540 seconds total. Narration is assigned shot-by-shot. No generated music or ambience in the clips; soundtrack to be placed on timeline later. Review mode is enabled: storyboards and clips require the user's own approval in the film view. Do not begin paid generation until the user has reviewed the full cost estimate and approved spending.",
+  "target_duration_seconds": 570,
+  "aspect_ratio": "16:9",
+  "resolution": "720p",
+  "visual_style": "Original 2D watercolor-anime, cinematic hand-painted fantasy; do not imitate any specific living artist or copyrighted franchise.",
+  "cast": [],
+  "scenes": [
+    {
+      "id": "a",
+      "name": "The Night Without Stars",
+      "direction": "Enchanted forest at midnight, deep blue and violet sky, ancient trees, a winding silver river, tiny fireflies. The same forest geography and watercolor palette throughout this scene."
+    },
+    {
+      "id": "b",
+      "name": "Kiro's Treehouse and the Morning",
+      "direction": "A cozy treehouse built into a giant oak, warm wooden interior, round window overlooking the forest, dawn light gradually turning pale and grey."
+    },
+    {
+      "id": "c",
+      "name": "The Forest of Whispers",
+      "direction": "A mysterious winding woodland trail with enormous twisted roots, blue mushrooms, fern-covered stones, mist between trees, cool teal and violet light."
+    },
+    {
+      "id": "d",
+      "name": "The Backwards River Bridge",
+      "direction": "A narrow old wooden bridge over a silver river visibly flowing upstream, mossy stones, a broad ancient tree on the far bank where Elder Owl waits."
+    },
+    {
+      "id": "e",
+      "name": "The Hidden Cave",
+      "direction": "A vast underground cavern beneath the oldest tree, crystal walls, deep blue shadows, glowing star-bubbles floating at different heights."
+    },
+    {
+      "id": "f",
+      "name": "The Memory Chamber",
+      "direction": "The innermost chamber of the cave, hundreds of clear floating glass bubbles containing tiny dream memories, luminous reflections on wet stone."
+    },
+    {
+      "id": "g",
+      "name": "The Shadow Keeper's Choice",
+      "direction": "The same memory chamber now trembling with falling dust and swirling indigo mist, warm gold from the Dream Seed contrasting with the cool darkness."
+    },
+    {
+      "id": "h",
+      "name": "The Forest Remembers",
+      "direction": "The enchanted forest returns to life at dawn, flowers opening, river flowing normally, animals reuniting, bright but gentle watercolor sunrise."
+    }
+  ],
+  "shots": [
+    {
+      "order": 1,
+      "id": "s1",
+      "scene_id": "a",
+      "title": "A forest full of dreams",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide aerial establishing shot, high angle: A moonlit enchanted forest stretches beneath a sky full of stars; silver river winds between ancient trees while fireflies drift like tiny lanterns. Slow graceful descent toward the canopy. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Long ago, in a forest hidden beyond the mountains, every creature carried a dream, and every night the stars watched over them.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 2,
+      "id": "s2",
+      "scene_id": "a",
+      "title": "The sleeping forest",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, low angle from the riverbank: Deer, rabbits, hedgehogs and birds sleep peacefully beneath enormous trees; fireflies float above them as leaves sway gently. Slow lateral camera drift. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "The little animals dreamed of flying, exploring, dancing, and discovering places they had never seen.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 3,
+      "id": "s3",
+      "scene_id": "a",
+      "title": "A star goes missing",
+      "duration_seconds": 15,
+      "visual_prompt": "Extreme close-up, upward angle: One bright star flickers, dims, and vanishes from the midnight sky; a faint thread of indigo mist curls away between the clouds. Slow push in. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "But on one unusual night, a star blinked once, then disappeared, leaving a tiny patch of darkness behind.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 4,
+      "id": "s4",
+      "scene_id": "a",
+      "title": "The sky grows darker",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, upward angle through tree branches: More stars quietly fade one after another; the moon loses its glow and the forest fireflies pause mid-flight. Slow tilt across the emptying sky. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Then another star vanished. And another. Soon, the whole forest was wrapped in a silence no one had heard before.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 5,
+      "id": "s5",
+      "scene_id": "b",
+      "title": "Kiro wakes",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, eye level inside the treehouse: Kiro, a small orange fox wearing his teal-blue scarf, wakes in his wooden bed and looks toward the round window. Gentle camera push. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "At the edge of the forest lived Kiro, a curious young fox who always looked forward to his dreams.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 6,
+      "id": "s6",
+      "scene_id": "b",
+      "title": "An empty sky",
+      "duration_seconds": 15,
+      "visual_prompt": "Over-the-shoulder shot, from behind Kiro: Kiro stands at the round window, his scarf hanging over one shoulder, staring at the starless sky. The camera eases closer to the glass. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "That morning, Kiro opened his eyes and noticed that the night sky had lost every star.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 7,
+      "id": "s7",
+      "scene_id": "b",
+      "title": "Nobody remembers",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, eye level in the clearing: Confused forest animals gather beneath the giant oak; a little deer looks at the ground while two birds sit silently on a branch. Slow pan across their faces. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Outside, the animals were confused. They remembered sleeping, but none could remember what they had dreamed.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 8,
+      "id": "s8",
+      "scene_id": "b",
+      "title": "Mimi and the flower",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium close-up, low angle beside a mossy stone: Mimi, a tiny white rabbit with a mustard-yellow backpack, sits beside a drooping flower and turns toward Kiro as he approaches. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Kiro found his friend Mimi beside a flower that had curled shut, even though the morning sun had risen.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 9,
+      "id": "s9",
+      "scene_id": "c",
+      "title": "The silver feather",
+      "duration_seconds": 15,
+      "visual_prompt": "Insert close-up, top-down angle: A small silver feather floats down onto a mossy path between Kiro's paws and Mimi's tiny feet, glowing with a faint blue light. Slow focus shift. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "A blue butterfly fluttered past them and dropped a silver feather that shimmered like a piece of moonlight.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 10,
+      "id": "s10",
+      "scene_id": "c",
+      "title": "The feather points onward",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, low angle: The silver feather rises from the path and drifts toward a dark trail between twisted trees; Kiro watches it while Mimi grips her backpack straps. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "The feather lifted into the air and pointed toward the oldest, darkest part of the forest.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 11,
+      "id": "s11",
+      "scene_id": "c",
+      "title": "Into the whispering woods",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, high angle: Kiro and Mimi walk beneath giant twisted roots into a shadowy woodland path; blue mushrooms glow beside their feet and mist curls around the trunks. Slow follow shot. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Kiro wanted to follow it. Mimi was not sure that following mysterious glowing feathers was a very sensible idea.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 12,
+      "id": "s12",
+      "scene_id": "c",
+      "title": "A voice in the trees",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, over-the-shoulder from behind Mimi: Mimi freezes as the branches sway above her; Kiro turns back to check on her, keeping close. Gentle camera creep. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "The trees whispered their names, though there was no wind, and every step made the forest seem deeper.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 13,
+      "id": "s13",
+      "scene_id": "c",
+      "title": "Something moves",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, low angle through ferns: A large shadow slips behind distant tree trunks, never fully visible; Kiro and Mimi stop and look toward the movement. Slow rack focus from leaves to shadow. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Something moved between the trees. Mimi jumped behind Kiro, and Kiro tried very hard not to look frightened.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 14,
+      "id": "s14",
+      "scene_id": "c",
+      "title": "The backwards river",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, high angle from a rocky ledge: The pair reach a river flowing uphill toward its source, carrying leaves against the current; the old wooden bridge lies ahead. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "At the end of the path, they found a river flowing backwards, as if the forest itself had forgotten which way was forward.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 15,
+      "id": "s15",
+      "scene_id": "d",
+      "title": "Elder Owl appears",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, low angle from bridge level: Elder Owl, a warm-brown owl with round spectacles, sits calmly on a branch beside the bridge and watches the two visitors approach. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "An old owl waited beside the bridge. He had watched over the forest for longer than anyone could remember.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 16,
+      "id": "s16",
+      "scene_id": "d",
+      "title": "The stolen stars",
+      "duration_seconds": 15,
+      "visual_prompt": "Close-up, three-quarter angle on Elder Owl: The owl lowers his head and looks toward the cave beyond the river; his spectacles catch a faint reflection of missing stars. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "He told them that the Shadow Keeper had taken the stars, and without them the forest was slowly forgetting its dreams.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 17,
+      "id": "s17",
+      "scene_id": "d",
+      "title": "The last Dream Seed",
+      "duration_seconds": 15,
+      "visual_prompt": "Insert close-up, low angle on Owl's wing: Elder Owl gently places one tiny golden seed into Kiro's paws; the seed glows softly and lights their faces. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "The owl gave Kiro the last Dream Seed, a little light that could reveal the way to the missing stars.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 18,
+      "id": "s18",
+      "scene_id": "e",
+      "title": "The cave entrance",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, low angle: Kiro and Mimi stand before a gigantic tree whose roots form a hidden cave entrance; faint blue light glimmers from deep inside. Slow push toward the opening. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Following the seed's glow, the friends discovered a hidden entrance beneath the oldest tree in the forest.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 19,
+      "id": "s19",
+      "scene_id": "e",
+      "title": "Down into the dark",
+      "duration_seconds": 15,
+      "visual_prompt": "Overhead shot, top-down angle: Kiro and Mimi carefully descend a winding stone passage, the golden seed illuminating the steps while shadows stretch along the walls. Slow descending camera. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "The cave was colder than the outside air, and every sound returned to them as a soft echo.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 20,
+      "id": "s20",
+      "scene_id": "e",
+      "title": "The first trapped star",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, side angle: A single glass bubble floats above a shallow pool, holding a tiny golden star that pulses weakly; Kiro reaches toward it but does not touch. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Inside, they found a star trapped in a floating glass bubble, still shining but much dimmer than before.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 21,
+      "id": "s21",
+      "scene_id": "e",
+      "title": "A thousand bubbles",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, high angle: The cave opens into a huge chamber filled with hundreds of glowing bubbles, each containing a tiny moving dream-memory. Slow sweeping crane move. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Then the chamber opened, revealing hundreds of trapped stars, each carrying a memory from an animal in the forest.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 22,
+      "id": "s22",
+      "scene_id": "f",
+      "title": "Dreams inside glass",
+      "duration_seconds": 15,
+      "visual_prompt": "Close-up, eye level: One bubble shows a tiny rabbit imagining a flight among clouds; another reflects a deer dancing beneath falling petals. Gentle floating camera. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Some dreams were silly, some were brave, and some were simply wishes to be with someone they loved.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 23,
+      "id": "s23",
+      "scene_id": "f",
+      "title": "Kiro's own memory",
+      "duration_seconds": 15,
+      "visual_prompt": "Close-up, over-the-shoulder: Kiro sees a bubble containing a warm memory of himself playing beneath the stars with his mother; his eyes soften as the bubble glows. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Kiro found a bubble holding his favourite memory: playing beneath the stars with his mother.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 24,
+      "id": "s24",
+      "scene_id": "f",
+      "title": "The Shadow Keeper arrives",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, low angle from behind Kiro: A tall figure of indigo mist with tiny fading stars and kind silver eyes forms at the far end of the chamber. Slow reveal through drifting particles. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "A voice came from the darkness. The Shadow Keeper appeared, and the trapped stars trembled around it.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 25,
+      "id": "s25",
+      "scene_id": "f",
+      "title": "A warning",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium close-up, low angle on the Shadow Keeper: The mysterious figure raises one misty hand toward the floating bubbles; its silver eyes look tired rather than angry. Slow push in. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "It warned Kiro to leave the stars alone, saying that dreams only made creatures hope for things they could never have.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 26,
+      "id": "s26",
+      "scene_id": "f",
+      "title": "The cave shakes",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, Dutch angle: The chamber shakes as several bubbles drift loose and rocks tumble from the ceiling; Kiro and Mimi duck together. Quick controlled camera movement. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "When Kiro refused, the cave shook. The friends ran between falling stones while the golden seed flickered in Kiro's paw.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 27,
+      "id": "s27",
+      "scene_id": "g",
+      "title": "The blocked exit",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, eye level from the cave floor: A heavy rock crashes across the passage ahead; Mimi looks up at Kiro while dust falls around them. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "A fallen rock blocked their way out. For the first time, Kiro wondered whether bravery was enough.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 28,
+      "id": "s28",
+      "scene_id": "g",
+      "title": "The seed awakens",
+      "duration_seconds": 15,
+      "visual_prompt": "Insert close-up, top-down angle: The golden Dream Seed in Kiro's paw begins to glow brighter, sending delicate rings of warm light across the stone floor. Slow macro push. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Mimi noticed the Dream Seed glowing. Its light was not growing stronger from anger, but from something gentler.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 29,
+      "id": "s29",
+      "scene_id": "g",
+      "title": "A forgotten memory",
+      "duration_seconds": 15,
+      "visual_prompt": "Vision shot, wide and soft-focus, floating eye-level view: A small bright star spirit long ago offers light to other stars, then watches them turn away; the memory is gentle and dreamlike. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "The seed showed them a memory: long ago, the Shadow Keeper had been a little star spirit who wanted to belong.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 30,
+      "id": "s30",
+      "scene_id": "g",
+      "title": "The lonely star",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, high angle: The young star spirit sits alone on a cloud beneath a vast sky while the other stars drift far away; its glow slowly dims. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "It had wished to become the brightest star, but when the others laughed, it hid away and felt forgotten.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 31,
+      "id": "s31",
+      "scene_id": "g",
+      "title": "Kiro understands",
+      "duration_seconds": 15,
+      "visual_prompt": "Close-up, eye level on Kiro: Kiro looks from the memory to the Shadow Keeper, his expression changing from fear to understanding; Mimi stands quietly beside him. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Over time, its light faded into darkness. Kiro finally understood that the frightening creature had been lonely.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 32,
+      "id": "s32",
+      "scene_id": "g",
+      "title": "An offer of friendship",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, low angle: Kiro carefully holds the glowing Dream Seed toward the Shadow Keeper; Mimi steps beside him, ears lowered in kindness. Slow gentle push. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Mimi reminded the creature that stealing every dream could not heal the hurt of being alone.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 33,
+      "id": "s33",
+      "scene_id": "g",
+      "title": "The choice to return the stars",
+      "duration_seconds": 15,
+      "visual_prompt": "Close-up, side angle on the Shadow Keeper's hand: The dark mist hesitates, then reaches toward the seed; tiny silver lights begin appearing within the darkness. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "The Shadow Keeper feared that returning the stars would make it disappear, but Kiro offered it a place in the forest's memory.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 34,
+      "id": "s34",
+      "scene_id": "h",
+      "title": "The stars return",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, upward angle: The glass bubbles open and hundreds of stars rise through the cave roof like golden lanterns, spiralling toward the night sky. Sweeping upward camera. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "One by one, the stars were freed. They rose through the roots and returned to the sky above the forest.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 35,
+      "id": "s35",
+      "scene_id": "h",
+      "title": "A new little star",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, low angle from the forest clearing: The Shadow Keeper transforms into a small silver star spirit with delicate glowing wings and floats upward beside the returning stars. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "The darkness softened into a tiny silver star spirit. It did not vanish; it finally had a place to shine.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 36,
+      "id": "s36",
+      "scene_id": "h",
+      "title": "The forest wakes again",
+      "duration_seconds": 15,
+      "visual_prompt": "Wide shot, eye level across the meadow: Flowers open, the river flows normally, fireflies dance, and the animals lift their faces toward the brightening sky. Slow panoramic move. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "By morning, the forest remembered its dreams. The river sang again, the flowers opened, and the animals smiled.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 37,
+      "id": "s37",
+      "scene_id": "h",
+      "title": "A promise beneath the stars",
+      "duration_seconds": 15,
+      "visual_prompt": "Medium shot, eye level from behind Mimi: Kiro and Mimi stand together in the clearing, watching the new silver star blink gently above the trees. Slow pull back into the glowing forest. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "Mimi asked if the forest would remember the little star. Kiro smiled and said, every night, just look up.",
+      "status": "awaiting_artwork_and_render"
+    },
+    {
+      "order": 38,
+      "id": "s38",
+      "scene_id": "h",
+      "title": "Another world is waiting",
+      "duration_seconds": 15,
+      "visual_prompt": "Final wide shot, upward angle through the treetops: Kiro and Mimi sleep peacefully in the treehouse as three tiny stars blink outside the window; the camera rises beyond the clouds toward distant unknown worlds. Original child-safe 2D watercolor-anime feature-film look, delicate hand-painted backgrounds, rich painterly foliage, expressive storybook animal characters, soft cinematic lighting, layered depth, gentle natural motion, consistent designs: Kiro is a small orange fox with a teal-blue scarf; Mimi is a tiny white rabbit with long ears and a mustard-yellow backpack; Elder Owl is a large warm-brown owl with round spectacles; the Shadow Keeper is a tall gentle silhouette of dark indigo mist with tiny dim star-specks and kind silver eyes. No text, no subtitles, no logos, no borders, no grids. Sound: no music, no background ambience, no room tone, no transition sounds.",
+      "narration": "And somewhere beyond the clouds, another world was waiting for its dreams to be found. This was only the beginning.",
+      "status": "awaiting_artwork_and_render"
+    }
+  ],
+  "production_status": "plan_only_not_rendered",
+  "note": "The manifest stores prompts and narration only. It does not contain generated images, video, audio, or an upload."
+}
