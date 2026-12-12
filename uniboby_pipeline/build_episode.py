@@ -106,7 +106,7 @@ def main():
         run(["ffmpeg","-y","-loop","1","-i",str(img),"-vf",f"zoompan=z='min(zoom+0.00035,1.055)':d={dur*24}:s={W}x{H}:fps=24,format=yuv420p","-t",str(dur),"-an","-c:v","libx264","-preset","ultrafast","-pix_fmt","yuv420p",str(clip)])
         clips.append(clip)
     concat=OUT/"clips.txt"
-    concat.write_text("".join(f"file '{p.name}'\n" for p in clips),encoding="utf-8")
+    concat.write_text("".join(f"file '{p.resolve()}'\n" for p in clips),encoding="utf-8")
     silent=OUT/"picture.mp4"
     run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-c","copy",str(silent)])
     (OUT/"narration.txt").write_text("\n\n".join(s["narration"] for s in scenes),encoding="utf-8")
@@ -129,7 +129,7 @@ def main():
                 for n,s in enumerate(scenes,1):
                     p=OUT/f"voice_{n:02d}.mp3"
                     await edge_tts.Communicate(s["narration"],"en-US-AriaNeural",rate="-5%").save(str(p)); parts.append(p)
-                lst=OUT/"audio.txt"; lst.write_text("".join(f"file '{p.name}'\n" for p in parts),encoding="utf-8")
+                lst=OUT/"audio.txt"; lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts),encoding="utf-8")
                 run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(lst),"-c","copy",str(audio)])
             asyncio.run(speak_all()); made_audio=True
         except Exception as e:
