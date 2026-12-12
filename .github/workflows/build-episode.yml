@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
     inputs:
       target_minutes:
-        description: "Episode length in minutes (8 or 9 recommended)"
+        description: "Episode length in minutes (30 for six 5-minute chapters)"
         required: true
-        default: "8"
+        default: "30"
       publish:
         description: "Upload to YouTube after the build (requires YOUTUBE_TOKEN_JSON secret)"
         required: true
@@ -37,7 +37,7 @@ jobs:
       - name: Build full-length episode
         env:
           USE_TTS: ${{ github.event.inputs.use_tts || '1' }}
-          TARGET_MINUTES: ${{ github.event.inputs.target_minutes || '8' }}
+          TARGET_MINUTES: ${{ github.event.inputs.target_minutes || '30' }}
         run: python uniboby_pipeline/build_episode.py
       - name: Upload finished episode package
         uses: actions/upload-artifact@v4
