@@ -19,10 +19,36 @@ def gate(approved,estimate):
  if not enabled or not approved: raise SystemExit("Paid generation blocked: enable repository variable and approve this run.")
  if estimate<=0 or ceiling<=0 or estimate>ceiling: raise SystemExit("Estimate must be positive and within configured per-job ceiling.")
 
+def fal_result(url,output):
+ if not url.startswith("https://queue.fal.run/"): raise SystemExit("Only fal queue result URLs are accepted.")
+ key=os.getenv("FAL_KEY")
+ if not key: raise SystemExit("Missing FAL_KEY secret.")
+ result=call(url,headers={"Authorization":"Key "+key})
+ dest=Path(output); dest.parent.mkdir(parents=True,exist_ok=True)
+ # Download media links returned by common fal response fields; keep the JSON result too.
+ def find_media(obj):
+  if isinstance(obj,dict):
+   for k,v in obj.items():
+    if k in ("url","video_url","audio_url") and isinstance(v,str) and v.startswith("https://"): yield v
+    else: yield from find_media(v)
+  elif isinstance(obj,list):
+   for v in obj: yield from find_media(v)
+ urls=list(dict.fromkeys(find_media(result)))
+ saved=[]
+ for i,media_url in enumerate(urls[:10],1):
+  try:
+   with urlopen(media_url,timeout=180) as response: blob=response.read()
+   suffix=Path(media_url.split("?")[0]).suffix or ".bin"
+   path=dest.with_name(dest.stem+"-"+str(i)+suffix); path.write_bytes(blob); saved.append(str(path))
+  except Exception as e:
+   print("Media download warning:",str(e),file=sys.stderr)
+ (dest.with_suffix(".json")).write_text(json.dumps(result,indent=2),encoding="utf-8")
+ print(json.dumps({"provider":"fal","result_json":str(dest.with_suffix(".json")),"downloaded_media":saved},indent=2))
+
 def main():
  p=argparse.ArgumentParser(); sp=p.add_subparsers(dest="op",required=True)
  f=sp.add_parser("fal-submit"); f.add_argument("--model",required=True); f.add_argument("--payload",required=True); f.add_argument("--estimated-cost-usd",type=float,required=True); f.add_argument("--approve-paid",action="store_true")
- s=sp.add_parser("fal-status"); s.add_argument("--url",required=True)
+ s=sp.add_parser("fal-status"); s.add_argument("--url",required=True)\n r=sp.add_parser("fal-result"); r.add_argument("--url",required=True); r.add_argument("--output",default="studio/output/fal-result")
  t=sp.add_parser("eleven-tts"); t.add_argument("--text",required=True); t.add_argument("--voice-id",required=True); t.add_argument("--estimated-cost-usd",type=float,required=True); t.add_argument("--approve-paid",action="store_true"); t.add_argument("--output",default="studio/output/narration.mp3")
  a=p.parse_args()
  if a.op=="fal-submit":
