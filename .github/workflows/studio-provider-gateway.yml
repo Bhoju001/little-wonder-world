@@ -9,7 +9,8 @@ on:
         options: [fal-submit, fal-status, fal-result, eleven-tts]
       model: {description: "fal model ID owner/app/path", required: false, type: string}
       payload_json: {description: "Model-specific JSON body", required: false, type: string}
-      status_url: {description: "Exact fal status_url", required: false, type: string}\n      result_url: {description: "Exact fal response_url", required: false, type: string}
+      status_url: {description: "Exact fal status_url", required: false, type: string}
+      result_url: {description: "Exact fal response_url", required: false, type: string}
       text: {description: "Narration text", required: false, type: string}
       voice_id: {description: "ElevenLabs voice ID", required: false, type: string}
       estimated_cost_usd: {description: "Checked cost estimate in USD", required: false, type: string}
@@ -32,7 +33,8 @@ jobs:
           OPERATION: ${{ inputs.operation }}
           MODEL: ${{ inputs.model }}
           PAYLOAD_JSON: ${{ inputs.payload_json }}
-          STATUS_URL: ${{ inputs.status_url }}\n          RESULT_URL: ${{ inputs.result_url }}
+          STATUS_URL: ${{ inputs.status_url }}
+          RESULT_URL: ${{ inputs.result_url }}
           NARRATION_TEXT: ${{ inputs.text }}
           VOICE_ID: ${{ inputs.voice_id }}
           ESTIMATED_COST_USD: ${{ inputs.estimated_cost_usd }}
@@ -50,17 +52,20 @@ jobs:
             fal-status)
               python studio/providers.py fal-status --url "$STATUS_URL"
               ;;
+            fal-result)
+              python studio/providers.py fal-result --url "$RESULT_URL"
+              ;;
             eleven-tts)
               ARGS=()
               if [ "$APPROVE_PAID" = "true" ]; then ARGS+=(--approve-paid); fi
               python studio/providers.py eleven-tts --text "$NARRATION_TEXT" --voice-id "$VOICE_ID" --estimated-cost-usd "$ESTIMATED_COST_USD" "${ARGS[@]}"
               ;;
           esac
-      - name: Upload generated narration
-        if: ${{ inputs.operation == 'eleven-tts' }}
+      - name: Upload generated media
+        if: ${{ inputs.operation == 'eleven-tts' || inputs.operation == 'fal-result' }}
         uses: actions/upload-artifact@v4
         with:
-          name: unibob-generated-audio
-          path: studio/output/narration.mp3
+          name: unibob-generated-media
+          path: studio/output/
           if-no-files-found: error
           retention-days: 7
