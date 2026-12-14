@@ -1,0 +1,34 @@
+name: Unibob Studio - assemble episode
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Folder name under studio/assets/"
+        required: true
+        type: string
+      target_minutes:
+        description: "Expected episode length"
+        required: true
+        type: choice
+        options: ["5", "8", "9", "10", "15", "30"]
+        default: "8"
+permissions:
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Validate and assemble supplied scenes
+        run: python3 studio/assemble_episode.py --project "${{ inputs.project }}" --target-minutes "${{ inputs.target_minutes }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unibob-studio-${{ inputs.project }}-episode
+          path: output/studio/${{ inputs.project }}/
+          if-no-files-found: error
+          retention-days: 14
