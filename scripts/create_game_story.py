@@ -17,12 +17,12 @@ episode = {
   "target_duration_seconds": 510,
   "audience": "general family audience; child-safe",
   "visual_style": {
-    "render": "low-poly 3D physics sandbox game footage",
-    "environment": "sunlit sandy desert test yard, chain-link fence, sparse cacti, blue sky",
-    "camera": "third-person gameplay camera; occasional close-ups and wide establishing shots",
+    "render": "match the uploaded reference exactly: stylized low-poly 3D mobile physics-sandbox gameplay, simple game-engine geometry, slightly exaggerated character proportions, clean flat materials and soft shadows",
+    "environment": "same sunlit sandy desert test yard as reference, yellow sand, blue sky with chunky white clouds, chain-link fence, green blocky cacti, pale grey concrete road barriers and a circular steel manhole cover",
+    "camera": "vertical 9:16 mobile gameplay framing; third-person game camera with matching perspective and occasional close-ups that retain the same game-rendered look",
     "lighting": "bright midday sunlight, readable shadows, saturated but natural colours",
-    "continuity": "same young male avatar in grey T-shirt, blue shorts, dark shoes and black glasses; same desert yard and metal manhole cover",
-    "avoid": ["photorealism", "anime", "preschool mascot style", "UI overlays", "watermarks", "unlicensed game characters"]
+    "continuity": "MATCH THE USER\u2019S REFERENCE VIDEO: same stylized low-poly 3D male game avatar with short dark hair, oversized black rectangular glasses, white T-shirt with a large yellow-and-black radiation symbol, dark blue trousers/shorts as shown in the reference, dark shoes and black gloves; same bright sandy desert test yard, blue sky with blocky clouds, chain-link fence, green cacti, pale concrete road barriers and round metal manhole cover. Keep face, hair, body proportions, clothing, materials, scale and environment identical across every shot.",
+    "avoid": ["photorealism", "anime", "preschool mascot style", "different outfit", "grey shirt", "blue shorts if not matching reference framing", "different avatar face or hairstyle", "different environment or art direction", "UI overlays", "watermarks", "unlicensed game characters"]
   },
   "logline": "A curious explorer discovers a strange signal beneath a desert test yard and must solve a chain of physical puzzles before a sandstorm arrives.",
   "story_arc": [
@@ -58,9 +58,12 @@ episode = {
 md = [
 "# The Secret Beneath the Desert",
 "",
+"## Reference-locked visual bible",
+"Reproduce the uploaded reference look: vertical low-poly 3D gameplay; short-dark-haired male avatar with oversized black rectangular glasses, white T-shirt bearing a large yellow-and-black radiation symbol, dark blue bottoms, dark shoes and black gloves; bright yellow sandy yard, blue sky with blocky white clouds, chain-link fence, green cacti, pale concrete barriers and round steel manhole cover. Do not switch to anime, photorealism, preschool-cartoon styling or a new character design.",
+"",
 "**Format:** vertical 9:16 low-poly 3D game-style story",
 "**Target:** 8 minutes 30 seconds",
-"**Lead:** Arin — same grey shirt, blue shorts, dark shoes and black glasses in every shot",
+"**Lead:** Arin — same short dark hair, oversized black glasses, white T-shirt with yellow-and-black radiation emblem, dark blue bottoms, dark shoes and black gloves in every shot",
 "",
 "## Story and scene plan",
 ]
