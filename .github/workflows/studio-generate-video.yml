@@ -1,0 +1,68 @@
+name: Unibob Studio - generate one video shot
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Shot prompt (keep it to one short scene)"
+        required: true
+        type: string
+      duration:
+        description: "Clip duration"
+        required: true
+        type: choice
+        options: ["5", "10"]
+        default: "5"
+      aspect_ratio:
+        description: "Output aspect ratio"
+        required: true
+        type: choice
+        options: ["9:16", "16:9", "1:1"]
+        default: "9:16"
+      confirm_paid_generation:
+        description: "I understand the provider may charge credits/money for this generation"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require explicit per-run approval
+        env:
+          APPROVED: ${{ inputs.confirm_paid_generation }}
+          API_KEY: ${{ secrets.AGNES_API_KEY }}
+          PAID_ALLOWED: ${{ vars.STUDIO_ALLOW_PAID_GENERATION }}
+        run: |
+          if [ "$APPROVED" != "true" ]; then
+            echo "::error::Generation stopped: confirm_paid_generation must be checked for this run."
+            exit 1
+          fi
+          if [ "$PAID_ALLOWED" != "true" ]; then
+            echo "::error::Generation stopped: repository variable STUDIO_ALLOW_PAID_GENERATION must be true. This is an additional owner-controlled spending gate."
+            exit 1
+          fi
+          if [ -z "$API_KEY" ]; then
+            echo "::error::Generation stopped: add AGNES_API_KEY as a repository Actions secret after reviewing the provider's pricing."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate one short video shot
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          STUDIO_PROMPT: ${{ inputs.prompt }}
+          STUDIO_DURATION: ${{ inputs.duration }}
+          STUDIO_RATIO: ${{ inputs.aspect_ratio }}
+        run: python studio/generate_video.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unibob-studio-video-shot
+          path: output/studio/
+          if-no-files-found: error
+          retention-days: 7
