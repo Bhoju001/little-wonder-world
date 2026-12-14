@@ -19,7 +19,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Check Cloudflare Worker JavaScript\n        run: node --check studio/worker.js\n      - name: Compile Python tools
+      - name: Check Cloudflare Worker JavaScript
+        run: node --check studio/worker.js
+      - name: Compile Python tools
         run: python -m compileall -q studio
       - name: Test production pack generator
         run: python -m unittest studio/test_production_pack.py -v
