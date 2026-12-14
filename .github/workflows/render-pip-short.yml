@@ -1,0 +1,55 @@
+name: "DRUnibobKid - render Pip Short"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "animation/create_pip_short.py"
+      - ".github/workflows/render-pip-short.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pip-short-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render 15-second vertical Short
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg, fonts and speech engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install renderer dependency
+        run: python -m pip install --upgrade pip Pillow
+
+      - name: Render MP4
+        run: python animation/create_pip_short.py
+
+      - name: Validate the exported video
+        run: |
+          test -s output/pip-shares-light-short.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of default=noprint_wrappers=1 output/pip-shares-light-short.mp4
+
+      - name: Save MP4 as a downloadable Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DRUnibobKid-Pip-Short
+          path: output/pip-shares-light-short.mp4
+          if-no-files-found: error
+          retention-days: 14
