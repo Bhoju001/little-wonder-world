@@ -1,0 +1,25 @@
+name: Unibob Studio - validate production tools
+on:
+  push:
+    paths:
+      - "studio/**"
+      - ".github/workflows/studio-check.yml"
+  pull_request:
+    paths:
+      - "studio/**"
+      - ".github/workflows/studio-check.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python tools
+        run: python -m compileall -q studio
+      - name: Test production pack generator
+        run: python -m unittest studio/test_production_pack.py -v
