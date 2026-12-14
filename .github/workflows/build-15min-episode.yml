@@ -1,0 +1,31 @@
+name: Build DR Unibob Kid 15-minute episode (free)
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/build_15min_episode.py'
+      - '.github/workflows/build-15min-episode.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install free rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak
+          python -m pip install --upgrade pip pillow
+      - name: Build 15-minute episode
+        run: python scripts/build_15min_episode.py
+      - name: Verify video duration
+        run: |
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/game-style/DR_Unibob_Kid_15min_The_Secret_Beneath_the_Desert.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DR-Unibob-Kid-15-minute-video
+          path: output/game-style/DR_Unibob_Kid_15min_The_Secret_Beneath_the_Desert.mp4
+          if-no-files-found: error
+          retention-days: 14
