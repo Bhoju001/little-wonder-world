@@ -1,0 +1,29 @@
+name: DR Unibob Kid - cinematic 3D reference preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+      - name: Render low-poly 3D scene
+        run: blender -b -t 2 -P scripts/render_reference_style_3d.py
+      - name: Assemble cinematic MP4
+        run: |
+          ffmpeg -y -framerate 24 -i output/cinematic-preview/frame_%04d.png \
+            -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p \
+            -movflags +faststart output/cinematic-preview/DR_Unibob_Kid_3D_reference_preview.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 output/cinematic-preview/DR_Unibob_Kid_3D_reference_preview.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DR-Unibob-Kid-cinematic-3D-reference-preview
+          path: output/cinematic-preview/DR_Unibob_Kid_3D_reference_preview.mp4
+          if-no-files-found: error
+          retention-days: 14
