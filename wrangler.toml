@@ -1,0 +1,11 @@
+name = "unibob-studio"
+main = "studio/worker.js"
+compatibility_date = "2026-12-14"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[assets]
+directory = "./studio"
+binding = "ASSETS"
