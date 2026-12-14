@@ -88,8 +88,9 @@ def main():
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k"]
     if subtitles.is_file():
+        # Subtitle input was already appended above; map that existing input.
         sub_index = 3 if music.is_file() else 2
-        cmd += ["-i", str(subtitles), "-map", f"{sub_index}:0", "-c:s", "mov_text"]
+        cmd += ["-map", f"{sub_index}:0", "-c:s", "mov_text"]
     cmd += ["-t", str(target), "-movflags", "+faststart", str(out_dir / "episode.mp4")]
     run(cmd)
     final = out_dir / "episode.mp4"
