@@ -1,6 +1,10 @@
 name: DR Unibob Kid - cinematic 3D reference preview
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/render_reference_style_3d.py'
+      - '.github/workflows/cinematic-reference-preview.yml'
 permissions:
   contents: read
 jobs:
