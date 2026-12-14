@@ -173,3 +173,5 @@ run(["ffmpeg","-y","-i",str(silent),"-i",str(audio),
      "-map","0:v:0","-map","[a]","-c:v","copy","-c:a","aac","-b:a","160k",
      "-t",str(SECONDS),"-shortest","-movflags","+faststart",str(final)])
 print(f"Created {final} ({final.stat().st_size} bytes)")
+
+# Renderer committed and ready for the Actions build.
