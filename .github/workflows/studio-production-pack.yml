@@ -1,0 +1,27 @@
+name: Unibob Studio - build production pack
+on:
+  workflow_dispatch:
+    inputs:
+      project_file:
+        description: "Path to exported project JSON committed in the repository"
+        required: true
+        type: string
+        default: "studio/projects/episode-01/project.json"
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build production planning files
+        run: python studio/production_pack.py --input "${{ inputs.project_file }}" --output output/production-pack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unibob-production-pack
+          path: output/production-pack/
+          if-no-files-found: error
+          retention-days: 14
