@@ -48,7 +48,8 @@ def fal_result(url,output):
 def main():
  p=argparse.ArgumentParser(); sp=p.add_subparsers(dest="op",required=True)
  f=sp.add_parser("fal-submit"); f.add_argument("--model",required=True); f.add_argument("--payload",required=True); f.add_argument("--estimated-cost-usd",type=float,required=True); f.add_argument("--approve-paid",action="store_true")
- s=sp.add_parser("fal-status"); s.add_argument("--url",required=True)\n r=sp.add_parser("fal-result"); r.add_argument("--url",required=True); r.add_argument("--output",default="studio/output/fal-result")
+ s=sp.add_parser("fal-status"); s.add_argument("--url",required=True)
+ r=sp.add_parser("fal-result"); r.add_argument("--url",required=True); r.add_argument("--output",default="studio/output/fal-result")
  t=sp.add_parser("eleven-tts"); t.add_argument("--text",required=True); t.add_argument("--voice-id",required=True); t.add_argument("--estimated-cost-usd",type=float,required=True); t.add_argument("--approve-paid",action="store_true"); t.add_argument("--output",default="studio/output/narration.mp3")
  a=p.parse_args()
  if a.op=="fal-submit":
@@ -65,6 +66,7 @@ def main():
   key=os.getenv("FAL_KEY")
   if not key: raise SystemExit("Missing FAL_KEY secret.")
   print(json.dumps(call(a.url,headers={"Authorization":"Key "+key}),indent=2))
+ elif a.op=="fal-result": fal_result(a.url,a.output)
  else:
   gate(a.approve_paid,a.estimated_cost_usd); key=os.getenv("ELEVENLABS_API_KEY")
   if not key: raise SystemExit("Missing ELEVENLABS_API_KEY secret.")
