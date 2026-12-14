@@ -98,7 +98,7 @@ function saveSettings(){put('ub-settings',{budget:Number(document.getElementById
 
 let currentEpisode=null;
 function buildEpisode(){
- const title=document.getElementById('epTitle').value.trim(),brief=document.getElementById('epBrief').value.trim(),lines=document.getElementById('epScenes').value.split(/\\n+/).map(x=>x.trim()).filter(Boolean),continuity=document.getElementById('epContinuity').value.trim(),minutes=Number(document.getElementById('epLength').value),audience=document.getElementById('epAudience').value;
+ const title=document.getElementById('epTitle').value.trim(),brief=document.getElementById('epBrief').value.trim(),lines=document.getElementById('epScenes').value.split(/\r?\n+/).map(x=>x.trim()).filter(Boolean),continuity=document.getElementById('epContinuity').value.trim(),minutes=Number(document.getElementById('epLength').value),audience=document.getElementById('epAudience').value;
  if(!title||!brief||!lines.length){document.getElementById('episodeStatus').textContent='Add a title, story brief and at least one scene.';return;}
  const scenes=lines.map((name,i)=>({id:'scene-'+String(i+1).padStart(2,'0'),title:name,order:i+1,estimated_seconds:Math.round(minutes*60/lines.length),visual_prompt:continuity+' Scene action: '+name+'. Story context: '+brief+' Cinematic composition, clear readable action, child-safe, no text or logos.',narration_draft:'[Write narration for: '+name+']',audio_cues:[],status:'planned'}));
  currentEpisode={schema_version:1,project:{title,brief,target_minutes:minutes,audience,language:'English',created_at:new Date().toISOString()},continuity,scenes,assets:{narration:'audio/narration.wav',music:'audio/music.wav',subtitles:'subtitles.srt'},approval:{paid_generation:false,public_upload:false}};
