@@ -1,0 +1,54 @@
+name: Unibob Studio - provider gateway
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Provider operation
+        required: true
+        type: choice
+        options: [fal-submit, fal-status, eleven-tts]
+      model: {description: "fal model ID owner/app/path", required: false, type: string}
+      payload_json: {description: "Model-specific JSON body", required: false, type: string}
+      status_url: {description: "Exact fal status_url", required: false, type: string}
+      text: {description: "Narration text", required: false, type: string}
+      voice_id: {description: "ElevenLabs voice ID", required: false, type: string}
+      estimated_cost_usd: {description: "Checked cost estimate in USD", required: false, type: string}
+      approve_paid: {description: "Explicit paid request approval", required: true, type: boolean, default: false}
+permissions:
+  contents: read
+jobs:
+  provider:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - name: Call provider gateway
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          STUDIO_ALLOW_PAID_GENERATION: ${{ vars.STUDIO_ALLOW_PAID_GENERATION }}
+          STUDIO_MAX_JOB_USD: ${{ vars.STUDIO_MAX_JOB_USD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ inputs.operation }}" in
+            fal-submit)
+              printf '%s' "${{ inputs.payload_json }}" > /tmp/payload.json
+              python studio/providers.py fal-submit --model "${{ inputs.model }}" --payload /tmp/payload.json --estimated-cost-usd "${{ inputs.estimated_cost_usd }}" ${{ inputs.approve_paid && '--approve-paid' || '' }}
+              ;;
+            fal-status)
+              python studio/providers.py fal-status --url "${{ inputs.status_url }}"
+              ;;
+            eleven-tts)
+              python studio/providers.py eleven-tts --text "${{ inputs.text }}" --voice-id "${{ inputs.voice_id }}" --estimated-cost-usd "${{ inputs.estimated_cost_usd }}" ${{ inputs.approve_paid && '--approve-paid' || '' }}
+              ;;
+          esac
+      - name: Upload generated narration
+        if: ${{ inputs.operation == 'eleven-tts' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: unibob-generated-audio
+          path: studio/output/narration.mp3
+          if-no-files-found: error
+          retention-days: 7
