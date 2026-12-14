@@ -1,0 +1,40 @@
+name: DR Unibob Kid - game-style episode package
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/create_game_story.py'
+      - '.github/workflows/game-style-episode.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create low-poly game-style story package
+        run: python scripts/create_game_story.py
+      - name: Validate episode structure and duration
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=json.loads(Path('output/game-style/episode.json').read_text())
+          assert p['format']=='vertical_game_style_3d'
+          assert sum(s['seconds'] for s in p['scenes']) == p['target_duration_seconds']
+          assert len(p['scenes']) >= 8
+          print('Validated:', p['title'], p['target_duration_seconds'], 'seconds')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dr-unibob-kid-game-style-story-package
+          path: output/game-style/
+          if-no-files-found: error
+          retention-days: 14
