@@ -6,10 +6,10 @@ on:
         description: Provider operation
         required: true
         type: choice
-        options: [fal-submit, fal-status, eleven-tts]
+        options: [fal-submit, fal-status, fal-result, eleven-tts]
       model: {description: "fal model ID owner/app/path", required: false, type: string}
       payload_json: {description: "Model-specific JSON body", required: false, type: string}
-      status_url: {description: "Exact fal status_url", required: false, type: string}
+      status_url: {description: "Exact fal status_url", required: false, type: string}\n      result_url: {description: "Exact fal response_url", required: false, type: string}
       text: {description: "Narration text", required: false, type: string}
       voice_id: {description: "ElevenLabs voice ID", required: false, type: string}
       estimated_cost_usd: {description: "Checked cost estimate in USD", required: false, type: string}
@@ -32,7 +32,7 @@ jobs:
           OPERATION: ${{ inputs.operation }}
           MODEL: ${{ inputs.model }}
           PAYLOAD_JSON: ${{ inputs.payload_json }}
-          STATUS_URL: ${{ inputs.status_url }}
+          STATUS_URL: ${{ inputs.status_url }}\n          RESULT_URL: ${{ inputs.result_url }}
           NARRATION_TEXT: ${{ inputs.text }}
           VOICE_ID: ${{ inputs.voice_id }}
           ESTIMATED_COST_USD: ${{ inputs.estimated_cost_usd }}
