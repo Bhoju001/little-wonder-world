@@ -1,1 +1,22 @@
-Unibob Studio provider integrations\n\nThis first gateway adds fal.ai queued inference for supported image, video and audio models, plus ElevenLabs text-to-speech MP3 generation. Model schemas vary; use the exact model documentation. fal status checks use the returned status_url.\n\nAdd FAL_KEY and ELEVENLABS_API_KEY as GitHub Actions secrets. Add STUDIO_ALLOW_PAID_GENERATION=true and STUDIO_MAX_JOB_USD as repository variables only after reviewing your limits. Paid calls are blocked by default. Each paid run also needs the workflow approval checkbox and a manually checked positive estimate under the per-job ceiling. This is not a guarantee of total monthly account billing.\n\nRun Actions > Unibob Studio - provider gateway. fal-submit returns the request/status URLs. fal-status checks the exact returned status URL. eleven-tts creates an MP3 artifact. Keys are never sent to browser code. This is a GitHub Actions integration, not yet a live browser backend. Hugging Face is a later adapter; its free account currently lists no monthly inference credits.\n
+# Provider integrations
+
+## Agnes AI — short-clip video generation
+
+The repository includes `.github/workflows/ai-long-form-render.yml` and `scripts/render_ai_episode.py`.
+
+- API base: `https://apihub.agnes-ai.com`
+- Create: `POST /v1/videos`
+- Model: `agnes-video-2.5-flash`
+- Poll: `GET /agnesapi?video_id=<VIDEO_ID>&model_name=agnes-video-2.5-flash`
+- Clip duration: 4–12 seconds; Flash output is 720P.
+- Authentication: `Authorization: Bearer $AGNES_API_KEY`
+
+Add `AGNES_API_KEY` as a GitHub Actions repository secret. Run **Actions → DR Unibob Kid - Agnes cloud video**. Always run **preview** first. The **full** option expands the story plan into many short clips and concatenates them into a silent MP4 artifact.
+
+**Cost and availability:** Do not assume unlimited free video generation. Access, daily quota, queue capacity, rate limits and pricing can change and depend on the Agnes account. Check the current platform console before a full episode run. An 8:30 episode needs many clips and may be rejected or limited.
+
+## fal.ai and ElevenLabs
+
+The optional provider gateway uses fal.ai queued inference and ElevenLabs text-to-speech. Add `FAL_KEY` and `ELEVENLABS_API_KEY` as GitHub Actions secrets. Paid calls are blocked by default; enabling them requires `STUDIO_ALLOW_PAID_GENERATION=true`, a per-job ceiling, and the workflow approval input. A ceiling is not a guarantee of total monthly billing.
+
+The provider gateway is a GitHub Actions integration, not a live browser backend. Never place provider API keys in browser code.
