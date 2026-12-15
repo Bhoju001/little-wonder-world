@@ -1,0 +1,40 @@
+name: DR Unibob Kid - AI long-form video render
+
+on:
+  workflow_dispatch:
+    inputs:
+      shot_seconds:
+        description: "Provider clip length (5–15 seconds)"
+        required: true
+        default: "10"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip fal-client
+      - name: Generate real AI video shots and assemble
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+          FAL_VIDEO_MODEL: ${{ vars.FAL_VIDEO_MODEL }}
+          SHOT_SECONDS: ${{ inputs.shot_seconds }}
+        run: python scripts/render_ai_episode.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dr-unibob-kid-ai-episode-render
+          path: output/render/
+          if-no-files-found: warn
+          retention-days: 7
