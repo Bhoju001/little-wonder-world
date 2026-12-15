@@ -1,21 +1,21 @@
-name: DR Unibob Kid - AI long-form video render
-
+name: DR Unibob Kid - Agnes free cloud video
 on:
   workflow_dispatch:
     inputs:
+      generation_mode:
+        description: "Preview one 5-second clip first, or generate the full 8:30 episode"
+        required: true
+        type: choice
+        options:
+          - preview
+          - full
+        default: preview
       shot_seconds:
-        description: "Provider clip length (5–15 seconds)"
+        description: "Clip length for full episode (4–12 seconds)"
         required: true
-        default: "5"
-      confirm_paid_generation:
-        description: "Approve provider charges for this run (the budget check still applies)"
-        required: true
-        type: boolean
-        default: false
-
+        default: "12"
 permissions:
   contents: read
-
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -25,25 +25,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install rendering tools
+      - name: Install FFmpeg and HTTP client
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-          python -m pip install --upgrade pip fal-client
-      - name: Generate real AI video shots and assemble
+          python -m pip install --upgrade pip requests
+      - name: Build the 8:30 story plan
+        run: python scripts/create_game_story.py
+      - name: Generate free Agnes AI video and assemble clips
         env:
-          FAL_KEY: ${{ secrets.FAL_KEY }}
-          FAL_VIDEO_MODEL: ${{ vars.FAL_VIDEO_MODEL || 'wan/v2.6/text-to-video' }}
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          GENERATION_MODE: ${{ inputs.generation_mode }}
           SHOT_SECONDS: ${{ inputs.shot_seconds }}
-          APPROVE_PAID_GENERATION: ${{ inputs.confirm_paid_generation }}
-          STUDIO_ALLOW_PAID_GENERATION: ${{ vars.STUDIO_ALLOW_PAID_GENERATION }}
-          STUDIO_MAX_JOB_USD: ${{ vars.STUDIO_MAX_JOB_USD || '0.50' }}
-          FAL_ESTIMATED_USD_PER_SECOND: ${{ vars.FAL_ESTIMATED_USD_PER_SECOND || '0.10' }}
         run: python scripts/render_ai_episode.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: dr-unibob-kid-ai-episode-render
-          path: output/render/
+          name: dr-unibob-kid-agnes-video
+          path: output/render-agnes/
           if-no-files-found: warn
           retention-days: 7
