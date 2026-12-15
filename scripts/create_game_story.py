@@ -13,7 +13,7 @@ episode = {
   "channel": "DR Unibob Kid",
   "title": "The Secret Beneath the Desert",
   "format": "vertical_game_style_3d",
-  "aspect_ratio": "9:16",
+  "aspect_ratio": "16:9",
   "target_duration_seconds": 510,
   "audience": "general family audience; child-safe",
   "visual_style": {
@@ -61,7 +61,7 @@ md = [
 "## Reference-locked visual bible",
 "Reproduce the uploaded reference look: vertical low-poly 3D gameplay; short-dark-haired male avatar with oversized black rectangular glasses, white T-shirt bearing a large yellow-and-black radiation symbol, dark blue bottoms, dark shoes and black gloves; bright yellow sandy yard, blue sky with blocky white clouds, chain-link fence, green cacti, pale concrete barriers and round steel manhole cover. Do not switch to anime, photorealism, preschool-cartoon styling or a new character design.",
 "",
-"**Format:** vertical 9:16 low-poly 3D game-style story",
+"**Format:** 16:9 landscape low-poly 3D game-style story",
 "**Target:** 8 minutes 30 seconds",
 "**Lead:** Arin — same short dark hair, oversized black glasses, white T-shirt with yellow-and-black radiation emblem, dark blue bottoms, dark shoes and black gloves in every shot",
 "",
