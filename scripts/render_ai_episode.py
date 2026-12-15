@@ -1,97 +1,171 @@
 #!/usr/bin/env python3
-"""Provider-backed long-form episode renderer.
+"""Free Agnes cloud-video renderer for the DR Unibob Kid episode package.
 
-Requires FAL_KEY and FAL_VIDEO_MODEL. The model is configurable because video
-provider input schemas and clip limits differ. Each scene is expanded into
-short, independently generated shots; no clip is looped to fake runtime.
+The preview mode generates one short clip. Full mode expands each planned scene
+into 4–12 second clips, polls the free Agnes API, downloads outputs, and joins
+them with FFmpeg. No fal.ai billing or local GPU is used.
 """
 from __future__ import annotations
-import json, os, subprocess, sys
+import json
+import os
+import sys
+import time
 from pathlib import Path
+from urllib.parse import urlparse
+
+import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "output/game-style/episode.json"
-OUT = ROOT / "output/render"
+OUT = ROOT / "output/render-agnes"
 SHOTS = OUT / "shots"
-OUT.mkdir(parents=True, exist_ok=True)
-SHOTS.mkdir(parents=True, exist_ok=True)
+BASE = "https://apihub.agnes-ai.com"
+MODEL = "agnes-video-2.5-flash"
+HEADERS = {"Authorization": f"Bearer {os.getenv('AGNES_API_KEY', '')}"}
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
 
-def fail(msg):
-    print(f"ERROR: {msg}", file=sys.stderr)
+def fail(message: str) -> None:
+    print(f"ERROR: {message}", file=sys.stderr)
     raise SystemExit(2)
 
-def run(cmd):
-    subprocess.run(cmd, check=True)
+def balanced_durations(total: int, preferred: int) -> list[int]:
+    count = (total + preferred - 1) // preferred
+    while count > 1 and total // count < 4:
+        count -= 1
+    base, extra = divmod(total, count)
+    values = [base + (1 if i < extra else 0) for i in range(count)]
+    if any(v < 4 or v > 12 for v in values):
+        fail(f"Cannot split {total}s into Agnes 4–12s clips.")
+    return values
 
-def main():
-    if not SPEC.exists():
-        fail("Missing output/game-style/episode.json. Run the story-package workflow first.")
-    key = os.getenv("FAL_KEY")
-    model = os.getenv("FAL_VIDEO_MODEL")
-    if not key or not model:
-        fail("Set repository Actions secrets FAL_KEY and FAL_VIDEO_MODEL. No paid provider is called without these.")
-    try:
-        import fal_client
-    except ImportError:
-        fail("fal-client is missing; install requirements-pipeline.txt.")
-    spec = json.loads(SPEC.read_text(encoding="utf-8"))
-    style = spec["visual_style"]["continuity"]
-    # Hard spending gate: estimate the entire episode before the first provider call.
-    approved = os.getenv("APPROVE_PAID_GENERATION", "false").lower() == "true"
-    enabled = os.getenv("STUDIO_ALLOW_PAID_GENERATION", "false").lower() == "true"
-    try:
-        ceiling_usd = float(os.getenv("STUDIO_MAX_JOB_USD", "0.50"))
-        rate_usd_per_second = float(os.getenv("FAL_ESTIMATED_USD_PER_SECOND", "0.10"))
-    except ValueError:
-        fail("Budget variables must be valid numbers.")
-    total_seconds = int(spec.get("target_duration_seconds", sum(int(s.get("seconds", 0)) for s in spec["scenes"])))
-    estimate_usd = total_seconds * rate_usd_per_second
-    if not approved or not enabled:
-        fail("Paid generation blocked. Enable STUDIO_ALLOW_PAID_GENERATION and explicitly approve this workflow run.")
-    if ceiling_usd <= 0 or rate_usd_per_second <= 0:
-        fail("A positive job budget and per-second model estimate are required.")
-    if estimate_usd > ceiling_usd:
-        fail(f"Budget check stopped before any provider call: estimated ${estimate_usd:.2f} exceeds the per-job cap of ${ceiling_usd:.2f}.")
-    print(f"Preflight passed: estimated provider cost ${estimate_usd:.2f}; cap ${ceiling_usd:.2f}.")
-    max_seconds = int(os.getenv("SHOT_SECONDS", "5"))
-    if not 5 <= max_seconds <= 15:
-        fail("SHOT_SECONDS must be 5–15 seconds for this pipeline.")
-    manifest = []
-    for scene in spec["scenes"]:
-        remaining = int(scene["seconds"])
-        index = 1
-        while remaining > 0:
-            duration = min(max_seconds, remaining)
-            prompt = (
-                f"{style} Keep the exact same character, clothes, proportions, "
-                f"materials, lighting and location. Scene: {scene['name']}. "
-                f"Action: {scene['action']} Cinematic third-person game camera, "
-                f"continuous natural movement, no text, no logos. Shot {index} "
-                f"of this scene; vary camera framing while preserving continuity."
-            )
-            print(f"Generating scene {scene['id']} shot {index} ({duration}s) with {model}")
-            result = fal_client.subscribe(model, arguments={"prompt": prompt, "duration": str(duration), "resolution": "720p"})
-            video = result.get("video", {}) if isinstance(result, dict) else {}
-            url = video.get("url") or result.get("video_url")
+def submit(prompt: str, seconds: int) -> str:
+    payload = {
+        "model": MODEL,
+        "prompt": prompt,
+        "mode": "text",
+        "seconds": str(seconds),
+        "size": "720P",
+        "aspect_ratio": "16:9",
+    }
+    for attempt in range(20):
+        response = SESSION.post(f"{BASE}/v1/videos", json=payload, timeout=90)
+        if response.status_code == 503 and "video_queue_full" in response.text:
+            wait = min(90, 15 + attempt * 5)
+            print(f"Agnes shared queue is full; retrying in {wait}s ({attempt + 1}/20).")
+            time.sleep(wait)
+            continue
+        if response.status_code in (429, 500, 502, 503, 504):
+            wait = min(90, 15 + attempt * 5)
+            print(f"Temporary Agnes error {response.status_code}; retrying in {wait}s.")
+            time.sleep(wait)
+            continue
+        response.raise_for_status()
+        data = response.json()
+        task_id = data.get("video_id") or data.get("task_id") or data.get("id")
+        if not task_id:
+            fail(f"Agnes did not return a task id: {data}")
+        return str(task_id)
+    fail("Agnes queue remained unavailable after repeated free retries.")
+
+def wait_for_video(task_id: str) -> str:
+    deadline = time.time() + 15 * 60
+    while time.time() < deadline:
+        response = SESSION.get(
+            f"{BASE}/agnesapi",
+            params={"video_id": task_id, "model_name": MODEL},
+            timeout=60,
+        )
+        response.raise_for_status()
+        data = response.json()
+        status = str(data.get("status", "")).lower()
+        if status == "completed":
+            url = data.get("video_url")
             if not url:
-                fail(f"Provider response for scene {scene['id']} did not contain video.url: {result}")
-            target = SHOTS / f"scene-{scene['id']}-shot-{index:02d}.mp4"
-            run(["ffmpeg", "-y", "-i", url, "-c", "copy", str(target)])
-            manifest.append({"scene": scene["id"], "shot": index, "seconds": duration, "file": str(target.relative_to(ROOT))})
-            remaining -= duration
-            index += 1
-    manifest_path = OUT / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+                fail(f"Agnes marked task completed without video_url: {data}")
+            return url
+        if status in ("failed", "error", "cancelled"):
+            fail(f"Agnes task {task_id} failed: {data.get('error') or data}")
+        print(f"Agnes task {task_id}: {status or 'waiting'} ({data.get('progress', '...')})")
+        time.sleep(25)
+    fail(f"Agnes task {task_id} exceeded the 15-minute upstream task window.")
+
+def download(url: str, target: Path) -> None:
+    parsed = urlparse(url)
+    if parsed.scheme != "https":
+        fail("Agnes returned a non-HTTPS video URL; refusing download.")
+    with SESSION.get(url, stream=True, timeout=(30, 180)) as response:
+        response.raise_for_status()
+        with target.open("wb") as output:
+            for chunk in response.iter_content(chunk_size=1024 * 1024):
+                if chunk:
+                    output.write(chunk)
+    if not target.exists() or target.stat().st_size < 1024:
+        fail(f"Downloaded clip is empty or too small: {target}")
+
+def main() -> None:
+    if not os.getenv("AGNES_API_KEY"):
+        fail("Add AGNES_API_KEY as a GitHub Actions repository secret. Do not paste it into source code.")
+    if not SPEC.exists():
+        fail("Episode plan is missing; run scripts/create_game_story.py first.")
+    import subprocess
+    spec = json.loads(SPEC.read_text(encoding="utf-8"))
+    continuity = spec["visual_style"]["continuity"]
+    visual_style = spec["visual_style"]["render"]
+    preview = os.getenv("GENERATION_MODE", "preview") != "full"
+    preferred = int(os.getenv("SHOT_SECONDS", "12"))
+    if not 4 <= preferred <= 12:
+        fail("SHOT_SECONDS must be between 4 and 12.")
+    scenes = spec["scenes"][:1] if preview else spec["scenes"]
+    SHOTS.mkdir(parents=True, exist_ok=True)
+    manifest = []
+    shot_number = 0
+    for scene in scenes:
+        durations = [5] if preview else balanced_durations(int(scene["seconds"]), preferred)
+        for local_index, duration in enumerate(durations, 1):
+            shot_number += 1
+            prompt = (
+                f"{visual_style}. CHARACTER AND WORLD CONTINUITY: {continuity}. "
+                f"Scene: {scene['name']}. Action: {scene['action']} "
+                f"Purpose: {scene.get('purpose', 'story progression')}. "
+                f"Shot {local_index} of this scene. Keep the same avatar identity, "
+                f"clothing, proportions, materials, environment and lighting. "
+                "Natural readable movement, stable geometry, cinematic game camera, "
+                "no captions, no logos, no watermark, no scene transition."
+            )
+            target = SHOTS / f"shot-{shot_number:03d}.mp4"
+            print(f"Submitting Agnes free clip {shot_number}: {scene['name']} ({duration}s)")
+            task_id = submit(prompt, duration)
+            video_url = wait_for_video(task_id)
+            download(video_url, target)
+            manifest.append({
+                "task_id": task_id,
+                "scene_id": scene["id"],
+                "scene": scene["name"],
+                "seconds_requested": duration,
+                "file": str(target.relative_to(ROOT)),
+            })
+            (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    if not manifest:
+        fail("No clips were generated.")
     concat = OUT / "concat.txt"
-    concat.write_text("".join(f"file '{Path(x['file']).resolve()}'\\n" for x in manifest), encoding="utf-8")
-    final = OUT / "episode-video-only.mp4"
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-c", "copy", str(final)])
-    probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(final)], text=True)
-    actual = float(probe.strip())
-    expected = int(spec["target_duration_seconds"])
-    if abs(actual - expected) > max(5, expected * 0.02):
-        fail(f"Duration check failed: got {actual:.1f}s, expected {expected}s")
-    print(f"Rendered {final} ({actual:.1f}s). This is video-only; narration, music, captions and creative review remain separate gates.")
+    concat.write_text(
+        "".join(f"file '{(ROOT / item['file']).resolve()}'\\n" for item in manifest),
+        encoding="utf-8",
+    )
+    final = OUT / ("preview.mp4" if preview else "episode-video-only.mp4")
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat),
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-an", "-movflags", "+faststart", str(final)
+    ], check=True)
+    probe = subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(final)
+    ], text=True)
+    print(f"Created {final} ({float(probe.strip()):.1f}s).")
+    if not preview:
+        print("This is a silent video assembly. Narration, subtitles, music, continuity review and YouTube publishing are separate steps.")
 
 if __name__ == "__main__":
     main()
