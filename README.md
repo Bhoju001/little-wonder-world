@@ -57,3 +57,20 @@ The first 30-minute episode is therefore a **target**, not a guaranteed delivery
 - Open **Actions → Unibob - optional free AI video inserts → Run workflow** only after confirming the provider's current free access and adding the secret safely.
 
 Use original stories and assets that you own or are licensed to use.
+
+
+## Provider-backed AI video renderer (new)
+
+The manual workflow **DR Unibob Kid - AI long-form video render** now runs a real provider-backed shot-generation loop against the existing reference-locked episode package, downloads each generated shot, concatenates the shots with FFmpeg, and checks the final runtime. It does not loop a short clip to fake the episode.
+
+### Required provider configuration
+
+This is not unlimited or automatically free. Before running it, configure:
+- Repository Actions secret `FAL_KEY`
+- Repository Actions variable `FAL_VIDEO_MODEL` set to a FAL video model that accepts `prompt` and `duration` and returns `video.url`
+
+Then run **Actions → DR Unibob Kid - AI long-form video render → Run workflow**. The default shot length is 10 seconds (allowed range 5–15). Provider charges/quotas apply. Do not run until the provider model's current input schema, free quota and estimated total cost are confirmed.
+
+### Honest current status
+
+This is the first executable AI video-rendering stage, not yet a complete Flow-equivalent production system. It produces a video-only cut. Narration, dialogue/lip-sync, music, sound effects, subtitles, thumbnail, detailed continuity QA and YouTube upload are not automated by this renderer yet. A successful GitHub workflow is not proof of creative quality or child-safety approval. The channel owner must review and approve the exact final file before publishing.
