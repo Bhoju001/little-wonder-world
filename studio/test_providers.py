@@ -3,7 +3,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-import providers
+from studio import providers
 
 
 class ProviderGateTests(unittest.TestCase):
