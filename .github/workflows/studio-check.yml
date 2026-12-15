@@ -4,6 +4,8 @@ on:
     paths:
       - "studio/**"
       - ".github/workflows/studio-check.yml"
+      - ".github/workflows/ai-long-form-render.yml"
+      - "scripts/render_ai_episode.py"
   pull_request:
     paths:
       - "studio/**"
@@ -25,5 +27,7 @@ jobs:
         run: python -m compileall -q studio
       - name: Test production pack generator
         run: python -m unittest studio/test_production_pack.py -v
+      - name: Compile AI episode renderer (no provider calls)
+        run: python -m py_compile scripts/render_ai_episode.py
       - name: Test provider safety gates (offline; no API calls)
         run: python -m unittest studio/test_providers.py -v
