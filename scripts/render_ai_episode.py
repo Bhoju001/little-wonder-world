@@ -41,7 +41,7 @@ def main():
     enabled = os.getenv("STUDIO_ALLOW_PAID_GENERATION", "false").lower() == "true"
     try:
         ceiling_usd = float(os.getenv("STUDIO_MAX_JOB_USD", "0.50"))
-        rate_usd_per_second = float(os.getenv("FAL_ESTIMATED_USD_PER_SECOND", "0.05"))
+        rate_usd_per_second = float(os.getenv("FAL_ESTIMATED_USD_PER_SECOND", "0.10"))
     except ValueError:
         fail("Budget variables must be valid numbers.")
     total_seconds = int(spec.get("target_duration_seconds", sum(int(s.get("seconds", 0)) for s in spec["scenes"])))
@@ -70,7 +70,7 @@ def main():
                 f"of this scene; vary camera framing while preserving continuity."
             )
             print(f"Generating scene {scene['id']} shot {index} ({duration}s) with {model}")
-            result = fal_client.subscribe(model, arguments={"prompt": prompt, "duration": duration})
+            result = fal_client.subscribe(model, arguments={"prompt": prompt, "duration": str(duration), "resolution": "720p"})
             video = result.get("video", {}) if isinstance(result, dict) else {}
             url = video.get("url") or result.get("video_url")
             if not url:
