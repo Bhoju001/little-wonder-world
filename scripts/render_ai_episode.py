@@ -36,7 +36,24 @@ def main():
         fail("fal-client is missing; install requirements-pipeline.txt.")
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     style = spec["visual_style"]["continuity"]
-    max_seconds = int(os.getenv("SHOT_SECONDS", "10"))
+    # Hard spending gate: estimate the entire episode before the first provider call.
+    approved = os.getenv("APPROVE_PAID_GENERATION", "false").lower() == "true"
+    enabled = os.getenv("STUDIO_ALLOW_PAID_GENERATION", "false").lower() == "true"
+    try:
+        ceiling_usd = float(os.getenv("STUDIO_MAX_JOB_USD", "0.50"))
+        rate_usd_per_second = float(os.getenv("FAL_ESTIMATED_USD_PER_SECOND", "0.05"))
+    except ValueError:
+        fail("Budget variables must be valid numbers.")
+    total_seconds = int(spec.get("target_duration_seconds", sum(int(s.get("seconds", 0)) for s in spec["scenes"])))
+    estimate_usd = total_seconds * rate_usd_per_second
+    if not approved or not enabled:
+        fail("Paid generation blocked. Enable STUDIO_ALLOW_PAID_GENERATION and explicitly approve this workflow run.")
+    if ceiling_usd <= 0 or rate_usd_per_second <= 0:
+        fail("A positive job budget and per-second model estimate are required.")
+    if estimate_usd > ceiling_usd:
+        fail(f"Budget check stopped before any provider call: estimated ${estimate_usd:.2f} exceeds the per-job cap of ${ceiling_usd:.2f}.")
+    print(f"Preflight passed: estimated provider cost ${estimate_usd:.2f}; cap ${ceiling_usd:.2f}.")
+    max_seconds = int(os.getenv("SHOT_SECONDS", "5"))
     if not 5 <= max_seconds <= 15:
         fail("SHOT_SECONDS must be 5–15 seconds for this pipeline.")
     manifest = []
