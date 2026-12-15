@@ -25,3 +25,5 @@ jobs:
         run: python -m compileall -q studio
       - name: Test production pack generator
         run: python -m unittest studio/test_production_pack.py -v
+      - name: Test provider safety gates (offline; no API calls)
+        run: python -m unittest studio/test_providers.py -v
