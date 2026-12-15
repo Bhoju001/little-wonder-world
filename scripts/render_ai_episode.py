@@ -94,7 +94,7 @@ def download(url: str, target: Path) -> None:
     parsed = urlparse(url)
     if parsed.scheme != "https":
         fail("Agnes returned a non-HTTPS video URL; refusing download.")
-    with SESSION.get(url, stream=True, timeout=(30, 180)) as response:
+    with requests.get(url, stream=True, timeout=(30, 180)) as response:
         response.raise_for_status()
         with target.open("wb") as output:
             for chunk in response.iter_content(chunk_size=1024 * 1024):
@@ -150,7 +150,7 @@ def main() -> None:
         fail("No clips were generated.")
     concat = OUT / "concat.txt"
     concat.write_text(
-        "".join(f"file '{(ROOT / item['file']).resolve()}'\\n" for item in manifest),
+        "".join(f"file '{(ROOT / item['file']).resolve()}'\n" for item in manifest),
         encoding="utf-8",
     )
     final = OUT / ("preview.mp4" if preview else "episode-video-only.mp4")
