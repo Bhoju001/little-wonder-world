@@ -1,5 +1,10 @@
 name: Unibob Studio - free episode renderer
 on:
+  push:
+    paths:
+      - "studio/render_free_episode.py"
+      - "studio/projects/episode-001.json"
+      - ".github/workflows/studio-free-episode.yml"
   workflow_dispatch:
     inputs:
       project:
@@ -22,7 +27,7 @@ jobs:
           python -m pip install --user pillow
       - name: Render narrated 2D episode (no paid APIs)
         run: |
-          python studio/render_free_episode.py --project "${{ inputs.project }}" --output output/free-episode
+          python studio/render_free_episode.py --project "${{ inputs.project || 'studio/projects/episode-001.json' }}" --output output/free-episode
       - name: Upload finished MP4 and report
         uses: actions/upload-artifact@v4
         with:
