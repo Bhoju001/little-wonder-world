@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Free Agnes cloud-video renderer for the DR Unibob Kid episode package.
+"""Agnes cloud-video renderer for the DR Unibob Kid episode package.
 
 The preview mode generates one short clip. Full mode expands each planned scene
-into 4–12 second clips, polls the free Agnes API, downloads outputs, and joins
-them with FFmpeg. No fal.ai billing or local GPU is used.
+into 4–12 second clips, polls Agnes asynchronously, downloads outputs, and joins
+them with FFmpeg. Access, quotas, queue availability and pricing depend on the Agnes account.
 """
 from __future__ import annotations
 import json
@@ -79,12 +79,12 @@ def wait_for_video(task_id: str) -> str:
         response.raise_for_status()
         data = response.json()
         status = str(data.get("status", "")).lower()
-        if status == "completed":
-            url = data.get("video_url")
+        if status in ("completed", "succeeded", "success"):
+            url = data.get("url") or data.get("video_url")
             if not url:
                 fail(f"Agnes marked task completed without video_url: {data}")
             return url
-        if status in ("failed", "error", "cancelled"):
+        if status in ("failed", "error", "cancelled", "canceled"):
             fail(f"Agnes task {task_id} failed: {data.get('error') or data}")
         print(f"Agnes task {task_id}: {status or 'waiting'} ({data.get('progress', '...')})")
         time.sleep(25)
@@ -134,7 +134,7 @@ def main() -> None:
                 "no captions, no logos, no watermark, no scene transition."
             )
             target = SHOTS / f"shot-{shot_number:03d}.mp4"
-            print(f"Submitting Agnes free clip {shot_number}: {scene['name']} ({duration}s)")
+            print(f"Submitting Agnes clip {shot_number}: {scene['name']} ({duration}s)")
             task_id = submit(prompt, duration)
             video_url = wait_for_video(task_id)
             download(video_url, target)
