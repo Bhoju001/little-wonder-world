@@ -6,7 +6,12 @@ on:
       shot_seconds:
         description: "Provider clip length (5–15 seconds)"
         required: true
-        default: "10"
+        default: "5"
+      confirm_paid_generation:
+        description: "Approve provider charges for this run (the budget check still applies)"
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -30,6 +35,10 @@ jobs:
           FAL_KEY: ${{ secrets.FAL_KEY }}
           FAL_VIDEO_MODEL: ${{ vars.FAL_VIDEO_MODEL }}
           SHOT_SECONDS: ${{ inputs.shot_seconds }}
+          APPROVE_PAID_GENERATION: ${{ inputs.confirm_paid_generation }}
+          STUDIO_ALLOW_PAID_GENERATION: ${{ vars.STUDIO_ALLOW_PAID_GENERATION }}
+          STUDIO_MAX_JOB_USD: ${{ vars.STUDIO_MAX_JOB_USD || '0.50' }}
+          FAL_ESTIMATED_USD_PER_SECOND: ${{ vars.FAL_ESTIMATED_USD_PER_SECOND || '0.05' }}
         run: python scripts/render_ai_episode.py
       - uses: actions/upload-artifact@v4
         if: always()
