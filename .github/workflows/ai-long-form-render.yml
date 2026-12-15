@@ -1,9 +1,9 @@
-name: DR Unibob Kid - Agnes free cloud video
+name: DR Unibob Kid - Agnes cloud video
 on:
   workflow_dispatch:
     inputs:
       generation_mode:
-        description: "Preview one 5-second clip first, or generate the full 8:30 episode"
+        description: "Preview one 5-second clip first, or generate the full 8:30 episode. Provider quotas or charges may apply"
         required: true
         type: choice
         options:
@@ -32,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip requests
       - name: Build the 8:30 story plan
         run: python scripts/create_game_story.py
-      - name: Generate free Agnes AI video and assemble clips
+      - name: Generate Agnes AI video and assemble clips
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           GENERATION_MODE: ${{ inputs.generation_mode }}
