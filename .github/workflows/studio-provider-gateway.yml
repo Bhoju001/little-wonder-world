@@ -6,7 +6,7 @@ on:
         description: Provider operation
         required: true
         type: choice
-        options: [fal-submit, fal-status, fal-result, eleven-tts]
+        options: [fal-key-check, fal-submit, fal-status, fal-result, eleven-tts]
       model: {description: "fal model ID owner/app/path", required: false, type: string}
       payload_json: {description: "Model-specific JSON body", required: false, type: string}
       status_url: {description: "Exact fal status_url", required: false, type: string}
@@ -43,6 +43,10 @@ jobs:
         run: |
           set -euo pipefail
           case "$OPERATION" in
+            fal-key-check)
+              test -n "$FAL_KEY"
+              echo "FAL_KEY is present. No provider request was sent."
+              ;;
             fal-submit)
               printf '%s' "$PAYLOAD_JSON" > /tmp/payload.json
               ARGS=()
