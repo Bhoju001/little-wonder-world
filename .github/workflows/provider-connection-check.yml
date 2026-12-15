@@ -1,0 +1,27 @@
+name: Unibob Studio - provider connection check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/provider-connection-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check fal.ai secret is configured
+        env:
+          FAL_KEY: ${{ secrets.FAL_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${FAL_KEY}" ]; then
+            echo "::error::FAL_KEY is not configured. Add it in Settings > Secrets and variables > Actions > New repository secret."
+            exit 1
+          fi
+          echo "FAL_KEY is present. This check does not reveal the key or make a paid generation request."
+          echo "Credential validity will need a separate non-billable provider authentication check, if the provider exposes one."
