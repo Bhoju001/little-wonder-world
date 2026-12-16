@@ -1,0 +1,59 @@
+name: Motion Studio integration smoke test
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "docs/motion-studio-integration.md"
+      - ".github/workflows/motion-studio-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch pinned Motion Studio source
+        run: |
+          git clone https://github.com/taka-pro/motion-studio.git /tmp/motion-studio
+          cd /tmp/motion-studio
+          git checkout 7d842fd294157032988982dbcc17c4a88d58c748
+          test -f LICENSE
+          grep -q "MIT License" LICENSE
+      - name: Verify server and local API
+        run: |
+          cd /tmp/motion-studio
+          python - <<'PY'
+          import subprocess, time, urllib.request, json, pathlib
+          proc = subprocess.Popen(["python", "server.py", "--port", "8877"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+          try:
+              url = "http://127.0.0.1:8877/api/info"
+              for _ in range(40):
+                  if proc.poll() is not None:
+                      raise RuntimeError(proc.stdout.read().decode())
+                  try:
+                      req = urllib.request.Request(url, headers={"Host": "127.0.0.1:8877"})
+                      with urllib.request.urlopen(req, timeout=2) as response:
+                          data = json.load(response)
+                      assert data.get("version") == 1, data
+                      assert pathlib.Path("index.html").is_file()
+                      assert pathlib.Path("renderer.js").is_file()
+                      print("Motion Studio server/API smoke test passed:", data)
+                      break
+                  except Exception:
+                      time.sleep(0.5)
+              else:
+                  raise RuntimeError("Motion Studio server did not become ready")
+          finally:
+              proc.terminate()
+              try:
+                  proc.wait(timeout=5)
+              except subprocess.TimeoutExpired:
+                  proc.kill()
+          PY
