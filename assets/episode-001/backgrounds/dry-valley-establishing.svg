@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">The Dry Valley — Episode 001, Scene 1</title>
+  <desc id="desc">A quiet watercolor-inspired valley before the rain, with a dry winding stream, rounded hills, distant trees and a pale morning sky.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce8e7"/><stop offset=".62" stop-color="#f4e6cf"/><stop offset="1" stop-color="#f1d8b9"/></linearGradient>
+    <linearGradient id="hillBack" x2=".2" y2="1"><stop stop-color="#a9b7a0"/><stop offset="1" stop-color="#718b78"/></linearGradient>
+    <linearGradient id="hillFront" x2=".2" y2="1"><stop stop-color="#b7a982"/><stop offset="1" stop-color="#7f8b68"/></linearGradient>
+    <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#b69b76"/><stop offset="1" stop-color="#806f58"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" seed="19" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <g opacity=".22" filter="url(#soft)" fill="#fff8e8">
+    <ellipse cx="390" cy="190" rx="310" ry="78"/><ellipse cx="1430" cy="250" rx="390" ry="90"/>
+  </g>
+  <circle cx="1540" cy="180" r="76" fill="#f8e3b6" opacity=".55"/>
+  <path d="M0 575 Q180 390 390 490 T820 455 T1280 485 T1640 420 T1920 505 V1080 H0Z" fill="url(#hillBack)"/>
+  <path d="M0 675 Q230 530 470 620 T940 590 T1420 610 T1920 565 V1080 H0Z" fill="#9e9b77"/>
+  <g fill="#657d68" opacity=".78">
+    <path d="M160 640q-8-115 18-175 36 58 27 175z"/><path d="M210 640q-2-90 30-135 30 48 20 135z"/>
+    <path d="M1640 600q-8-130 28-190 42 65 25 190z"/><path d="M1700 610q-4-92 28-145 34 54 21 145z"/>
+    <path d="M1780 600q-4-110 25-158 35 55 20 158z"/>
+  </g>
+  <path d="M0 760 Q260 650 520 720 T1020 700 T1480 690 T1920 730 V1080 H0Z" fill="url(#hillFront)"/>
+  <path d="M0 880 Q250 790 520 850 Q760 910 980 820 Q1220 730 1440 830 Q1670 925 1920 820 V1080 H0Z" fill="url(#earth)"/>
+  <path d="M760 1080 Q850 965 930 925 Q1020 880 1090 918 Q1155 950 1200 1080Z" fill="#d1b48b" opacity=".9"/>
+  <path d="M930 1080 Q985 1000 1030 975 Q1075 955 1110 1080" fill="none" stroke="#e8d0a7" stroke-width="12" opacity=".8"/>
+  <g fill="none" stroke="#665e4d" stroke-linecap="round" opacity=".42">
+    <path d="M260 925l34-18m-18 48 48-22m-8 62 32-12M1450 910l45-22m-14 58 34-15m80 54 28-15" stroke-width="7"/>
+    <path d="M620 1000l20-8m-4 30 27-11M1320 1015l24-10" stroke-width="5"/>
+  </g>
+  <g fill="#d6c49a" opacity=".72">
+    <ellipse cx="410" cy="855" rx="42" ry="12"/><ellipse cx="1470" cy="850" rx="55" ry="14"/><ellipse cx="580" cy="960" rx="34" ry="10"/>
+  </g>
+  <g fill="#758b68" opacity=".9">
+    <path d="M340 820q-22-48 4-70 28 29 12 69z"/><path d="M365 820q-4-42 24-58 20 35-7 61z"/>
+    <path d="M1530 810q-12-54 18-72 25 42 3 75z"/><path d="M1560 815q8-42 40-48 10 40-24 55z"/>
+  </g>
+  <rect width="1920" height="1080" fill="#f4e8d5" opacity=".13" filter="url(#grain)"/>
+</svg>
