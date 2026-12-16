@@ -1,0 +1,39 @@
+name: Episode 001 - 2D watercolor proof scene
+on:
+  push:
+    paths:
+      - "animation/episode001_proof_scene.py"
+      - ".github/workflows/episode001-proof-scene.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Pillow and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install pillow
+      - name: Render 60-second proof scene
+        run: |
+          python animation/episode001_proof_scene.py --out output/episode001-proof --seconds 60 --fps 12
+          mkdir -p output/video
+          ffmpeg -y -framerate 12 -i output/episode001-proof/frame_%04d.png -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -movflags +faststart output/video/episode001-proof-scene.mp4
+          test -s output/video/episode001-proof-scene.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of default=noprint_wrappers=1 output/video/episode001-proof-scene.mp4
+          test "$(find output/episode001-proof -name 'frame_*.png' | wc -l)" -eq 720
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-001-watercolor-proof-scene
+          path: |
+            output/video/episode001-proof-scene.mp4
+            output/episode001-proof/
+          if-no-files-found: error
+          retention-days: 14
