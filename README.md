@@ -29,7 +29,7 @@ The manual workflow **Uniboby Kid - assemble and validate long-form episode** ex
 
 It uses FFmpeg to assemble the scenes and checks that the footage and final export are approximately 30 minutes. It refuses to pad or loop short clips to fake the target duration. The quality report is a technical check, not a child-safety or creative approval.
 
-## Free-only policy
+## Optional video engines\n\nThree external generation options and their real constraints are tracked in [docs/VIDEO-ENGINES.md](docs/VIDEO-ENGINES.md) and [config/video-engines.json](config/video-engines.json). They are documented candidates, not yet integrated or end-to-end validated in this repository.\n\n## Free-only policy
 
 - Core production must use free tools: Blender, FFmpeg and open-source/offline software.
 - Hosted AI video services are optional experiments only when their free quota is confirmed. Free quotas, access and queues can change.

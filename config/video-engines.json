@@ -1,0 +1,62 @@
+{
+  "engines": [
+    {
+      "id": "free-ai-video-generator",
+      "name": "Free AI Video Generator",
+      "repository": "https://github.com/sabaghanbarlo-hash/free-ai-video-generator",
+      "mode": "github-actions-cloud",
+      "best_for": "Long narrated illustrated episodes",
+      "status": "candidate-not-integrated",
+      "requires": [
+        "GitHub Actions",
+        "Edge TTS network access",
+        "Pollinations public image service"
+      ],
+      "limitations": [
+        "Still images with Ken Burns motion, not true character animation",
+        "Public image service may rate-limit",
+        "5–15 minute estimate applies to about 5 minutes, not guaranteed"
+      ]
+    },
+    {
+      "id": "agnes-video-generator",
+      "name": "Agnes Video Generator",
+      "repository": "https://github.com/lcy362/agnes-video-generator",
+      "mode": "hosted-api",
+      "best_for": "Short 4–12 second animated shots",
+      "status": "optional-experiment-not-integrated",
+      "requires": [
+        "User-provided Agnes API key stored as a GitHub Actions secret",
+        "Available upstream free queue"
+      ],
+      "limitations": [
+        "Many clips required for a long episode",
+        "Queue and quotas may change",
+        "No API key stored in repository"
+      ]
+    },
+    {
+      "id": "ai-video-studio",
+      "name": "AI Video Studio",
+      "repository": "https://github.com/06pratyush/ai-video-pipeline",
+      "mode": "local-nvidia-gpu",
+      "best_for": "Locally rendered AI animation with narration and post-production",
+      "status": "local-option-not-integrated",
+      "requires": [
+        "NVIDIA GPU with at least 8 GB VRAM",
+        "16 GB RAM minimum",
+        "Large local model downloads and disk space"
+      ],
+      "limitations": [
+        "Not suitable for standard GitHub-hosted runners or phone-only production",
+        "5–15 minute estimate is for 30–60 second videos on suitable hardware"
+      ]
+    }
+  ],
+  "policy": {
+    "paid_services": false,
+    "auto_publish": false,
+    "requires_duration_and_playback_validation": true
+  },
+  "assembly_input": "output/scenes/scene-01.mp4 and following; output/audio/narration.wav"
+}\n
