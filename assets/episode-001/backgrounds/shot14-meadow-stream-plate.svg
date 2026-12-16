@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Episode 001 Shot 14 — watercolor meadow stream background plate</title>
+<desc id="desc">A layered, hand-authored 2D watercolor-inspired forest clearing with distant blue hills, misty trees, meadow grasses and a winding stream. Separate groups support parallax compositing.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce9e7"/><stop offset=".58" stop-color="#edf0dc"/><stop offset="1" stop-color="#f6e8c9"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#a8d2cf"/><stop offset="1" stop-color="#6fa9a5"/></linearGradient>
+ <radialGradient id="wash"><stop stop-color="#fff8df" stop-opacity=".7"/><stop offset="1" stop-color="#fff8df" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="14"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .58 0 0 0 0 .48 0 0 0 .10 0"/></filter>
+</defs>
+<g id="sky-background"><rect width="1280" height="720" fill="url(#sky)"/><ellipse cx="770" cy="220" rx="410" ry="230" fill="url(#wash)"/><path d="M0 300 Q160 180 330 270 T680 255 T1030 245 T1280 270 V500 H0Z" fill="#b9cfbf" opacity=".45" filter="url(#soft)"/></g>
+<g id="distant-hills" opacity=".78"><path d="M0 390 Q145 260 285 345 Q420 220 570 350 Q730 240 870 330 Q1040 205 1280 345 V590 H0Z" fill="#a8c2b1"/><path d="M0 430 Q180 330 350 410 Q520 315 690 405 Q900 300 1070 400 Q1180 350 1280 390 V610 H0Z" fill="#91b5a5" opacity=".72"/></g>
+<g id="far-tree-line" opacity=".66" fill="#6f9b83"><path d="M0 500 Q55 385 112 490 Q175 350 238 492 Q300 370 360 500 Q430 360 500 500 Q565 385 635 500 Q710 360 780 500 Q845 380 910 500 Q985 350 1055 500 Q1125 370 1195 500 Q1240 420 1280 480 V650 H0Z"/></g>
+<g id="midground-meadow"><path d="M0 500 Q200 455 380 500 Q570 450 760 500 Q980 440 1280 490 V720 H0Z" fill="#9fbd8d"/><path d="M0 565 Q210 505 420 570 T840 555 T1280 550 V720 H0Z" fill="#b5c998"/><path d="M0 650 Q260 575 500 645 T980 625 T1280 640 V720 H0Z" fill="#c7cda0" opacity=".8"/></g>
+<g id="stream-ribbon"><path d="M1280 470 C1100 500 1070 560 900 548 C760 535 740 600 580 590 C420 580 360 650 170 650 C95 650 35 670 0 690 L0 720 H1280Z" fill="url(#water)" opacity=".94"/><path d="M1280 492 C1100 522 1070 578 900 566 C760 553 740 618 580 608 C420 598 360 668 170 668 C95 668 35 688 0 708" fill="none" stroke="#e1f0df" stroke-width="9" opacity=".65"/><path d="M1190 520 Q1110 535 1060 562 M820 585 Q740 590 695 620 M400 640 Q320 650 250 680" fill="none" stroke="#f4f0d9" stroke-width="5" opacity=".7"/></g>
+<g id="foreground-grasses" fill="none" stroke-linecap="round"><path d="M60 720 Q80 625 45 570 M90 720 Q110 630 145 585 M220 720 Q190 640 210 600 M1050 720 Q1025 620 980 580 M1110 720 Q1130 630 1170 585 M1220 720 Q1190 640 1210 600" stroke="#668b62" stroke-width="8"/><path d="M60 720 Q80 625 45 570 M220 720 Q190 640 210 600 M1110 720 Q1130 630 1170 585" stroke="#d5d59e" stroke-width="3" opacity=".8"/></g>
+<g id="paper-wash"><rect width="1280" height="720" filter="url(#grain)" opacity=".22"/></g>
+</svg>
