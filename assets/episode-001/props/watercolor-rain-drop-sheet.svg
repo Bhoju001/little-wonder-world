@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Episode 001 — watercolor rain-drop prop sheet</title>
+  <desc id="desc">Original hand-drawn style rain droplets and puddle ripples for The Cloud Who Lost the Rain. Each prop is isolated in a named group for animation.</desc>
+  <defs>
+    <radialGradient id="water" cx="32%" cy="24%" r="78%">
+      <stop offset="0" stop-color="#f4ffff" stop-opacity=".96"/>
+      <stop offset=".34" stop-color="#a8dce5" stop-opacity=".88"/>
+      <stop offset="1" stop-color="#5e9eae" stop-opacity=".78"/>
+    </radialGradient>
+    <linearGradient id="wash" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#d9f2ed" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#6ca9b6" stop-opacity=".36"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="#f7f4ec"/>
+  <g id="paper-grain" opacity=".12" fill="#b9aa91">
+    <circle cx="82" cy="94" r="2"/><circle cx="192" cy="166" r="1.5"/><circle cx="318" cy="76" r="2"/>
+    <circle cx="474" cy="132" r="1.5"/><circle cx="682" cy="83" r="2"/><circle cx="841" cy="149" r="1.5"/>
+    <circle cx="1031" cy="88" r="2"/><circle cx="1120" cy="210" r="1.5"/><circle cx="145" cy="770" r="2"/>
+    <circle cx="355" cy="822" r="1.5"/><circle cx="733" cy="780" r="2"/><circle cx="1010" cy="832" r="1.5"/>
+  </g>
+  <g id="drop-small" transform="translate(150 145)">
+    <path d="M0 -68 C-15 -39 -43 -9 -43 18 C-43 43 -24 62 0 62 C24 62 43 43 43 18 C43 -9 15 -39 0 -68Z" fill="url(#water)" stroke="#5e9eae" stroke-width="3" stroke-opacity=".65"/>
+    <path d="M-18 6 C-20 20 -12 31 -1 34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+    <path d="M-31 25 Q-15 55 10 48" fill="none" stroke="#d7f3ef" stroke-width="4" opacity=".6"/>
+  </g>
+  <g id="drop-medium" transform="translate(430 145) scale(1.35)">
+    <path d="M0 -68 C-15 -39 -43 -9 -43 18 C-43 43 -24 62 0 62 C24 62 43 43 43 18 C43 -9 15 -39 0 -68Z" fill="url(#water)" stroke="#5e9eae" stroke-width="3" stroke-opacity=".65"/>
+    <path d="M-18 6 C-20 20 -12 31 -1 34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+  </g>
+  <g id="drop-large" transform="translate(770 150) scale(1.9)">
+    <path d="M0 -68 C-15 -39 -43 -9 -43 18 C-43 43 -24 62 0 62 C24 62 43 43 43 18 C43 -9 15 -39 0 -68Z" fill="url(#water)" stroke="#5e9eae" stroke-width="3" stroke-opacity=".65"/>
+    <path d="M-18 6 C-20 20 -12 31 -1 34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+  </g>
+  <g id="falling-drop-trail" transform="translate(1010 90)">
+    <path d="M0 0 C-9 18 -24 34 -24 52 C-24 68 -13 79 0 79 C13 79 24 68 24 52 C24 34 9 18 0 0Z" fill="url(#water)" stroke="#5e9eae" stroke-width="2"/>
+    <path d="M0 105 Q-12 130 -8 155" fill="none" stroke="#83bac4" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+    <path d="M-25 182 Q-37 210 -32 230" fill="none" stroke="#83bac4" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+  </g>
+  <g id="puddle-ripple" transform="translate(260 590)">
+    <ellipse cx="0" cy="18" rx="160" ry="42" fill="#8fc2c6" opacity=".12" filter="url(#soft)"/>
+    <ellipse cx="0" cy="0" rx="145" ry="34" fill="url(#wash)" stroke="#78aeb7" stroke-width="4" opacity=".8"/>
+    <ellipse cx="0" cy="-2" rx="94" ry="18" fill="none" stroke="#f7ffff" stroke-width="5" opacity=".8"/>
+    <ellipse cx="0" cy="-2" rx="45" ry="8" fill="none" stroke="#6fa8b4" stroke-width="3" opacity=".55"/>
+  </g>
+  <g id="ripple-small" transform="translate(700 590)">
+    <ellipse cx="0" cy="0" rx="82" ry="20" fill="none" stroke="#79b4bf" stroke-width="5" opacity=".7"/>
+    <ellipse cx="0" cy="0" rx="48" ry="10" fill="none" stroke="#d9f4ee" stroke-width="4" opacity=".9"/>
+  </g>
+  <g id="splash-crown" transform="translate(970 590)" fill="none" stroke="#79b4bf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-90 22 Q-72 -4 -55 18 Q-42 -35 -23 12 Q0 -55 20 12 Q43 -28 57 18 Q76 -8 91 22"/>
+    <path d="M-58 -32 Q-68 -56 -60 -70 M0 -55 Q-4 -83 8 -96 M58 -32 Q75 -54 70 -69" opacity=".72"/>
+  </g>
+  <g id="soft-ground-shadow" opacity=".2" fill="#6d9da5">
+    <ellipse cx="260" cy="672" rx="175" ry="16"/><ellipse cx="700" cy="630" rx="100" ry="11"/><ellipse cx="970" cy="635" rx="112" ry="12"/>
+  </g>
+  <g id="palette-notes" font-family="sans-serif" fill="#476d73" font-size="22" opacity=".85">
+    <text x="78" y="800">WATER • mist blue / sea-glass / paper white</text>
+    <text x="78" y="836">Separate groups: drop-small, drop-medium, drop-large, falling-drop-trail, puddle-ripple, ripple-small, splash-crown</text>
+  </g>
+</svg>
