@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<title>Episode 001 — the seedling wakes</title>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce9e7"/><stop offset="1" stop-color="#f5e8c9"/></linearGradient>
+ <linearGradient id="soil" x2="0" y2="1"><stop stop-color="#987c60"/><stop offset="1" stop-color="#6e654d"/></linearGradient>
+ <radialGradient id="wash"><stop stop-color="#fff8dc" stop-opacity=".9"/><stop offset="1" stop-color="#fff8dc" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="grain"><feTurbulence baseFrequency=".65" numOctaves="2" seed="8"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .52 0 0 0 0 .42 0 0 0 .08 0"/></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+<ellipse cx="670" cy="250" rx="500" ry="250" fill="url(#wash)"/>
+<path d="M0 380 Q210 245 420 360 T840 340 T1280 365 V720 H0Z" fill="#a8c2a9" opacity=".48" filter="url(#soft)"/>
+<path d="M0 485 Q240 420 470 480 T900 465 T1280 475 V720 H0Z" fill="#9dbb91"/>
+<path d="M0 590 Q260 520 530 585 T1020 570 T1280 590 V720 H0Z" fill="#b9c997"/>
+<path d="M0 640 Q280 575 560 640 T1080 625 T1280 640 V720 H0Z" fill="#d1c69b"/>
+<path d="M0 665 Q250 635 480 665 T900 655 T1280 670 V720 H0Z" fill="url(#soil)" opacity=".72"/>
+<g opacity=".42" fill="#638b73"><circle cx="150" cy="410" r="72"/><circle cx="245" cy="390" r="58"/><circle cx="1080" cy="405" r="82"/><circle cx="1170" cy="390" r="65"/></g>
+<!-- small wet patch -->
+<ellipse cx="645" cy="625" rx="175" ry="24" fill="#78aaa0" opacity=".45"/>
+<ellipse cx="645" cy="625" rx="115" ry="12" fill="#d9eee0" opacity=".65"/>
+<!-- seedling stem -->
+<path d="M645 625 C642 570 654 515 646 455" fill="none" stroke="#557d4f" stroke-width="13" stroke-linecap="round"/>
+<path d="M645 625 C642 570 654 515 646 455" fill="none" stroke="#a8c27d" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<g id="leaf-left">
+ <path d="M648 520 C594 478 535 492 518 535 C559 568 611 560 648 520Z" fill="#719b66" stroke="#537c50" stroke-width="5"/>
+ <path d="M535 535 Q589 529 646 520" fill="none" stroke="#d4d99b" stroke-width="4" opacity=".8"/>
+ <path d="M564 529 l-18 -15 M590 526 l-5 -17 M610 523 l12 -15" stroke="#d4d99b" stroke-width="2.5" opacity=".65"/>
+</g>
+<g id="leaf-right">
+ <path d="M648 485 C679 425 747 414 781 447 C766 498 710 514 648 485Z" fill="#8cad70" stroke="#5f8756" stroke-width="5"/>
+ <path d="M654 485 Q713 466 775 449" fill="none" stroke="#e0dfa5" stroke-width="4" opacity=".8"/>
+ <path d="M687 475 l-1 -24 M712 465 l15 -23 M739 456 l25 -8" stroke="#e0dfa5" stroke-width="2.5" opacity=".7"/>
+</g>
+<g id="new-bud">
+ <path d="M646 458 Q615 427 628 397 Q656 404 646 458Z" fill="#8eaa69" stroke="#5c8053" stroke-width="4"/>
+ <path d="M646 458 Q668 415 694 419 Q693 448 646 458Z" fill="#b4c985" stroke="#66875a" stroke-width="4"/>
+</g>
+<!-- gentle sparkle and paper texture -->
+<g fill="#fff9df" opacity=".85"><circle cx="485" cy="455" r="5"/><circle cx="817" cy="515" r="4"/><circle cx="750" cy="355" r="3"/></g>
+<rect width="1280" height="720" filter="url(#grain)" opacity=".25"/>
+</svg>
