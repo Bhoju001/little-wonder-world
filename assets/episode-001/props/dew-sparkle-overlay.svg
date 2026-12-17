@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+<title id="title">Episode 001 dew sparkle overlay</title>
+<desc id="desc">Original layered watercolor-inspired dew glints and tiny floating motes for the seedling recovery sequence.</desc>
+<defs>
+ <radialGradient id="dew"><stop offset="0" stop-color="#fffef0" stop-opacity=".96"/><stop offset=".42" stop-color="#d9f4e8" stop-opacity=".72"/><stop offset="1" stop-color="#b5d9d0" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g id="dew-halo" opacity=".8">
+ <circle cx="640" cy="345" r="54" fill="url(#dew)" filter="url(#soft)"/>
+ <circle cx="640" cy="345" r="25" fill="url(#dew)"/>
+</g>
+<g id="dew-core" fill="#fffdf0" stroke="#d5eee2" stroke-width="3">
+ <path d="M640 310 C663 338 668 354 640 376 C612 354 617 338 640 310Z" opacity=".9"/>
+ <ellipse cx="632" cy="341" rx="5" ry="10" fill="#fff" stroke="none"/>
+</g>
+<g id="sparkle-crosses" fill="none" stroke="#fff9dc" stroke-linecap="round">
+ <path d="M640 282V299 M631 290H649" stroke-width="4"/>
+ <path d="M700 370V382 M694 376H706" stroke-width="3"/>
+ <path d="M575 390V402 M569 396H581" stroke-width="3"/>
+</g>
+<g id="floating-motes" fill="#f9f5d9" stroke="#d9eadb" stroke-width="2">
+ <circle cx="548" cy="300" r="5"/><circle cx="724" cy="314" r="4"/><circle cx="588" cy="430" r="3"/>
+ <circle cx="690" cy="438" r="5"/><circle cx="755" cy="405" r="3"/>
+</g>
+</svg>
