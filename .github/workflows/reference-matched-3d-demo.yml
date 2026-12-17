@@ -1,0 +1,46 @@
+name: DRUnibobKid - reference-matched 3D meadow demo
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: Render quality
+        required: true
+        type: choice
+        options: [preview, higher]
+        default: preview
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+      - name: Render actual animated 3D scene
+        run: |
+          mkdir -p output/reference-3d
+          blender -b -t 2 --python scripts/render_reference_style_3d.py -- --out output/reference-3d
+      - name: Assemble MP4 from rendered frames
+        env:
+          QUALITY: ${{ inputs.quality }}
+        run: |
+          if [ "$QUALITY" = "higher" ]; then SCALE="960:540"; CRF=18; else SCALE="624:351"; CRF=22; fi
+          ffmpeg -y -framerate 24 -i output/reference-3d/frames/frame_%04d.png \
+            -vf "scale=$SCALE:flags=lanczos,format=yuv420p" \
+            -c:v libx264 -preset veryfast -crf "$CRF" -movflags +faststart \
+            output/reference-3d/drunibobkid-reference-3d-meadow.mp4
+          test -s output/reference-3d/drunibobkid-reference-3d-meadow.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 output/reference-3d/drunibobkid-reference-3d-meadow.mp4
+      - name: Upload MP4 and editable Blender scene
+        uses: actions/upload-artifact@v4
+        with:
+          name: drunibobkid-reference-matched-3d-demo
+          path: |
+            output/reference-3d/drunibobkid-reference-3d-meadow.mp4
+            output/reference-3d/reference-meadow.blend
+          if-no-files-found: error
+          retention-days: 14
