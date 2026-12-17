@@ -89,10 +89,8 @@ def aim(o,p): o.rotation_euler=(Vector(p)-o.location).to_track_quat("-Z","Y").to
 for f,loc in [(1,(10,-19,7)),(64,(8.8,-17.5,6.5)),(128,(7.5,-16,6)),(192,(6.5,-14.8,5.7))]:
  cam.location=loc; aim(cam,target); cam.keyframe_insert(data_path="location",frame=f); cam.keyframe_insert(data_path="rotation_euler",frame=f)
 cam.data.dof.use_dof=True; cam.data.dof.focus_distance=22; cam.data.dof.aperture_fstop=9
-for o in s.objects:
- if o.animation_data and o.animation_data.action:
-  for fc in o.animation_data.action.fcurves:
-   for k in fc.keyframe_points: k.interpolation="BEZIER"
+# Blender 5.x changed the Action F-Curve API. Leave Blender's default
+# interpolation here; the keyed motion remains valid and renders on 4.x/5.x.
 bpy.ops.wm.save_as_mainfile(filepath=str(out/"reference-meadow.blend"))
 bpy.ops.render.render(animation=True)
 print("REFERENCE_3D_RENDER_COMPLETE",str(frames))
