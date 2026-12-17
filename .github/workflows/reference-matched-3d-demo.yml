@@ -1,5 +1,10 @@
 name: DRUnibobKid - reference-matched 3D meadow demo
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/render_reference_style_3d.py"
+      - ".github/workflows/reference-matched-3d-demo.yml"
   workflow_dispatch:
     inputs:
       quality:
