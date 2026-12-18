@@ -69,7 +69,14 @@ def main():
     subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(FPS),
         "-i",f"{args.out}/frame_%04d.png","-c:v","libx264","-crf","17",
         "-pix_fmt","yuv420p","-movflags","+faststart",mp4],check=True)
+    wav=f"{args.out}/seedling-wakes-foley.wav"
+    make_foley(wav)
+    muxed=f"{args.out}/seedling-wakes-with-foley.mp4"
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-i",mp4,"-i",wav,
+        "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","128k",
+        "-shortest","-movflags","+faststart",muxed],check=True)
     meta=subprocess.check_output(["ffprobe","-v","error","-show_entries",
-        "format=duration:stream=width,height,r_frame_rate","-of","default=noprint_wrappers=1",mp4],text=True)
-    print(f"frames={FPS*SECONDS}; {mp4}; {meta.replace(chr(10),'; ')}")
+        "format=duration:stream=codec_type,width,height,r_frame_rate,codec_name,sample_rate,channels",
+        "-of","default=noprint_wrappers=1",muxed],text=True)
+    print(f"frames={FPS*SECONDS}; {muxed}; {meta.replace(chr(10),'; ')}")
 if __name__=="__main__": main()
