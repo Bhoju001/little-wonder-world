@@ -35,7 +35,8 @@ jobs:
         with:
           name: episode001-shot15-seedling-wakes
           path: |
-            output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4\n            output/episode001-seedling-wakes/seedling-wakes-foley.wav
+            output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
+            output/episode001-seedling-wakes/seedling-wakes-foley.wav
             output/episode001-seedling-wakes/frame_0000.png
             output/episode001-seedling-wakes/frame_0048.png
             output/episode001-seedling-wakes/frame_0095.png
