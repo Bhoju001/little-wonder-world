@@ -23,7 +23,7 @@ jobs:
         run: |
           python -m py_compile animation/episode001_shot15_seedling_wakes.py
           python animation/episode001_shot15_seedling_wakes.py
-          test -s output/episode001-seedling-wakes/seedling-wakes.mp4
+          test -s output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
           test -s output/episode001-seedling-wakes/frame_0000.png
           test -s output/episode001-seedling-wakes/frame_0048.png
           test -s output/episode001-seedling-wakes/frame_0095.png
