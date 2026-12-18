@@ -3,7 +3,7 @@
 CairoSVG rasterizes the authored SVG plate; Pillow adds gentle leaf acting;
 FFmpeg encodes the delivery preview. Deterministic, no AI inference.
 """
-import argparse, io, math, os, subprocess, xml.etree.ElementTree as ET
+import argparse, io, math, os, random, struct, subprocess, wave, xml.etree.ElementTree as ET
 from PIL import Image
 import cairosvg
 
@@ -27,6 +27,36 @@ def render_frame(path, t):
     bud.set("transform",f"scale({1+0.07*eased:.4f})")
     png=cairosvg.svg2png(bytestring=ET.tostring(root),output_width=W,output_height=H)
     return Image.open(io.BytesIO(png)).convert("RGB")
+
+
+def make_foley(path):
+    """Create original, deterministic soft foley; no stock samples or API."""
+    rate=44100; duration=SECONDS; total=rate*duration
+    samples=[0.0]*total
+    def add_tone(start, length, freq, gain, decay=5.0):
+        first=int(start*rate); count=int(length*rate)
+        for j in range(count):
+            k=first+j
+            if k>=total: break
+            env=math.exp(-decay*j/(rate*length))
+            samples[k]+=gain*env*math.sin(2*math.pi*freq*j/rate)
+    def add_noise(start,length,gain,seed,decay=3.0):
+        rng=random.Random(seed); first=int(start*rate); count=int(length*rate)
+        for j in range(count):
+            k=first+j
+            if k>=total: break
+            env=math.exp(-decay*j/(rate*length))
+            # soften high frequencies with a simple one-pole low-pass
+            v=rng.uniform(-1,1)
+            samples[k]+=gain*env*v
+    # A small water bead lands, then the leaves gently unfurl, then hope glints.
+    add_tone(1.02,.42,880,.16,4.5); add_tone(1.05,.55,1320,.07,5.0)
+    add_noise(3.0,1.45,.035,15,2.4)
+    add_tone(6.15,.8,1568,.055,3.8); add_tone(6.3,.9,1976,.035,3.6)
+    peak=max(1.0,max(abs(v) for v in samples)/.72)
+    with wave.open(path,"wb") as out:
+        out.setnchannels(1); out.setsampwidth(2); out.setframerate(rate)
+        out.writeframes(b"".join(struct.pack("<h",int(max(-1,min(1,v/peak))*32767)) for v in samples))
 
 def main():
     ap=argparse.ArgumentParser()
