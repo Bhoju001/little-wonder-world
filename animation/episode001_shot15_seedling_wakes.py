@@ -12,7 +12,6 @@ SVG = "assets/episode-001/scenes/shot15-seedling-wakes.svg"
 
 def render_frame(path, t):
     tree=ET.parse(path); root=tree.getroot()
-    ns="{http://www.w3.org/2000/svg}"
     # Tiny easing gesture: drooped leaves lift after the first drop lands.
     progress=max(0.0,min(1.0,(t-1.0)/4.2))
     eased=progress*progress*(3-2*progress)
@@ -22,7 +21,6 @@ def render_frame(path, t):
         ("leaf-left",left,648,520),("leaf-right",right,648,485)]:
         node=root.find(".//*[@id='%s']"%ident)
         node.set("transform",f"rotate({angle:.3f} {cx} {cy})")
-    # Bud opens subtly during the final third.
     bud=root.find(".//*[@id='new-bud']")
     bud.set("transform",f"scale({1+0.07*eased:.4f})")
     png=cairosvg.svg2png(bytestring=ET.tostring(root),output_width=W,output_height=H)
@@ -31,7 +29,7 @@ def render_frame(path, t):
 
 def make_foley(path):
     """Create original, deterministic soft foley; no stock samples or API."""
-    rate=44100; duration=SECONDS; total=rate*duration
+    rate=44100; total=rate*SECONDS
     samples=[0.0]*total
     def add_tone(start, length, freq, gain, decay=5.0):
         first=int(start*rate); count=int(length*rate)
@@ -42,16 +40,19 @@ def make_foley(path):
             samples[k]+=gain*env*math.sin(2*math.pi*freq*j/rate)
     def add_noise(start,length,gain,seed,decay=3.0):
         rng=random.Random(seed); first=int(start*rate); count=int(length*rate)
+        previous=0.0
+        # One-pole low-pass removes brittle high-frequency hiss from the leaf brush.
+        alpha=0.12
         for j in range(count):
             k=first+j
             if k>=total: break
             env=math.exp(-decay*j/(rate*length))
-            # soften high frequencies with a simple one-pole low-pass
-            v=rng.uniform(-1,1)
-            samples[k]+=gain*env*v
+            raw=rng.uniform(-1,1)
+            previous += alpha*(raw-previous)
+            samples[k]+=gain*env*previous
     # A small water bead lands, then the leaves gently unfurl, then hope glints.
     add_tone(1.02,.42,880,.16,4.5); add_tone(1.05,.55,1320,.07,5.0)
-    add_noise(3.0,1.45,.035,15,2.4)
+    add_noise(3.0,1.45,.11,15,2.4)
     add_tone(6.15,.8,1568,.055,3.8); add_tone(6.3,.9,1976,.035,3.6)
     peak=max(1.0,max(abs(v) for v in samples)/.72)
     with wave.open(path,"wb") as out:
