@@ -32,6 +32,7 @@ jobs:
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4 | grep -q audio
+          python animation/check_episode001_shot15.py output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: episode001-shot15-dew-enhanced
