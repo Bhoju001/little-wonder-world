@@ -1,0 +1,39 @@
+name: Episode 001 - natural foley macro insert
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'animation/episode001_natural_foley_macro.py'
+      - '.github/workflows/episode001-natural-foley-macro.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install open-source renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check Pillow
+      - name: Render Shot 14 macro insert
+        run: |
+          python -m py_compile animation/episode001_natural_foley_macro.py
+          python animation/episode001_natural_foley_macro.py --seconds 18 --fps 12
+          test -s output/episode001-natural-foley-macro/natural-foley-macro.mp4
+          test -s output/episode001-natural-foley-macro/frame_0000.png
+          test -s output/episode001-natural-foley-macro/frame_0108.png
+          test -s output/episode001-natural-foley-macro/frame_0215.png
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json output/episode001-natural-foley-macro/natural-foley-macro.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode001-shot14-natural-foley-macro
+          path: |
+            output/episode001-natural-foley-macro/natural-foley-macro.mp4
+            output/episode001-natural-foley-macro/frame_0000.png
+            output/episode001-natural-foley-macro/frame_0108.png
+            output/episode001-natural-foley-macro/frame_0215.png
+          if-no-files-found: error
+          retention-days: 14
