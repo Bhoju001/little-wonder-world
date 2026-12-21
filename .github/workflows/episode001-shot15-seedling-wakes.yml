@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'animation/episode001_shot15_seedling_wakes.py'
+      - 'animation/check_episode001_shot15.py'
       - 'assets/episode-001/scenes/shot15-seedling-wakes.svg'
       - 'assets/episode-001/scenes/shot15-dew-sparkle-overlay.svg'
       - '.github/workflows/episode001-shot15-seedling-wakes.yml'
