@@ -1,0 +1,47 @@
+name: Episode 001 - render continuous opening proof cut
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'animation/episode001_opening_proof.py'
+      - 'animation/episode001_shot14_parallax.py'
+      - 'animation/episode001_listen_forest.py'
+      - 'animation/episode001_natural_foley_macro.py'
+      - 'animation/episode001_first_drop.py'
+      - 'animation/episode001_shot15_seedling_wakes.py'
+      - 'assets/episode-001/**'
+      - '.github/workflows/episode001-opening-proof.yml'
+permissions:
+  contents: read
+jobs:
+  render-opening-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg and Python renderer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check Pillow CairoSVG
+      - name: Compile all renderers
+        run: |
+          python -m py_compile animation/episode001_opening_proof.py
+          python -m py_compile animation/episode001_shot14_parallax.py
+          python -m py_compile animation/episode001_listen_forest.py
+          python -m py_compile animation/episode001_natural_foley_macro.py
+          python -m py_compile animation/episode001_first_drop.py
+          python -m py_compile animation/episode001_shot15_seedling_wakes.py
+      - name: Render and assemble the 65.6-second proof cut
+        run: python animation/episode001_opening_proof.py
+      - name: Upload proof cut, report and keyframes
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode001-opening-proof-cut
+          path: |
+            output/episode001-opening-proof/uniboby-episode001-opening-proof-65s.mp4
+            output/episode001-opening-proof/quality-report.json
+            output/episode001-opening-proof/opening-forest-ambience.wav
+            output/episode001-opening-proof/*-keyframe.png
+          if-no-files-found: error
+          retention-days: 14
