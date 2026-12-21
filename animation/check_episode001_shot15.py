@@ -39,6 +39,12 @@ def main():
     assert audio.get("codec_name") == "aac", "audio must be AAC"
     assert int(audio.get("sample_rate", 0)) == 44100, "audio sample rate must be 44100 Hz"
     assert int(audio.get("channels", 0)) == 1, "audio must be mono"
+    video_duration = float(video.get("duration", duration))
+    audio_duration = float(audio.get("duration", duration))
+    assert video_duration > 0, "video stream duration must be positive"
+    assert audio_duration > 0, "audio stream duration must be positive"
+    av_delta = abs(video_duration - audio_duration)
+    assert av_delta <= 0.10, f"audio/video duration mismatch: {av_delta:.3f}s"
     print(
         f"PASS: {path}: {duration:.3f}s, "
         f"{video['width']}x{video['height']} @ {video['avg_frame_rate']}, "
