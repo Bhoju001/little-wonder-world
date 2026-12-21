@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - 'animation/episode001_shot15_seedling_wakes.py'
+      - 'animation/check_episode001_shot15.py'
       - 'assets/episode-001/scenes/shot15-seedling-wakes.svg'
+      - 'assets/episode-001/scenes/shot15-dew-sparkle-overlay.svg'
       - '.github/workflows/episode001-shot15-seedling-wakes.yml'
 permissions:
   contents: read
@@ -24,16 +26,17 @@ jobs:
           python -m py_compile animation/episode001_shot15_seedling_wakes.py
           python animation/episode001_shot15_seedling_wakes.py
           test -s output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
+          test -s output/episode001-seedling-wakes/seedling-wakes-foley.wav
           test -s output/episode001-seedling-wakes/frame_0000.png
           test -s output/episode001-seedling-wakes/frame_0048.png
           test -s output/episode001-seedling-wakes/frame_0095.png
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels -of json output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4 | grep -q audio
-          test -s output/episode001-seedling-wakes/seedling-wakes-foley.wav
+          python animation/check_episode001_shot15.py output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: episode001-shot15-seedling-wakes
+          name: episode001-shot15-dew-enhanced
           path: |
             output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4
             output/episode001-seedling-wakes/seedling-wakes-foley.wav
