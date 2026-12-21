@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Render and assemble the 65.6s Episode 001 opening proof cut from authored shots.
+
+This is a real multi-shot cut, not a loop or padded animatic. Each shot is rendered
+from its committed source; FFmpeg applies 0.6s dissolves and a deterministic
+original ambient bed. The final seedling shot retains its authored foley.
+"""
+from pathlib import Path
+import math, random, struct, subprocess, wave, json
+
+ROOT=Path("output/episode001-opening-proof")
+FPS=12
+SHOTS=[
+ ("parallax",12,"animation/episode001_shot14_parallax.py","output/episode001-shot14-parallax/shot14-parallax.mp4"),
+ ("listen",15,"animation/episode001_listen_forest.py","output/episode001-listen-forest/listen-to-forest.mp4"),
+ ("macro",18,"animation/episode001_natural_foley_macro.py","output/episode001-natural-foley-macro/natural-foley-macro.mp4"),
+ ("first_drop",15,"animation/episode001_first_drop.py","output/episode001-first-drop/first-drop-shot.mp4"),
+ ("seedling",8,"animation/episode001_shot15_seedling_wakes.py","output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4"),
+]
+DISSOLVE=0.6
+
+def run(args):
+    subprocess.run(args,check=True)
+
+def render_shots():
+    for name,seconds,script,expected in SHOTS:
+        if name=="parallax":
+            run(["python",script,"--out",f"output/episode001-shot14-parallax"])
+        elif name=="seedling":
+            run(["python",script,"--out","output/episode001-seedling-wakes"])
+        elif name=="first_drop":
+            run(["python",script,"--out","output/episode001-first-drop","--seconds",str(seconds),"--fps",str(FPS)])
+        elif name=="listen":
+            run(["python",script,"--out","output/episode001-listen-forest","--seconds",str(seconds),"--fps",str(FPS)])
+        else:
+            run(["python",script,"--out","output/episode001-natural-foley-macro","--seconds",str(seconds),"--fps",str(FPS)])
+        if not Path(expected).is_file():
+            raise SystemExit(f"Renderer did not create expected clip: {expected}")
+
+def make_ambience(path):
+    rate=44100
+    duration=sum(x[1] for x in SHOTS)-DISSOLVE*(len(SHOTS)-1)
+    total=int(rate*duration)
+    rng=random.Random(20261221)
+    chirps=[(4.0,660),(7.5,880),(19.0,740),(31.0,990),(48.0,820),(62.0,1040)]
+    with wave.open(str(path),"wb") as out:
+        out.setnchannels(1); out.setsampwidth(2); out.setframerate(rate)
+        chunk=bytearray()
+        for i in range(total):
+            t=i/rate
+            # Quiet filtered-feeling stream/wind bed plus short, soft bird notes.
+            noise=(rng.random()*2-1)*0.012
+            sample=noise + 0.008*math.sin(2*math.pi*73*t) + 0.004*math.sin(2*math.pi*117*t)
+            for start,freq in chirps:
+                age=t-start
+                if 0<=age<0.22:
+                    env=math.sin(math.pi*age/0.22)**2
+                    sample += 0.045*env*math.sin(2*math.pi*(freq+220*age)*age)
+            value=max(-1,min(1,sample))
+            chunk.extend(struct.pack("<h",int(value*32767)))
+            if len(chunk)>=131072:
+                out.writeframesraw(chunk); chunk.clear()
+        if chunk: out.writeframesraw(chunk)
+
+def main():
+    ROOT.mkdir(parents=True,exist_ok=True)
+    render_shots()
+    # Normalize every authored shot to one common video contract before dissolves.
+    inputs=[]
+    for name,seconds,_,clip in SHOTS:
+        normalized=ROOT/f"{name}-normalized.mp4"
+        run(["ffmpeg","-y","-loglevel","error","-i",clip,"-an","-vf",
+             "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=12,setsar=1",
+             "-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p",str(normalized)])
+        inputs.append(normalized)
+    ambience=ROOT/"opening-forest-ambience.wav"
+    make_ambience(ambience)
+    cmd=["ffmpeg","-y","-loglevel","error"]
+    for p in inputs: cmd += ["-i",str(p)]
+    cmd += ["-i",str(ambience)]
+    # Chain four dissolves. Offsets account for the duration already consumed.
+    filters=[
+      "[0:v]settb=AVTB,setpts=PTS-STARTPTS[v0]",
+      "[1:v]settb=AVTB,setpts=PTS-STARTPTS[v1]",
+      "[2:v]settb=AVTB,setpts=PTS-STARTPTS[v2]",
+      "[3:v]settb=AVTB,setpts=PTS-STARTPTS[v3]",
+      "[4:v]settb=AVTB,setpts=PTS-STARTPTS[v4]",
+      f"[v0][v1]xfade=transition=fade:duration={DISSOLVE}:offset=11.4[x1]",
+      f"[x1][v2]xfade=transition=fade:duration={DISSOLVE}:offset=25.8[x2]",
+      f"[x2][v3]xfade=transition=fade:duration={DISSOLVE}:offset=43.2[x3]",
+      f"[x3][v4]xfade=transition=fade:duration={DISSOLVE}:offset=57.6[vout]",
+      "[5:a]volume=0.55[amb]",
+      # Seedling foley belongs at the end of the cut, not at time zero.
+      "[4:a]adelay=57600|57600,volume=0.85[foley]",
+      "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0[aout]"
+    ]
+    cmd += ["-filter_complex",";".join(filters),"-map","[vout]","-map","[aout]",
+            "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",
+            "-r","12","-c:a","aac","-b:a","160k","-ar","44100","-ac","1",
+            "-t","65.6","-movflags","+faststart",str(ROOT/"uniboby-episode001-opening-proof-65s.mp4")]
+    run(cmd)
+    out=ROOT/"uniboby-episode001-opening-proof-65s.mp4"
+    probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)],text=True))
+    video=next(s for s in probe["streams"] if s["codec_type"]=="video")
+    audio=next(s for s in probe["streams"] if s["codec_type"]=="audio")
+    duration=float(probe["format"]["duration"])
+    assert video["width"]==1280 and video["height"]==720
+    assert video["avg_frame_rate"]=="12/1"
+    assert audio["codec_name"]=="aac" and audio["sample_rate"]=="44100" and audio["channels"]==1
+    assert abs(duration-65.6)<0.3, duration
+    report={
+      "artifact":str(out),"duration_seconds":round(duration,3),
+      "resolution":"1280x720","fps":"12/1","video_codec":video["codec_name"],
+      "audio_codec":audio["codec_name"],"audio_sample_rate":audio["sample_rate"],
+      "audio_channels":audio["channels"],"shots":[{"id":x[0],"seconds":x[1]} for x in SHOTS],
+      "transitions":"4 x 0.6s cross-dissolves","audio":"original low-level forest ambience; seedling foley placed on final shot",
+      "dialogue_or_narration":False,"episode_status":"proof cut only; requires visual, story, sound and child-safety review"
+    }
+    (ROOT/"quality-report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    # Contact sheet from the five source clips at representative timestamps.
+    thumbs=[]
+    for name,seconds,_,clip in SHOTS:
+        png=ROOT/f"{name}-keyframe.png"
+        run(["ffmpeg","-y","-loglevel","error","-ss",str(max(.5,seconds/2)),"-i",clip,"-frames:v","1",str(png)])
+        thumbs.append(png)
+    print(json.dumps(report,indent=2))
+
+if __name__=="__main__": main()
