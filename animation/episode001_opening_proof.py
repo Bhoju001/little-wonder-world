@@ -83,6 +83,9 @@ def main():
     if not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
         raise SystemExit(f"Missing authored seedling foley: {seedling_foley}")
     cmd += ["-i",str(ambience),"-i",str(seedling_foley)]
+    # Input indexes are deliberate: five normalized videos (0-4), ambience (5), foley (6).
+    if len(inputs) != 5 or not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
+        raise SystemExit("Opening cut preflight failed: expected 5 video clips and a non-empty seedling foley WAV")
     # Chain four dissolves. Offsets account for the duration already consumed.
     filters=[
       "[0:v]settb=AVTB,setpts=PTS-STARTPTS[v0]",
