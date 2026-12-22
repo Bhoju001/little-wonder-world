@@ -77,7 +77,12 @@ def main():
     make_ambience(ambience)
     cmd=["ffmpeg","-y","-loglevel","error"]
     for p in inputs: cmd += ["-i",str(p)]
-    cmd += ["-i",str(ambience)]
+    # Keep the seedling foley as a separate audio input: normalized video clips
+    # intentionally use -an, so the foley cannot be read from normalized input [4].
+    seedling_foley=Path("output/episode001-seedling-wakes/seedling-wakes-foley.wav")
+    if not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
+        raise SystemExit(f"Missing authored seedling foley: {seedling_foley}")
+    cmd += ["-i",str(ambience),"-i",str(seedling_foley)]
     # Chain four dissolves. Offsets account for the duration already consumed.
     filters=[
       "[0:v]settb=AVTB,setpts=PTS-STARTPTS[v0]",
@@ -90,8 +95,8 @@ def main():
       f"[x2][v3]xfade=transition=fade:duration={DISSOLVE}:offset=43.2[x3]",
       f"[x3][v4]xfade=transition=fade:duration={DISSOLVE}:offset=57.6[vout]",
       "[5:a]volume=0.55[amb]",
-      # Seedling foley belongs at the end of the cut, not at time zero.
-      "[4:a]adelay=57600|57600,volume=0.85[foley]",
+      # Seedling foley is input 6 and belongs at the final shot, not at time zero.
+      "[6:a]adelay=57600|57600,volume=0.85[foley]",
       "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0[aout]"
     ]
     cmd += ["-filter_complex",";".join(filters),"-map","[vout]","-map","[aout]",
