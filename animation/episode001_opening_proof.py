@@ -100,7 +100,7 @@ def main():
       "[5:a]volume=0.55[amb]",
       # Seedling foley is input 6 and belongs at the final shot, not at time zero.
       "[6:a]adelay=57600|57600,volume=0.85[foley]",
-      "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0[aout]"
+      "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0,afade=t=in:st=0:d=0.8,afade=t=out:st=63.8:d=1.8,alimiter=limit=0.95[aout]"
     ]
     cmd += ["-filter_complex",";".join(filters),"-map","[vout]","-map","[aout]",
             "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",
@@ -121,7 +121,7 @@ def main():
       "resolution":"1280x720","fps":"12/1","video_codec":video["codec_name"],
       "audio_codec":audio["codec_name"],"audio_sample_rate":audio["sample_rate"],
       "audio_channels":audio["channels"],"shots":[{"id":x[0],"seconds":x[1]} for x in SHOTS],
-      "transitions":"4 x 0.6s cross-dissolves","audio":"original low-level forest ambience; seedling foley placed on final shot",
+      "transitions":"4 x 0.6s cross-dissolves","audio":"original low-level forest ambience; seedling foley placed on final shot; 0.8s fade-in, 1.8s fade-out and 0.95 peak limiter",
       "dialogue_or_narration":False,"episode_status":"proof cut only; requires visual, story, sound and child-safety review"
     }
     (ROOT/"quality-report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
