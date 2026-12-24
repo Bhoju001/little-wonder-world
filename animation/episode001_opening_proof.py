@@ -131,6 +131,18 @@ def main():
         png=ROOT/f"{name}-keyframe.png"
         run(["ffmpeg","-y","-loglevel","error","-ss",str(max(.5,seconds/2)),"-i",clip,"-frames:v","1",str(png)])
         thumbs.append(png)
+    # Build one labeled contact sheet so reviewers can inspect shot continuity
+    # without opening five separate image files.
+    from PIL import Image, ImageDraw, ImageFont
+    tile_w, tile_h, label_h = 320, 180, 30
+    sheet = Image.new("RGB", (tile_w * len(thumbs), tile_h + label_h), (247, 244, 235))
+    draw = ImageDraw.Draw(sheet)
+    for index, (thumb, shot) in enumerate(zip(thumbs, SHOTS)):
+        frame = Image.open(thumb).convert("RGB").resize((tile_w, tile_h), Image.Resampling.LANCZOS)
+        x = index * tile_w
+        sheet.paste(frame, (x, 0))
+        draw.text((x + 10, tile_h + 8), f"{index + 1}. {shot[0]} — {shot[1]}s", fill=(48, 55, 52))
+    sheet.save(ROOT / "opening-proof-contact-sheet.jpg", quality=92, optimize=True)
     print(json.dumps(report,indent=2))
 
 if __name__=="__main__": main()
