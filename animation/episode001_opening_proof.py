@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render and assemble the 65.6s Episode 001 opening proof cut from authored shots.
+"""Render and assemble the 72s Episode 001 opening proof cut from authored shots.
 
 This is a real multi-shot cut, not a loop or padded animatic. Each shot is rendered
 from its committed source; FFmpeg applies 0.6s dissolves and a deterministic
@@ -96,6 +96,7 @@ def main():
       "[2:v]settb=AVTB,setpts=PTS-STARTPTS[v2]",
       "[3:v]settb=AVTB,setpts=PTS-STARTPTS[v3]",
       "[4:v]settb=AVTB,setpts=PTS-STARTPTS[v4]",
+      "[5:v]settb=AVTB,setpts=PTS-STARTPTS[v5]",
       f"[v0][v1]xfade=transition=fade:duration={DISSOLVE}:offset=11.4[x1]",
       f"[x1][v2]xfade=transition=fade:duration={DISSOLVE}:offset=25.8[x2]",
       f"[x2][v3]xfade=transition=fade:duration={DISSOLVE}:offset=43.2[x3]",
