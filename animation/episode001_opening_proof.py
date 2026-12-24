@@ -16,6 +16,7 @@ SHOTS=[
  ("macro",18,"animation/episode001_natural_foley_macro.py","output/episode001-natural-foley-macro/natural-foley-macro.mp4"),
  ("first_drop",15,"animation/episode001_first_drop.py","output/episode001-first-drop/first-drop-shot.mp4"),
  ("seedling",8,"animation/episode001_shot15_seedling_wakes.py","output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4"),
+ ("pip_reaction",7,"animation/episode001_pip_reaction.py","output/episode001-pip-reaction/pip-reaction.mp4"),
 ]
 DISSOLVE=0.6
 
@@ -28,6 +29,8 @@ def render_shots():
             run(["python",script,"--out",f"output/episode001-shot14-parallax"])
         elif name=="seedling":
             run(["python",script,"--out","output/episode001-seedling-wakes"])
+        elif name=="pip_reaction":
+            run(["python",script,"--out","output/episode001-pip-reaction","--seconds",str(seconds),"--fps",str(FPS)])
         elif name=="first_drop":
             run(["python",script,"--out","output/episode001-first-drop","--seconds",str(seconds),"--fps",str(FPS)])
         elif name=="listen":
@@ -96,16 +99,17 @@ def main():
       f"[v0][v1]xfade=transition=fade:duration={DISSOLVE}:offset=11.4[x1]",
       f"[x1][v2]xfade=transition=fade:duration={DISSOLVE}:offset=25.8[x2]",
       f"[x2][v3]xfade=transition=fade:duration={DISSOLVE}:offset=43.2[x3]",
-      f"[x3][v4]xfade=transition=fade:duration={DISSOLVE}:offset=57.6[vout]",
+      f"[x3][v4]xfade=transition=fade:duration={DISSOLVE}:offset=57.6[x4]",
+      f"[x4][v5]xfade=transition=fade:duration={DISSOLVE}:offset=65.0[vout]",
       "[5:a]volume=0.55[amb]",
       # Seedling foley is input 6 and belongs at the final shot, not at time zero.
       "[6:a]adelay=57600|57600,volume=0.85[foley]",
-      "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0,afade=t=in:st=0:d=0.8,afade=t=out:st=63.8:d=1.8,alimiter=limit=0.95[aout]"
+      "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0,afade=t=in:st=0:d=0.8,afade=t=out:st=70.2:d=1.8,alimiter=limit=0.95[aout]"
     ]
     cmd += ["-filter_complex",";".join(filters),"-map","[vout]","-map","[aout]",
             "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",
             "-r","12","-c:a","aac","-b:a","160k","-ar","44100","-ac","1",
-            "-t","65.6","-movflags","+faststart",str(ROOT/"uniboby-episode001-opening-proof-65s.mp4")]
+            "-t","72.0","-movflags","+faststart",str(ROOT/"uniboby-episode001-opening-proof-72s.mp4")]
     run(cmd)
     out=ROOT/"uniboby-episode001-opening-proof-65s.mp4"
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)],text=True))
