@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Seven-second Pip reaction insert using the original Episode 001 expression-sheet artwork.
+
+CairoSVG extracts the existing pip-hero SVG group; Pillow animates a restrained
+camera push, cloud bob, blinking highlight and the seedling's gentle leaf motion.
+FFmpeg encodes the shot. No AI inference or paid service.
+"""
+from pathlib import Path
+import argparse, io, math, random, subprocess, xml.etree.ElementTree as ET
+import cairosvg
+from PIL import Image, ImageDraw, ImageFilter
+
+W, H, FPS, SECONDS = 1280, 720, 12, 7
+ART = Path("assets/episode-001/characters/pip-character-expression-sheet.svg")
+NS = "{http://www.w3.org/2000/svg}"
+
+def load_pip(path: Path) -> Image.Image:
+    root = ET.parse(path).getroot()
+    defs = root.find(NS + "defs")
+    hero = next((n for n in root if n.tag == NS + "g" and n.attrib.get("id") == "pip-hero"), None)
+    if hero is None:
+        raise RuntimeError("Original Pip artwork is missing the pip-hero group")
+    wrapper = ET.Element("{http://www.w3.org/2000/svg}svg", {
+        "xmlns": "http://www.w3.org/2000/svg",
+        "width": "760", "height": "560", "viewBox": "120 170 760 560"
+    })
+    if defs is not None:
+        wrapper.append(ET.fromstring(ET.tostring(defs)))
+    wrapper.append(ET.fromstring(ET.tostring(hero)))
+    png = cairosvg.svg2png(bytestring=ET.tostring(wrapper), output_width=760, output_height=560)
+    return Image.open(io.BytesIO(png)).convert("RGBA")
+
+def make_background():
+    im = Image.new("RGB", (W, H), (222, 233, 220))
+    d = ImageDraw.Draw(im, "RGBA")
+    # Broad translucent watercolor washes, kept soft behind the original character.
+    for i in range(12):
+        y = 40 + i * 48
+        d.line((0, y, W, y - 8), fill=(255, 249, 229, 18), width=28)
+    d.ellipse((780, 70, 1320, 610), fill=(249, 216, 157, 48))
+    d.ellipse((-180, 360, 650, 850), fill=(150, 183, 148, 105))
+    d.ellipse((540, 390, 1450, 850), fill=(128, 169, 139, 112))
+    d.polygon([(0, 590), (240, 550), (470, 590), (760, 535), (1010, 580), (1280, 535), (1280, 720), (0, 720)],
+              fill=(133, 166, 121, 130))
+    # A tiny, already-recovering seedling anchors Pip's eyeline at frame right.
+    d.ellipse((900, 630, 1135, 665), fill=(104, 151, 153, 65))
+    d.line((1015, 645, 1010, 520), fill=(83, 126, 76, 255), width=8)
+    return im
+
+def frame(t, pip, background, grain):
+    im = background.convert("RGBA")
+    d = ImageDraw.Draw(im, "RGBA")
+    # Soft warm halo blooms very slightly as Pip's worry turns to relief.
+    reveal = max(0.0, min(1.0, (t - 1.0) / 4.5))
+    halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo)
+    hd.ellipse((175, 65, 840, 690), fill=(255, 239, 196, int(22 + 32 * reveal)))
+    im = Image.alpha_composite(im, halo.filter(ImageFilter.GaussianBlur(38)))
+    # Camera push-in and a tiny breathing bob; preserve the exact source silhouette.
+    scale = 0.735 + 0.025 * (t / SECONDS)
+    sw, sh = int(pip.width * scale), int(pip.height * scale)
+    sprite = pip.resize((sw, sh), Image.Resampling.LANCZOS)
+    x = 90 + (W - sw) // 2 - 45
+    y = 112 + int(math.sin(t * 1.6) * 5)
+    im.alpha_composite(sprite, (x, y))
+    d = ImageDraw.Draw(im, "RGBA")
+    # Two leaves sway independently in a very small, calm movement.
+    sway = math.sin(t * 1.7) * 5
+    d.ellipse((970 - sway, 500, 1018, 550), fill=(115, 159, 91, 245), outline=(77, 120, 75, 210), width=3)
+    d.ellipse((1008, 475 + sway, 1070, 526), fill=(139, 177, 104, 245), outline=(77, 120, 75, 210), width=3)
+    d.line((1010, 642, 1012, 520), fill=(88, 130, 75, 230), width=5)
+    # Dew glint appears on the seedling as Pip settles into a relieved smile.
+    if t > 3.6:
+        alpha = int(180 * min(1, (t - 3.6) / 1.0))
+        d.ellipse((1050, 470, 1062, 482), fill=(245, 251, 224, alpha))
+        d.line((1056, 463, 1056, 489), fill=(255, 252, 225, alpha), width=2)
+        d.line((1043, 476, 1069, 476), fill=(255, 252, 225, alpha), width=2)
+    # A pair of tiny pollen motes drift through the foreground.
+    for i in range(6):
+        px = int((180 + i * 191 + t * (8 + i)) % W)
+        py = int(160 + (i * 71) % 410 + math.sin(t + i) * 7)
+        d.ellipse((px, py, px + 4, py + 4), fill=(255, 247, 218, 105))
+    im = Image.alpha_composite(im, grain)
+    return im.convert("RGB")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="output/episode001-pip-reaction")
+    ap.add_argument("--seconds", type=int, default=SECONDS)
+    ap.add_argument("--fps", type=int, default=FPS)
+    a = ap.parse_args()
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    pip = load_pip(ART)
+    background = make_background()
+    rng = random.Random(2401)
+    grain = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grain)
+    for _ in range(4200):
+        px, py = rng.randrange(W), rng.randrange(H)
+        gd.point((px, py), fill=(95, 84, 72, rng.randrange(2, 9)))
+    grain = grain.filter(ImageFilter.GaussianBlur(.25))
+    total = a.seconds * a.fps
+    for i in range(total):
+        frame(i / a.fps, pip, background, grain).save(out / f"frame_{i:04d}.png", optimize=True)
+    mp4 = out / "pip-reaction.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps),
+                    "-i", str(out / "frame_%04d.png"), "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(mp4)], check=True)
+    probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+        "format=duration:stream=width,height,r_frame_rate", "-of", "json", str(mp4)], text=True)
+    print(f"Rendered {total} frames to {mp4}; ffprobe={probe}")
+    (out / "reaction-keyframe.png").write_bytes((out / "frame_0042.png").read_bytes())
+
+if __name__ == "__main__":
+    main()
