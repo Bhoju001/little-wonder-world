@@ -43,5 +43,6 @@ jobs:
             output/episode001-opening-proof/quality-report.json
             output/episode001-opening-proof/opening-forest-ambience.wav
             output/episode001-opening-proof/*-keyframe.png
+            output/episode001-opening-proof/opening-proof-contact-sheet.jpg
           if-no-files-found: error
           retention-days: 14
