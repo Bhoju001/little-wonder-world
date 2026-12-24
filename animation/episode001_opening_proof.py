@@ -141,7 +141,7 @@ def main():
         frame = Image.open(thumb).convert("RGB").resize((tile_w, tile_h), Image.Resampling.LANCZOS)
         x = index * tile_w
         sheet.paste(frame, (x, 0))
-        draw.text((x + 10, tile_h + 8), f"{index + 1}. {shot[0]} — {shot[1]}s", fill=(48, 55, 52))
+        draw.text((x + 10, tile_h + 8), f"{index + 1}. {shot[0]} - {shot[1]}s", fill=(48, 55, 52))
     sheet.save(ROOT / "opening-proof-contact-sheet.jpg", quality=92, optimize=True)
     print(json.dumps(report,indent=2))
 
