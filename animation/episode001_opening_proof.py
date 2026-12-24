@@ -86,9 +86,9 @@ def main():
     if not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
         raise SystemExit(f"Missing authored seedling foley: {seedling_foley}")
     cmd += ["-i",str(ambience),"-i",str(seedling_foley)]
-    # Input indexes are deliberate: five normalized videos (0-4), ambience (5), foley (6).
-    if len(inputs) != 5 or not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
-        raise SystemExit("Opening cut preflight failed: expected 5 video clips and a non-empty seedling foley WAV")
+    # Input indexes: six normalized videos (0-5), ambience (6), foley (7).
+    if len(inputs) != 6 or not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
+        raise SystemExit("Opening cut preflight failed: expected 6 video clips and a non-empty seedling foley WAV")
     # Chain four dissolves. Offsets account for the duration already consumed.
     filters=[
       "[0:v]settb=AVTB,setpts=PTS-STARTPTS[v0]",
@@ -102,9 +102,9 @@ def main():
       f"[x2][v3]xfade=transition=fade:duration={DISSOLVE}:offset=43.2[x3]",
       f"[x3][v4]xfade=transition=fade:duration={DISSOLVE}:offset=57.6[x4]",
       f"[x4][v5]xfade=transition=fade:duration={DISSOLVE}:offset=65.0[vout]",
-      "[5:a]volume=0.55[amb]",
+      "[6:a]volume=0.55[amb]",
       # Seedling foley is input 6 and belongs at the final shot, not at time zero.
-      "[6:a]adelay=57600|57600,volume=0.85[foley]",
+      "[7:a]adelay=57600|57600,volume=0.85[foley]",
       "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0,afade=t=in:st=0:d=0.8,afade=t=out:st=70.2:d=1.8,alimiter=limit=0.95[aout]"
     ]
     cmd += ["-filter_complex",";".join(filters),"-map","[vout]","-map","[aout]",
@@ -112,7 +112,7 @@ def main():
             "-r","12","-c:a","aac","-b:a","160k","-ar","44100","-ac","1",
             "-t","72.0","-movflags","+faststart",str(ROOT/"uniboby-episode001-opening-proof-72s.mp4")]
     run(cmd)
-    out=ROOT/"uniboby-episode001-opening-proof-65s.mp4"
+    out=ROOT/"uniboby-episode001-opening-proof-72s.mp4"
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)],text=True))
     video=next(s for s in probe["streams"] if s["codec_type"]=="video")
     audio=next(s for s in probe["streams"] if s["codec_type"]=="audio")
