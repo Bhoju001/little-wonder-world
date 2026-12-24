@@ -6,7 +6,7 @@ camera push, cloud bob, blinking highlight and the seedling's gentle leaf motion
 FFmpeg encodes the shot. No AI inference or paid service.
 """
 from pathlib import Path
-import argparse, io, math, random, subprocess, xml.etree.ElementTree as ET
+import argparse, io, json, math, random, subprocess, xml.etree.ElementTree as ET
 import cairosvg
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -108,8 +108,16 @@ def main():
                     "-i", str(out / "frame_%04d.png"), "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(mp4)], check=True)
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
-        "format=duration:stream=width,height,r_frame_rate", "-of", "json", str(mp4)], text=True)
-    print(f"Rendered {total} frames to {mp4}; ffprobe={probe}")
+        "format=duration:stream=codec_type,width,height,avg_frame_rate", "-of", "json", str(mp4)], text=True)
+    metadata = json.loads(probe)
+    video = next(stream for stream in metadata["streams"] if stream["codec_type"] == "video")
+    duration = float(metadata["format"]["duration"])
+    assert video["width"] == W and video["height"] == H, video
+    assert video["avg_frame_rate"] == f"{a.fps}/1", video
+    assert abs(duration - a.seconds) < 0.25, duration
+    assert total == len(list(out.glob("frame_*.png"))), "Frame sequence is incomplete"
+    print(f"Rendered {total} frames to {mp4}; duration={duration:.3f}s; "
+          f"resolution={video['width']}x{video['height']}; fps={video['avg_frame_rate']}")
     (out / "reaction-keyframe.png").write_bytes((out / "frame_0042.png").read_bytes())
 
 if __name__ == "__main__":
