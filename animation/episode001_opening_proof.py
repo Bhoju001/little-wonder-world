@@ -19,6 +19,7 @@ SHOTS=[
  ("pip_reaction",7,"animation/episode001_pip_reaction.py","output/episode001-pip-reaction/pip-reaction.mp4"),
 ]
 DISSOLVE=0.6
+EXPECTED_DURATION=sum(shot[1] for shot in SHOTS)-DISSOLVE*(len(SHOTS)-1)
 
 def run(args):
     subprocess.run(args,check=True)
@@ -103,7 +104,7 @@ def main():
       f"[x3][v4]xfade=transition=fade:duration={DISSOLVE}:offset=57.6[x4]",
       f"[x4][v5]xfade=transition=fade:duration={DISSOLVE}:offset=65.0[vout]",
       "[6:a]volume=0.55[amb]",
-      # Seedling foley is input 6 and belongs at the final shot, not at time zero.
+      # Seedling foley is input 7 and starts at the seedling shot's 57.6s timeline offset.
       "[7:a]adelay=57600|57600,volume=0.85[foley]",
       "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0,afade=t=in:st=0:d=0.8,afade=t=out:st=70.2:d=1.8,alimiter=limit=0.95[aout]"
     ]
