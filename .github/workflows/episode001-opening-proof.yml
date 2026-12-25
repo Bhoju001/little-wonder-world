@@ -36,7 +36,7 @@ jobs:
           python -m py_compile animation/episode001_pip_reaction.py
       - name: Render and assemble the 72-second proof cut
         run: python animation/episode001_opening_proof.py
-      - name: Upload proof cut, report and keyframes
+      - name: Upload proof cut, standalone shots, report and keyframes
         uses: actions/upload-artifact@v4
         with:
           name: episode001-opening-proof-cut
@@ -46,6 +46,7 @@ jobs:
             output/episode001-opening-proof/opening-forest-ambience.wav
             output/episode001-opening-proof/*-keyframe.png
             output/episode001-opening-proof/opening-proof-contact-sheet.jpg
+            output/episode001-pip-reaction/pip-reaction.mp4
             output/episode001-pip-reaction/reaction-keyframe.png
           if-no-files-found: error
           retention-days: 14
