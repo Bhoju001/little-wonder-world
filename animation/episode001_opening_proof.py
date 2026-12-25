@@ -42,7 +42,7 @@ def render_shots():
 
 def make_ambience(path):
     rate=44100
-    duration=sum(x[1] for x in SHOTS)-DISSOLVE*(len(SHOTS)-1)
+    duration=EXPECTED_DURATION
     total=int(rate*duration)
     rng=random.Random(20261221)
     chirps=[(4.0,660),(7.5,880),(19.0,740),(31.0,990),(48.0,820),(62.0,1040)]
@@ -89,7 +89,7 @@ def main():
     # Input indexes: six normalized videos (0-5), ambience (6), foley (7).
     if len(inputs) != 6 or not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
         raise SystemExit("Opening cut preflight failed: expected 6 video clips and a non-empty seedling foley WAV")
-    # Chain four dissolves. Offsets account for the duration already consumed.
+    # Chain five dissolves. Offsets account for the duration already consumed.
     filters=[
       "[0:v]settb=AVTB,setpts=PTS-STARTPTS[v0]",
       "[1:v]settb=AVTB,setpts=PTS-STARTPTS[v1]",
@@ -110,7 +110,7 @@ def main():
     cmd += ["-filter_complex",";".join(filters),"-map","[vout]","-map","[aout]",
             "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",
             "-r","12","-c:a","aac","-b:a","160k","-ar","44100","-ac","1",
-            "-t","72.0","-movflags","+faststart",str(ROOT/"uniboby-episode001-opening-proof-72s.mp4")]
+            "-t",str(EXPECTED_DURATION),"-movflags","+faststart",str(ROOT/"uniboby-episode001-opening-proof-72s.mp4")]
     run(cmd)
     out=ROOT/"uniboby-episode001-opening-proof-72s.mp4"
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)],text=True))
@@ -120,17 +120,17 @@ def main():
     assert video["width"]==1280 and video["height"]==720
     assert video["avg_frame_rate"]=="12/1"
     assert audio["codec_name"]=="aac" and audio["sample_rate"]=="44100" and audio["channels"]==1
-    assert abs(duration-65.6)<0.3, duration
+    assert abs(duration-EXPECTED_DURATION)<0.3, (duration, EXPECTED_DURATION)
     report={
       "artifact":str(out),"duration_seconds":round(duration,3),
       "resolution":"1280x720","fps":"12/1","video_codec":video["codec_name"],
       "audio_codec":audio["codec_name"],"audio_sample_rate":audio["sample_rate"],
       "audio_channels":audio["channels"],"shots":[{"id":x[0],"seconds":x[1]} for x in SHOTS],
-      "transitions":"4 x 0.6s cross-dissolves","audio":"original low-level forest ambience; seedling foley placed on final shot; 0.8s fade-in, 1.8s fade-out and 0.95 peak limiter",
+      "transitions":f"{len(SHOTS)-1} x {DISSOLVE}s cross-dissolves","audio":"original low-level forest ambience; seedling foley placed on final shot; 0.8s fade-in, 1.8s fade-out and 0.95 peak limiter",
       "dialogue_or_narration":False,"episode_status":"proof cut only; requires visual, story, sound and child-safety review"
     }
     (ROOT/"quality-report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
-    # Contact sheet from the five source clips at representative timestamps.
+    # Contact sheet from all source clips at representative timestamps.
     thumbs=[]
     for name,seconds,_,clip in SHOTS:
         png=ROOT/f"{name}-keyframe.png"
