@@ -6,7 +6,7 @@ original relieved hero pose. CairoSVG extracts both authored SVG groups;
 Pillow animates the pose change, camera push, breathing bob and seedling.
 """
 from pathlib import Path
-import argparse, io, json, math, random, subprocess, xml.etree.ElementTree as ET
+import argparse, io, json, math, random, struct, subprocess, wave, xml.etree.ElementTree as ET
 import cairosvg
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -85,6 +85,30 @@ def frame(t, worried, relieved, background, grain):
     im = Image.alpha_composite(im, grain)
     return im.convert("RGB")
 
+def make_reaction_foley(path: Path, seconds: int, rate: int = 44100):
+    """Create an original, quiet cloud shimmer with a soft airy swell."""
+    total = seconds * rate
+    with wave.open(str(path), "wb") as wav:
+        wav.setnchannels(1)
+        wav.setsampwidth(2)
+        wav.setframerate(rate)
+        chunk = bytearray()
+        for i in range(total):
+            t = i / rate
+            swell = math.sin(math.pi * min(1.0, max(0.0, t / seconds))) ** 2
+            fade = min(1.0, t / 0.45, (seconds - t) / 0.8)
+            env = max(0.0, swell * fade)
+            tone = (0.010 * math.sin(2 * math.pi * 523.25 * t)
+                    + 0.006 * math.sin(2 * math.pi * 783.99 * t)
+                    + 0.003 * math.sin(2 * math.pi * (1046.5 + 18 * math.sin(t * 1.4)) * t))
+            chunk.extend(struct.pack("<h", int(max(-1.0, min(1.0, tone * env)) * 32767)))
+            if len(chunk) >= 131072:
+                wav.writeframesraw(chunk)
+                chunk.clear()
+        if chunk:
+            wav.writeframesraw(chunk)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="output/episode001-pip-reaction")
@@ -106,16 +130,22 @@ def main():
     for i in range(total):
         frame(i / a.fps, worried, relieved, background, grain).save(out / f"frame_{i:04d}.png", optimize=True)
     mp4 = out / "pip-reaction.mp4"
+    foley = out / "pip-reaction-shimmer.wav"
+    make_reaction_foley(foley, a.seconds)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps),
-                    "-i", str(out / "frame_%04d.png"), "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(mp4)], check=True)
+                    "-i", str(out / "frame_%04d.png"), "-i", str(foley),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
+                    "-ar", "44100", "-ac", "1", "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
         "format=duration:stream=codec_type,width,height,avg_frame_rate", "-of", "json", str(mp4)], text=True)
     metadata = json.loads(probe)
     video = next(stream for stream in metadata["streams"] if stream["codec_type"] == "video")
+    audio = next(stream for stream in metadata["streams"] if stream["codec_type"] == "audio")
     duration = float(metadata["format"]["duration"])
     assert video["width"] == W and video["height"] == H, video
     assert video["avg_frame_rate"] == f"{a.fps}/1", video
+    assert audio["codec_type"] == "audio" and audio["sample_rate"] == "44100" and audio["channels"] == 1, audio
     assert abs(duration - a.seconds) < 0.25, duration
     assert total == len(list(out.glob("frame_*.png"))), "Frame sequence is incomplete"
     print(f"Rendered {total} frames to {mp4}; duration={duration:.3f}s; resolution={video['width']}x{video['height']}; fps={video['avg_frame_rate']}")
