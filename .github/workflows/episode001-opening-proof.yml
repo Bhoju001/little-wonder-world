@@ -47,6 +47,7 @@ jobs:
             output/episode001-opening-proof/*-keyframe.png
             output/episode001-opening-proof/opening-proof-contact-sheet.jpg
             output/episode001-pip-reaction/pip-reaction.mp4
+            output/episode001-pip-reaction/pip-reaction-shimmer.wav
             output/episode001-pip-reaction/reaction-keyframe.png
           if-no-files-found: error
           retention-days: 14
