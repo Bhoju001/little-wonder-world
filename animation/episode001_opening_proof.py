@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render and assemble the 65.6s Episode 001 opening proof cut from authored shots.
+"""Render and assemble the 72s Episode 001 opening proof cut from authored shots.
 
 This is a real multi-shot cut, not a loop or padded animatic. Each shot is rendered
 from its committed source; FFmpeg applies 0.6s dissolves and a deterministic
@@ -16,8 +16,10 @@ SHOTS=[
  ("macro",18,"animation/episode001_natural_foley_macro.py","output/episode001-natural-foley-macro/natural-foley-macro.mp4"),
  ("first_drop",15,"animation/episode001_first_drop.py","output/episode001-first-drop/first-drop-shot.mp4"),
  ("seedling",8,"animation/episode001_shot15_seedling_wakes.py","output/episode001-seedling-wakes/seedling-wakes-with-foley.mp4"),
+ ("pip_reaction",7,"animation/episode001_pip_reaction.py","output/episode001-pip-reaction/pip-reaction.mp4"),
 ]
 DISSOLVE=0.6
+EXPECTED_DURATION=sum(shot[1] for shot in SHOTS)-DISSOLVE*(len(SHOTS)-1)
 
 def run(args):
     subprocess.run(args,check=True)
@@ -28,6 +30,8 @@ def render_shots():
             run(["python",script,"--out",f"output/episode001-shot14-parallax"])
         elif name=="seedling":
             run(["python",script,"--out","output/episode001-seedling-wakes"])
+        elif name=="pip_reaction":
+            run(["python",script,"--out","output/episode001-pip-reaction","--seconds",str(seconds),"--fps",str(FPS)])
         elif name=="first_drop":
             run(["python",script,"--out","output/episode001-first-drop","--seconds",str(seconds),"--fps",str(FPS)])
         elif name=="listen":
@@ -39,7 +43,7 @@ def render_shots():
 
 def make_ambience(path):
     rate=44100
-    duration=sum(x[1] for x in SHOTS)-DISSOLVE*(len(SHOTS)-1)
+    duration=EXPECTED_DURATION
     total=int(rate*duration)
     rng=random.Random(20261221)
     chirps=[(4.0,660),(7.5,880),(19.0,740),(31.0,990),(48.0,820),(62.0,1040)]
@@ -83,31 +87,33 @@ def main():
     if not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
         raise SystemExit(f"Missing authored seedling foley: {seedling_foley}")
     cmd += ["-i",str(ambience),"-i",str(seedling_foley)]
-    # Input indexes are deliberate: five normalized videos (0-4), ambience (5), foley (6).
-    if len(inputs) != 5 or not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
-        raise SystemExit("Opening cut preflight failed: expected 5 video clips and a non-empty seedling foley WAV")
-    # Chain four dissolves. Offsets account for the duration already consumed.
+    # Input indexes: six normalized videos (0-5), ambience (6), foley (7).
+    if len(inputs) != 6 or not seedling_foley.is_file() or seedling_foley.stat().st_size == 0:
+        raise SystemExit("Opening cut preflight failed: expected 6 video clips and a non-empty seedling foley WAV")
+    # Chain five dissolves. Offsets account for the duration already consumed.
     filters=[
       "[0:v]settb=AVTB,setpts=PTS-STARTPTS[v0]",
       "[1:v]settb=AVTB,setpts=PTS-STARTPTS[v1]",
       "[2:v]settb=AVTB,setpts=PTS-STARTPTS[v2]",
       "[3:v]settb=AVTB,setpts=PTS-STARTPTS[v3]",
       "[4:v]settb=AVTB,setpts=PTS-STARTPTS[v4]",
+      "[5:v]settb=AVTB,setpts=PTS-STARTPTS[v5]",
       f"[v0][v1]xfade=transition=fade:duration={DISSOLVE}:offset=11.4[x1]",
       f"[x1][v2]xfade=transition=fade:duration={DISSOLVE}:offset=25.8[x2]",
       f"[x2][v3]xfade=transition=fade:duration={DISSOLVE}:offset=43.2[x3]",
-      f"[x3][v4]xfade=transition=fade:duration={DISSOLVE}:offset=57.6[vout]",
-      "[5:a]volume=0.55[amb]",
-      # Seedling foley is input 6 and belongs at the final shot, not at time zero.
-      "[6:a]adelay=57600|57600,volume=0.85[foley]",
-      "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0,afade=t=in:st=0:d=0.8,afade=t=out:st=63.8:d=1.8,alimiter=limit=0.95[aout]"
+      f"[x3][v4]xfade=transition=fade:duration={DISSOLVE}:offset=57.6[x4]",
+      f"[x4][v5]xfade=transition=fade:duration={DISSOLVE}:offset=65.0[vout]",
+      "[6:a]volume=0.55[amb]",
+      # Seedling foley is input 7 and starts at the seedling shot's 57.6s timeline offset.
+      "[7:a]adelay=57600|57600,volume=0.85[foley]",
+      "[amb][foley]amix=inputs=2:duration=longest:dropout_transition=0,afade=t=in:st=0:d=0.8,afade=t=out:st=70.2:d=1.8,alimiter=limit=0.95[aout]"
     ]
     cmd += ["-filter_complex",";".join(filters),"-map","[vout]","-map","[aout]",
             "-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p",
             "-r","12","-c:a","aac","-b:a","160k","-ar","44100","-ac","1",
-            "-t","65.6","-movflags","+faststart",str(ROOT/"uniboby-episode001-opening-proof-65s.mp4")]
+            "-t",str(EXPECTED_DURATION),"-movflags","+faststart",str(ROOT/"uniboby-episode001-opening-proof-72s.mp4")]
     run(cmd)
-    out=ROOT/"uniboby-episode001-opening-proof-65s.mp4"
+    out=ROOT/"uniboby-episode001-opening-proof-72s.mp4"
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(out)],text=True))
     video=next(s for s in probe["streams"] if s["codec_type"]=="video")
     audio=next(s for s in probe["streams"] if s["codec_type"]=="audio")
@@ -115,17 +121,17 @@ def main():
     assert video["width"]==1280 and video["height"]==720
     assert video["avg_frame_rate"]=="12/1"
     assert audio["codec_name"]=="aac" and audio["sample_rate"]=="44100" and audio["channels"]==1
-    assert abs(duration-65.6)<0.3, duration
+    assert abs(duration-EXPECTED_DURATION)<0.3, (duration, EXPECTED_DURATION)
     report={
       "artifact":str(out),"duration_seconds":round(duration,3),
       "resolution":"1280x720","fps":"12/1","video_codec":video["codec_name"],
       "audio_codec":audio["codec_name"],"audio_sample_rate":audio["sample_rate"],
       "audio_channels":audio["channels"],"shots":[{"id":x[0],"seconds":x[1]} for x in SHOTS],
-      "transitions":"4 x 0.6s cross-dissolves","audio":"original low-level forest ambience; seedling foley placed on final shot; 0.8s fade-in, 1.8s fade-out and 0.95 peak limiter",
+      "transitions":f"{len(SHOTS)-1} x {DISSOLVE}s cross-dissolves","audio":"original low-level forest ambience; seedling foley placed on final shot; 0.8s fade-in, 1.8s fade-out and 0.95 peak limiter",
       "dialogue_or_narration":False,"episode_status":"proof cut only; requires visual, story, sound and child-safety review"
     }
     (ROOT/"quality-report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
-    # Contact sheet from the five source clips at representative timestamps.
+    # Contact sheet from all source clips at representative timestamps.
     thumbs=[]
     for name,seconds,_,clip in SHOTS:
         png=ROOT/f"{name}-keyframe.png"
