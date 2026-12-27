@@ -7,7 +7,8 @@ import argparse, math, os, random, subprocess
 W,H=1280,720
 random.seed(1401)
 
-def paper():
+def _make_paper_texture():
+    """Build one fixed paper/grain plate so texture does not flicker per frame."""
     im=Image.new("RGB",(W,H),(225,229,204))
     d=ImageDraw.Draw(im,"RGBA")
     d.ellipse((-180,120,720,900),fill=(153,184,139,120))
@@ -17,6 +18,12 @@ def paper():
         x=random.randrange(W); y=random.randrange(H)
         g.point((x,y),fill=(78,86,64,random.randrange(3,13)))
     return Image.alpha_composite(im.convert("RGBA"),grain)
+
+_PAPER_TEXTURE = _make_paper_texture()
+
+def paper():
+    """Return a fresh canvas over the same paper grain on every frame."""
+    return _PAPER_TEXTURE.copy()
 
 def grass(t):
     im=paper(); d=ImageDraw.Draw(im,"RGBA")
