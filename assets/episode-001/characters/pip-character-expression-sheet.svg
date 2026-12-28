@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Pip — Episode 001 character artwork and expression sheet</title>
+<desc>Original pale lavender-grey cloud character with soft watercolor washes, gentle face, and three expression studies. Separate layers are named for future rigging.</desc>
+<defs>
+ <radialGradient id="body" cx="42%" cy="34%" r="72%"><stop stop-color="#f4f0f2"/><stop offset=".55" stop-color="#d8d4df"/><stop offset="1" stop-color="#aaa8ba"/></radialGradient>
+ <radialGradient id="blush"><stop stop-color="#e6a9b1" stop-opacity=".55"/><stop offset="1" stop-color="#e6a9b1" stop-opacity="0"/></radialGradient>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+ <filter id="wash" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence baseFrequency=".025" numOctaves="3" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="2" seed="6"/><feColorMatrix values="0 0 0 0 .48 0 0 0 0 .45 0 0 0 0 .55 0 0 0 .09 0"/></filter>
+ <linearGradient id="card" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#eee8dc"/></linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="#f2eadb"/>
+<rect x="28" y="28" width="1544" height="944" rx="30" fill="url(#card)" stroke="#d9cbb6" stroke-width="3"/>
+<text x="90" y="105" font-family="Georgia,serif" font-size="42" fill="#625c70">PIP  /  CHARACTER ART</text>
+<text x="92" y="145" font-family="sans-serif" font-size="19" letter-spacing="3" fill="#988b9a">EPISODE 001 · THE CLOUD WHO LOST THE RAIN</text>
+<!-- hero pose -->
+<g id="pip-hero" transform="translate(120 170)">
+ <ellipse cx="360" cy="565" rx="235" ry="32" fill="#8c879b" opacity=".16" filter="url(#soft)"/>
+ <g id="body-silhouette" filter="url(#wash)">
+  <path d="M150 430 C92 410 77 350 111 304 C80 248 123 176 194 176 C214 93 306 69 367 122 C420 55 534 84 548 171 C626 174 676 239 646 303 C691 362 644 430 582 440 C535 496 216 502 150 430Z" fill="url(#body)" stroke="#9b98aa" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M145 310 C121 250 169 196 222 205 C249 140 314 129 362 162 C417 104 499 130 515 205 C581 196 627 246 606 303" fill="none" stroke="#fff" stroke-width="17" opacity=".42" stroke-linecap="round"/>
+  <path d="M174 414 C258 462 505 464 603 403" fill="none" stroke="#9996ad" stroke-width="10" opacity=".22" stroke-linecap="round"/>
+ </g>
+ <g id="cheeks"><ellipse cx="232" cy="345" rx="62" ry="37" fill="url(#blush)"/><ellipse cx="535" cy="345" rx="62" ry="37" fill="url(#blush)"/></g>
+ <g id="face-happy">
+  <path d="M267 310 Q292 281 316 310" fill="none" stroke="#625e70" stroke-width="9" stroke-linecap="round"/>
+  <path d="M443 310 Q468 281 492 310" fill="none" stroke="#625e70" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="292" cy="333" rx="10" ry="17" fill="#625e70"/><ellipse cx="468" cy="333" rx="10" ry="17" fill="#625e70"/>
+  <path d="M350 365 Q380 398 410 365" fill="none" stroke="#9d6875" stroke-width="8" stroke-linecap="round"/>
+  <path d="M362 370 Q380 379 398 370" fill="none" stroke="#fff7ed" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g id="floating-drops" fill="#9fc5d2" stroke="#7ba9ba" stroke-width="3">
+  <path d="M96 260 C74 292 74 306 96 313 C118 306 118 292 96 260Z" opacity=".8"/>
+  <path d="M656 340 C637 367 638 380 656 386 C675 380 675 367 656 340Z" opacity=".8"/>
+ </g>
+ <text x="350" y="625" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#625c70">Pip — gentle / relieved</text>
+</g>
+<!-- expression studies -->
+<g id="expression-worried" transform="translate(900 220)">
+ <path d="M60 205 C28 176 45 128 91 121 C102 66 165 51 204 86 C245 43 312 69 315 125 C368 132 388 180 361 218 C384 260 347 299 309 297 C266 340 111 333 78 294 C39 288 31 241 60 205Z" fill="url(#body)" stroke="#9b98aa" stroke-width="6"/>
+ <path d="M139 194 Q161 178 179 198 M236 198 Q257 176 278 194" fill="none" stroke="#625e70" stroke-width="8" stroke-linecap="round"/>
+ <ellipse cx="162" cy="218" rx="10" ry="15" fill="#625e70"/><ellipse cx="255" cy="218" rx="10" ry="15" fill="#625e70"/>
+ <path d="M190 267 Q210 250 230 267" fill="none" stroke="#9d6875" stroke-width="7" stroke-linecap="round"/>
+ <path d="M304 85 Q326 57 345 81" fill="none" stroke="#8cb6c7" stroke-width="7" stroke-linecap="round"/>
+ <text x="210" y="390" text-anchor="middle" font-family="Georgia,serif" font-size="27" fill="#625c70">Worried</text>
+</g>
+<g id="expression-surprised" transform="translate(900 610)">
+ <path d="M60 205 C28 176 45 128 91 121 C102 66 165 51 204 86 C245 43 312 69 315 125 C368 132 388 180 361 218 C384 260 347 299 309 297 C266 340 111 333 78 294 C39 288 31 241 60 205Z" fill="url(#body)" stroke="#9b98aa" stroke-width="6"/>
+ <ellipse cx="160" cy="213" rx="15" ry="22" fill="#625e70"/><ellipse cx="259" cy="213" rx="15" ry="22" fill="#625e70"/>
+ <ellipse cx="210" cy="267" rx="15" ry="20" fill="#9d6875"/>
+ <path d="M137 163 Q160 147 180 162 M239 162 Q260 147 282 163" fill="none" stroke="#777184" stroke-width="7" stroke-linecap="round"/>
+ <text x="210" y="390" text-anchor="middle" font-family="Georgia,serif" font-size="27" fill="#625c70">Surprised</text>
+</g>
+<g id="palette" transform="translate(90 820)" font-family="sans-serif" fill="#625c70">
+ <text x="0" y="0" font-size="19" letter-spacing="2">COLOR NOTES</text>
+ <circle cx="210" cy="-8" r="17" fill="#d8d4df"/><text x="238" y="-1" font-size="18">mist lavender</text>
+ <circle cx="435" cy="-8" r="17" fill="#aaa8ba"/><text x="463" y="-1" font-size="18">cloud shadow</text>
+ <circle cx="680" cy="-8" r="17" fill="#e6a9b1"/><text x="708" y="-1" font-size="18">soft blush</text>
+ <circle cx="890" cy="-8" r="17" fill="#9fc5d2"/><text x="918" y="-1" font-size="18">rainwater</text>
+</g>
+<rect width="1600" height="1000" filter="url(#grain)" opacity=".18" pointer-events="none"/>
+</svg>
