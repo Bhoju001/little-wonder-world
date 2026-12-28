@@ -138,7 +138,7 @@ def main():
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
                     "-ar", "44100", "-ac", "1", "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
     probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
-        "format=duration:stream=codec_type,width,height,avg_frame_rate", "-of", "json", str(mp4)], text=True)
+        "format=duration:stream=codec_type,codec_name,width,height,avg_frame_rate,sample_rate,channels", "-of", "json", str(mp4)], text=True)
     metadata = json.loads(probe)
     video = next(stream for stream in metadata["streams"] if stream["codec_type"] == "video")
     audio = next(stream for stream in metadata["streams"] if stream["codec_type"] == "audio")
