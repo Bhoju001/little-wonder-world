@@ -1,0 +1,39 @@
+name: Episode 001 - first successful raindrop shot
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'animation/episode001_first_drop.py'
+      - 'assets/episode-001/props/watercolor-rain-drop-sheet.svg'
+      - '.github/workflows/episode001-first-drop.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --disable-pip-version-check Pillow CairoSVG
+      - name: Render 15-second Scene 6 insert
+        run: |
+          python animation/episode001_first_drop.py --seconds 15 --fps 12
+          test -s output/episode001-first-drop/first-drop-shot.mp4
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json output/episode001-first-drop/first-drop-shot.mp4
+          test -s output/episode001-first-drop/frame_0000.png
+          test -s output/episode001-first-drop/frame_0090.png
+          test -s output/episode001-first-drop/frame_0179.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode001-first-drop-shot
+          path: |
+            output/episode001-first-drop/first-drop-shot.mp4
+            output/episode001-first-drop/frame_0000.png
+            output/episode001-first-drop/frame_0090.png
+            output/episode001-first-drop/frame_0179.png
+          if-no-files-found: error
+          retention-days: 14
