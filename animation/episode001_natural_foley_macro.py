@@ -3,7 +3,7 @@
 18-second deterministic 2D insert, Pillow + FFmpeg only; no inference services.
 """
 from PIL import Image, ImageDraw, ImageFilter
-import argparse, math, os, random, subprocess
+import argparse, math, os, random, subprocess, struct, wave
 W,H=1280,720
 random.seed(1401)
 
@@ -73,6 +73,39 @@ def make_frame(t):
     vd.rectangle((0,0,W,H),outline=(66,88,71,24),width=42)
     return Image.alpha_composite(im,veil).convert("RGB")
 
+def write_original_foley(path, seconds=18, rate=44100):
+    """Create deterministic, quiet grass/leaf/stream ambience without external audio."""
+    rng = random.Random(1414)
+    frames = int(seconds * rate)
+    low = 0.0
+    with wave.open(path, "wb") as wav:
+        wav.setnchannels(1)
+        wav.setsampwidth(2)
+        wav.setframerate(rate)
+        chunk = bytearray()
+        for n in range(frames):
+            t = n / rate
+            section = min(2, int(t // 6))
+            noise = rng.uniform(-1.0, 1.0)
+            low = low * 0.985 + noise * 0.015
+            stream = 0.035 * low + 0.012 * math.sin(2 * math.pi * 173 * t)
+            if section == 0:
+                detail = 0.018 * noise * (0.35 + 0.65 * (0.5 + 0.5 * math.sin(2 * math.pi * 0.22 * t)))
+            elif section == 1:
+                env = max(0.0, math.sin(math.pi * (t - 6) / 6)) ** 2
+                detail = 0.045 * noise * env
+            else:
+                ripple = 0.5 + 0.5 * math.sin(2 * math.pi * 1.1 * t)
+                detail = 0.018 * low + 0.012 * noise * ripple
+            sample = max(-0.12, min(0.12, stream + detail))
+            chunk.extend(struct.pack("<h", int(sample * 32767)))
+            if len(chunk) >= 32768:
+                wav.writeframesraw(chunk)
+                chunk.clear()
+        if chunk:
+            wav.writeframesraw(chunk)
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--out",default="output/episode001-natural-foley-macro")
@@ -85,7 +118,16 @@ def main():
     for i in range(a.seconds*a.fps):
         make_frame(i/a.fps).save(f"{a.out}/frame_{i:04d}.png",optimize=True)
     mp4=f"{a.out}/natural-foley-macro.mp4"
-    subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(a.fps),"-i",f"{a.out}/frame_%04d.png","-c:v","libx264","-pix_fmt","yuv420p","-movflags","+faststart",mp4],check=True)
-    meta=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration:stream=width,height,r_frame_rate","-of","default=noprint_wrappers=1",mp4],text=True)
-    print(f"frames={a.seconds*a.fps}; {mp4}; {meta.replace(chr(10),'; ')}")
+    wav_path=f"{a.out}/natural-foley-macro-foley.wav"
+    write_original_foley(wav_path, a.seconds)
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate",str(a.fps),"-i",f"{a.out}/frame_%04d.png","-i",wav_path,"-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac","-b:a","96k","-ar","44100","-ac","1","-shortest","-movflags","+faststart",mp4],check=True)
+    meta=subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration:stream=codec_type,width,height,r_frame_rate,sample_rate,channels","-of","json",mp4],text=True)
+    import json
+    probe=json.loads(meta)
+    video=next(x for x in probe["streams"] if x["codec_type"]=="video")
+    audio=next(x for x in probe["streams"] if x["codec_type"]=="audio")
+    assert (video["width"],video["height"],video["r_frame_rate"]) == (1280,720,"12/1")
+    assert (audio["sample_rate"],audio["channels"]) == ("44100",1)
+    assert abs(float(probe["format"]["duration"])-a.seconds) <= 0.25
+    print(f"frames={a.seconds*a.fps}; video={mp4}; foley={wav_path}; {meta}")
 if __name__=="__main__": main()
