@@ -22,7 +22,7 @@ jobs:
         run: |
           python -m py_compile animation/episode001_natural_foley_macro.py
           python animation/episode001_natural_foley_macro.py --seconds 18 --fps 12
-          test -s output/episode001-natural-foley-macro/natural-foley-macro.mp4
+          test -s output/episode001-natural-foley-macro/natural-foley-macro.mp4\n          test -s output/episode001-natural-foley-macro/natural-foley-macro-foley.wav
           test -s output/episode001-natural-foley-macro/frame_0000.png
           test -s output/episode001-natural-foley-macro/frame_0108.png
           test -s output/episode001-natural-foley-macro/frame_0215.png
